@@ -186,6 +186,10 @@
       "destination": "/research/qbeck.html"
     },
     {
+      "source": "/vercel-x",
+      "destination": "/vercel-x.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
@@ -248,6 +252,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400, s-maxage=86400"
+        }
+      ]
+    },
+    {
+      "source": "/vercel-x(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
         }
       ]
     }
