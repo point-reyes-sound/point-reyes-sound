@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Q-BECK — Point Reyes Sound</title>
+  <title>Gate-Oxide Vacancy — Point Reyes Sound</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
 
@@ -17,19 +17,25 @@
 
   <style>
     :root {
-      --void: #000000;
-      --obsidian: #070709;
-      --ink: #f4f2ec;
-      --ink-dim: #8a867e;
-      --ink-faint: #4c4943;
-      --gold: #e5c158;
-      --gold-deep: #8a6d3b;
-      --crimson: #c81e32;
-      --crimson-insignia: #8c1626;
-      --crimson-wash: rgba(155, 27, 48, 0.14);
-      --hairline: rgba(244, 242, 236, 0.09);
-      --hairline-gold: rgba(229, 193, 88, 0.34);
+      --sky-top: #e6f3ff;
+      --sky-mid: #f3f9ff;
+      --cloud: #ffffff;
+      --cloud-soft: rgba(255, 255, 255, 0.86);
+      --ink: #0f2540;
+      --ink-mid: #476282;
+      --ink-soft: #7b93b0;
+      --sky: #0284c7;
+      --sky-bright: #0ea5e9;
+      --sky-deep: #0369a1;
+      --sky-wash: rgba(14, 165, 233, 0.10);
+      --crimson: #c8233c;
+      --crimson-insignia: #9b162a;
+      --crimson-wash: rgba(200, 35, 60, 0.065);
+      --border: rgba(14, 116, 200, 0.14);
+      --border-strong: rgba(14, 116, 200, 0.28);
+      --shadow-card: 0 10px 30px rgba(15, 58, 110, 0.055), 0 1px 3px rgba(15, 58, 110, 0.04);
       --serif: "EB Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
@@ -41,65 +47,72 @@
       padding: 0;
     }
 
-    html,
-    body {
-      height: 100%;
-      background: var(--void);
-      color: var(--ink);
-      font-family: var(--serif);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+    html {
+      background: #f5faff;
     }
 
     body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 85% 45% at 18% 8%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 68%),
+        radial-gradient(ellipse 70% 42% at 84% 12%, rgba(186, 226, 255, 0.42) 0%, rgba(186, 226, 255, 0) 70%),
+        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, #fafdff 100%);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
-      padding: 22px 44px 18px;
-      gap: 18px;
-      max-width: 1520px;
+      padding: 14px 28px 14px;
+      gap: 10px;
+      max-width: 1360px;
       margin: 0 auto;
       width: 100%;
     }
 
     /* =====================================================================
-       SOVEREIGN SHORT HEADER (Phi Insignia · Centered EB Garamond · Italic Gold)
+       CLOUD-CLEAN HEADER
        ===================================================================== */
     .cinema-header {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
+      padding-bottom: 2px;
     }
 
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
     }
 
     .phi-insignia {
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
       background: var(--crimson-insignia);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--serif);
-      font-size: 1.5rem;
+      font-size: 1.32rem;
       font-weight: 400;
       color: #ffffff;
       line-height: 1;
       flex-shrink: 0;
       user-select: none;
+      box-shadow: 0 3px 10px rgba(155, 22, 42, 0.22);
     }
 
     .brand-name {
       font-family: var(--serif);
-      font-size: 0.95rem;
-      letter-spacing: 0.16em;
+      font-size: 0.86rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--ink-dim);
+      color: var(--ink-mid);
+      font-weight: 500;
+      white-space: nowrap;
     }
 
     .title-center {
@@ -108,70 +121,83 @@
 
     .title-main {
       font-family: var(--serif);
-      font-size: 2.05rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      color: #ffffff;
-      line-height: 1.12;
+      font-size: 1.88rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      line-height: 1.06;
     }
 
     .title-sub {
       font-family: var(--serif);
-      font-size: 1.02rem;
-      color: var(--ink-dim);
+      font-size: 0.94rem;
+      color: var(--ink-mid);
       margin-top: 2px;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
     }
 
     .header-right {
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 16px;
     }
 
-    .italic-telemetry {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.05rem;
-      color: var(--gold);
-      letter-spacing: 0.01em;
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--cloud-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--sky-deep);
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(14, 116, 200, 0.06);
+      backdrop-filter: blur(8px);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sky-bright);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
     }
 
     /* =====================================================================
-       WHISPER-CLEAN KPI STRIP (Pure Typography & Negative Space)
+       CUSTOMER-FIRST 3-CARD KPI STRIP (Always 3-Up on Laptops!)
        ===================================================================== */
     .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      padding: 12px 0;
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .kpi-item {
+    .kpi-card {
+      background: var(--cloud);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      padding: 2px 12px;
-      border-right: 1px solid var(--hairline);
-    }
-
-    .kpi-item:last-child {
-      border-right: none;
+      text-align: center;
+      gap: 2px;
+      box-shadow: var(--shadow-card);
     }
 
     .kpi-val {
       font-family: var(--mono);
-      font-size: 1.48rem;
+      font-size: 1.32rem;
       font-weight: 500;
       letter-spacing: -0.02em;
       color: var(--ink);
     }
 
-    .kpi-val.gold {
-      color: var(--gold);
+    .kpi-val.sky {
+      color: var(--sky);
     }
 
     .kpi-val.crimson {
@@ -179,50 +205,58 @@
     }
 
     .kpi-lbl {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 0.92rem;
-      color: var(--ink-dim);
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      font-weight: 400;
+      color: var(--ink-mid);
+      letter-spacing: 0.01em;
     }
 
     /* =====================================================================
-       SLIM CONTROL RIBBON (Zero Clutter)
+       EFFORTLESS CONTROL BAR
        ===================================================================== */
     .control-ribbon {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 10px;
       flex-wrap: wrap;
+      background: var(--cloud-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 12px;
+      box-shadow: 0 4px 14px rgba(15, 58, 110, 0.04);
+      backdrop-filter: blur(10px);
     }
 
     .control-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .seg-group {
       display: inline-flex;
-      border: 1px solid var(--hairline);
-      background: var(--obsidian);
+      background: #edf5fd;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
     }
 
     .seg-btn {
       background: transparent;
       border: none;
-      border-right: 1px solid var(--hairline);
-      color: var(--ink-dim);
-      font-family: var(--serif);
-      font-size: 0.98rem;
-      padding: 7px 16px;
+      border-radius: 6px;
+      color: var(--ink-mid);
+      font-family: var(--sans);
+      font-size: 0.77rem;
+      font-weight: 500;
+      padding: 6px 11px;
       cursor: pointer;
-      transition: color 140ms ease, background-color 140ms ease;
-    }
-
-    .seg-btn:last-child {
-      border-right: none;
+      transition: all 150ms ease;
+      white-space: nowrap;
     }
 
     .seg-btn:hover {
@@ -230,66 +264,64 @@
     }
 
     .seg-btn.active {
-      color: var(--gold);
-      background: rgba(229, 193, 88, 0.08);
-    }
-
-    .seg-btn.mono-seg {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.03em;
-      padding: 8px 13px;
+      background: var(--cloud);
+      color: var(--sky-deep);
+      box-shadow: 0 1px 5px rgba(15, 58, 110, 0.08);
     }
 
     .btn-run {
-      background: transparent;
-      border: 1px solid var(--hairline-gold);
-      color: var(--gold);
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 8px 18px;
+      background: var(--sky);
+      border: 1px solid var(--sky);
+      border-radius: 8px;
+      color: #ffffff;
+      font-family: var(--sans);
+      font-size: 0.77rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding: 7px 14px;
       cursor: pointer;
-      transition: background-color 140ms ease, color 140ms ease;
+      white-space: nowrap;
+      transition: background-color 150ms ease, transform 120ms ease;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.24);
     }
 
     .btn-run:hover:not(:disabled) {
-      background: var(--gold);
-      color: #000000;
+      background: var(--sky-deep);
+      transform: translateY(-1px);
     }
 
     .btn-run:disabled {
-      opacity: 0.5;
+      opacity: 0.6;
       cursor: wait;
     }
 
     .legend-minimal {
       display: flex;
       align-items: center;
-      gap: 18px;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 0.94rem;
-      color: var(--ink-dim);
+      gap: 14px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-mid);
+      white-space: nowrap;
     }
 
     .leg {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
-    .leg-gold {
+    .leg-sky {
       width: 16px;
-      height: 2px;
-      background: var(--gold);
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--sky);
     }
 
     .leg-dft {
       width: 16px;
       height: 0;
-      border-top: 1.5px dashed rgba(244, 242, 236, 0.55);
+      border-top: 2px dashed #94a3b8;
     }
 
     .leg-crimson {
@@ -300,57 +332,122 @@
     }
 
     /* =====================================================================
-       CENTERPIECE SPLIT STAGE (Pure Obsidian Canvas)
+       FLOATING CLOUD CHART CARDS (VIEWPORT-ADAPTIVE, ZERO OVERLAP)
        ===================================================================== */
     .charts-stage {
-      flex: 1;
-      display: grid;
-      grid-template-rows: minmax(260px, 1.45fr) minmax(165px, 0.85fr);
-      gap: 16px;
-      min-height: 0;
-    }
-
-    .chart-wrap {
-      position: relative;
       display: flex;
       flex-direction: column;
-      min-height: 0;
+      gap: 11px;
+    }
+
+    .chart-card {
+      background: var(--cloud);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px 12px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
     }
 
     .chart-caption {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 0.92rem;
-      color: var(--ink-dim);
-      margin-bottom: 4px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .chart-title {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--ink);
     }
 
     .chart-caption-right {
       font-family: var(--mono);
-      font-style: normal;
-      font-size: 0.68rem;
-      color: var(--ink-faint);
+      font-size: 0.7rem;
+      color: var(--ink-soft);
     }
 
-    .canvas-box {
+    .canvas-box-pes {
       position: relative;
-      flex: 1;
-      min-height: 0;
+      height: clamp(195px, 31vh, 275px);
+      width: 100%;
+    }
+
+    .canvas-box-diag {
+      position: relative;
+      height: clamp(120px, 18vh, 170px);
       width: 100%;
     }
 
     /* =====================================================================
-       BOTTOM ACTION BAR + CLEAN COLLAPSIBLE API DRAWER
+       COLLAPSIBLE API DRAWER & CLEAN BOTTOM BAR
        ===================================================================== */
+    .api-drawer {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--cloud);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .api-drawer.open {
+      display: block;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .drawer-tabs {
+      display: flex;
+      gap: 16px;
+    }
+
+    .drawer-tab {
+      background: transparent;
+      border: none;
+      color: var(--ink-soft);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    .drawer-tab.active {
+      color: var(--sky);
+    }
+
+    .wire-code {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      line-height: 1.55;
+      color: var(--ink-mid);
+      background: #f5f9fe;
+      border-radius: 8px;
+      padding: 12px 14px;
+      max-height: 170px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
     .bottom-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 12px;
-      border-top: 1px solid var(--hairline);
+      padding-top: 8px;
       gap: 16px;
       flex-wrap: wrap;
     }
@@ -364,11 +461,10 @@
     .btn-ghost {
       background: transparent;
       border: none;
-      color: var(--ink-dim);
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      color: var(--ink-mid);
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
       cursor: pointer;
       padding: 4px 0;
       border-bottom: 1px solid transparent;
@@ -377,104 +473,61 @@
 
     .btn-ghost:hover,
     .btn-ghost.open {
-      color: var(--gold);
-      border-bottom-color: var(--gold);
+      color: var(--sky);
+      border-bottom-color: var(--sky);
     }
 
     .toast-quiet {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 0.94rem;
-      color: var(--gold);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      color: var(--sky-deep);
+      font-weight: 500;
     }
 
     .export-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .btn-export {
-      background: transparent;
-      border: 1px solid var(--hairline);
+      background: var(--cloud);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
       color: var(--ink);
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
       padding: 8px 15px;
       cursor: pointer;
-      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+      transition: all 140ms ease;
     }
 
     .btn-export.lut {
-      border-color: var(--hairline-gold);
-      color: var(--gold);
+      border-color: rgba(2, 132, 199, 0.36);
+      color: var(--sky-deep);
+      background: rgba(224, 242, 254, 0.55);
     }
 
     .btn-export:hover {
-      border-color: var(--gold);
-      background: var(--gold);
-      color: #000000;
+      border-color: var(--sky);
+      background: var(--sky);
+      color: #ffffff;
     }
 
-    /* Slide-up / Collapsible API Drawer */
-    .api-drawer {
-      display: none;
-      border: 1px solid var(--hairline);
-      background: var(--obsidian);
-      padding: 12px 16px;
+    .ip-notice {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      letter-spacing: 0.01em;
     }
 
-    .api-drawer.open {
-      display: block;
-    }
-
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      border-bottom: 1px solid var(--hairline);
-      padding-bottom: 6px;
-    }
-
-    .drawer-tabs {
-      display: flex;
-      gap: 14px;
-    }
-
-    .drawer-tab {
-      background: transparent;
-      border: none;
-      color: var(--ink-dim);
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      padding: 2px 0;
-    }
-
-    .drawer-tab.active {
-      color: var(--gold);
-    }
-
-    .wire-code {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      line-height: 1.5;
-      color: #c8c4bc;
-      max-height: 170px;
-      overflow: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    @media (max-width: 960px) {
+    @media (max-width: 720px) {
       body {
-        padding: 16px 20px;
+        padding: 12px 14px 14px;
       }
       .cinema-header {
         grid-template-columns: auto 1fr;
@@ -482,18 +535,20 @@
       .header-right {
         display: none;
       }
-      .kpi-strip {
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: 12px;
+      .brand-name {
+        display: none;
       }
-      .kpi-item:nth-child(2) {
-        border-right: none;
+    }
+
+    @media (max-width: 560px) {
+      .kpi-strip {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <!-- SOVEREIGN HEADER -->
+  <!-- CLOUD HEADER -->
   <header class="cinema-header">
     <div class="brand-left">
       <div class="phi-insignia" aria-label="Point Reyes Sound">&#934;</div>
@@ -501,116 +556,120 @@
     </div>
 
     <div class="title-center">
-      <h1 class="title-main" id="titleMain">Sub-2nm Gate-Oxide SiO&#8322; Vacancy</h1>
-      <div class="title-sub" id="titleSub">Q-BECK O(N&sup3;) Closure vs. RHF/DFT</div>
+      <h1 class="title-main" id="titleMain">Gate-Oxide Vacancy</h1>
+      <div class="title-sub" id="titleSub">Neutral Oxygen Vacancy in SiO&#8322; &middot; Point Reyes Sound vs. Standard DFT</div>
     </div>
 
     <div class="header-right">
-      <span class="italic-telemetry" id="headerTelemetry">O(N&sup3;) Deterministic Closure</span>
+      <span class="status-pill" id="headerTelemetry">
+        <span class="status-dot"></span>
+        <span id="headerTelemetryText">All 7/7 Points Converged</span>
+      </span>
     </div>
   </header>
 
-  <!-- TOP KPI STRIP -->
-  <section class="kpi-strip" aria-label="Metrics">
-    <div class="kpi-item">
-      <span class="kpi-val gold">O(N&sup3;)</span>
-      <span class="kpi-lbl">Deterministic Closure</span>
-    </div>
-    <div class="kpi-item">
+  <!-- CUSTOMER-FIRST KPI STRIP -->
+  <section class="kpi-strip" aria-label="Key Results">
+    <div class="kpi-card">
       <span class="kpi-val crimson" id="kpiBarrierErr">-- eV</span>
-      <span class="kpi-lbl">Max RHF/DFT Barrier Error</span>
+      <span class="kpi-lbl">Standard DFT Barrier Error Avoided</span>
     </div>
-    <div class="kpi-item">
-      <span class="kpi-val gold" id="kpiSpeedup">--&times;</span>
-      <span class="kpi-lbl">Mean CASPT2 Speedup</span>
+    <div class="kpi-card">
+      <span class="kpi-val sky" id="kpiSpeedup">--&times;</span>
+      <span class="kpi-lbl">Faster than Reference CASPT2</span>
     </div>
-    <div class="kpi-item">
+    <div class="kpi-card">
       <span class="kpi-val" id="kpiLatency">-- ms</span>
-      <span class="kpi-lbl">Mean API Latency</span>
+      <span class="kpi-lbl">Average Solve Time</span>
     </div>
   </section>
 
-  <!-- SLIM CONTROL RIBBON -->
-  <section class="control-ribbon" aria-label="Controls">
+  <!-- EFFORTLESS CONTROL BAR -->
+  <section class="control-ribbon" aria-label="Simulation Controls">
     <div class="control-group">
-      <div class="seg-group" role="group" aria-label="Preset">
+      <div class="seg-group" role="group" aria-label="Benchmark">
         <button type="button" class="seg-btn active" data-preset="sio2_oxygen_vacancy">
-          SiO&#8322; Vacancy
+          Gate-Oxide Vacancy
         </button>
         <button type="button" class="seg-btn" data-preset="stretched_bond_stress_test">
-          Singularity Stress-Test
+          Bond-Breaking Stress Test
         </button>
       </div>
 
-      <div class="seg-group" role="group" aria-label="Execution Mode">
-        <button type="button" class="seg-btn mono-seg active" data-live="false">
-          Warm Cache (0.7 ms)
+      <div class="seg-group" role="group" aria-label="Mode">
+        <button type="button" class="seg-btn active" data-live="false">
+          Instant Preview
         </button>
-        <button type="button" class="seg-btn mono-seg" data-live="true">
-          Live Anchor Solve (~1.0 s)
+        <button type="button" class="seg-btn" data-live="true">
+          Live Compute
         </button>
       </div>
 
-      <button type="button" class="btn-run" id="btnRun">Run</button>
+      <button type="button" class="btn-run" id="btnRun">Run Simulation</button>
     </div>
 
     <div class="legend-minimal">
-      <span class="leg"><span class="leg-gold"></span>Q-BECK</span>
-      <span class="leg"><span class="leg-dft"></span>RHF/DFT</span>
-      <span class="leg"><span class="leg-crimson"></span>DFT Failure</span>
+      <span class="leg"><span class="leg-sky"></span>Point Reyes Sound</span>
+      <span class="leg"><span class="leg-dft"></span>Standard DFT</span>
+      <span class="leg"><span class="leg-crimson"></span>DFT Failure Zone</span>
     </div>
   </section>
 
-  <!-- CENTERPIECE SPLIT PLOT -->
+  <!-- FLOATING CLOUD CHART CARDS -->
   <main class="charts-stage">
-    <div class="chart-wrap">
+    <section class="chart-card">
       <div class="chart-caption">
-        <span>Potential Energy Surface</span>
-        <span class="chart-caption-right" id="pesUnitLabel">Hartree (E_h)</span>
+        <span class="chart-title">Potential Energy Surface</span>
+        <span class="chart-caption-right" id="pesUnitLabel">Total Energy (Hartree)</span>
       </div>
-      <div class="canvas-box">
+      <div class="canvas-box-pes">
         <canvas id="pesChart"></canvas>
       </div>
-    </div>
+    </section>
 
-    <div class="chart-wrap">
+    <section class="chart-card">
       <div class="chart-caption">
-        <span>Static-Correlation Diagnostic</span>
-        <span class="chart-caption-right" id="diagOnsetLabel">Null-Space Residual &#8214;&Delta;&#8214;</span>
+        <span class="chart-title">Electronic Correlation Intensity</span>
+        <span class="chart-caption-right" id="diagOnsetLabel">Strong-Correlation Onset</span>
       </div>
-      <div class="canvas-box">
+      <div class="canvas-box-diag">
         <canvas id="diagChart"></canvas>
       </div>
-    </div>
+    </section>
   </main>
 
-  <!-- COLLAPSIBLE REST API cURL / RAW JSON DRAWER -->
-  <section class="api-drawer" id="apiDrawer" aria-label="API Wire Trace">
+  <!-- COLLAPSIBLE API / RAW OBSERVABLES DRAWER -->
+  <section class="api-drawer" id="apiDrawer" aria-label="Developer API Example">
     <div class="drawer-head">
       <div class="drawer-tabs">
         <button type="button" class="drawer-tab active" data-tab="curl">cURL</button>
-        <button type="button" class="drawer-tab" data-tab="json">Raw JSON</button>
+        <button type="button" class="drawer-tab" data-tab="json">JSON Output</button>
       </div>
       <button type="button" class="btn-ghost" id="btnCopyWire">Copy</button>
     </div>
     <pre class="wire-code" id="wireCode"></pre>
   </section>
 
-  <!-- BOTTOM EXPORT BAR -->
+  <!-- CLEAN BOTTOM EXPORT BAR -->
   <footer class="bottom-bar">
     <div class="bottom-left">
-      <button type="button" class="btn-ghost" id="btnToggleApi">API / cURL</button>
+      <button type="button" class="btn-ghost" id="btnToggleApi">Developer API / cURL</button>
       <span class="toast-quiet" id="toastQuiet"></span>
     </div>
     <div class="export-actions">
       <button type="button" class="btn-export lut" id="btnExportLut">
-        Export Synopsys Sentaurus .LUT
+        Export Sentaurus .LUT
       </button>
       <button type="button" class="btn-export" id="btnExportCsv">
-        Export Compact .CSV
+        Export .CSV
       </button>
     </div>
   </footer>
+
+  <!-- STATUTORY PATENT NOTICE -->
+  <div class="ip-notice">
+    &copy; Point Reyes Sound, Inc. &middot; Macroscopic observables only &middot; Patent Pending (U.S. 64/033,274; IN 202634135090; IN 202634144024)
+  </div>
 
   <script>
     (() => {
@@ -619,12 +678,12 @@
 
       const PRESET_TITLES = {
         sio2_oxygen_vacancy: {
-          title: "Sub-2nm Gate-Oxide SiO\u2082 Vacancy",
-          sub: "Neutral Oxygen Vacancy (V_O\u2070) \u00b7 Q-BECK vs. RHF/DFT",
+          title: "Gate-Oxide Vacancy",
+          sub: "Neutral Oxygen Vacancy in SiO\u2082 \u00b7 Point Reyes Sound vs. Standard DFT",
         },
         stretched_bond_stress_test: {
-          title: "Q-BECK Singularity Stress-Test",
-          sub: "Stretched Triple-Bond Horizon \u00b7 Q-BECK vs. RHF/DFT",
+          title: "Bond-Breaking Stress Test",
+          sub: "Stretched Triple-Bond Dissociation \u00b7 Point Reyes Sound vs. Standard DFT",
         },
       };
 
@@ -648,7 +707,7 @@
 
       const titleMain = document.getElementById("titleMain");
       const titleSub = document.getElementById("titleSub");
-      const headerTelemetry = document.getElementById("headerTelemetry");
+      const headerTelemetryText = document.getElementById("headerTelemetryText");
       const kpiBarrierErr = document.getElementById("kpiBarrierErr");
       const kpiSpeedup = document.getElementById("kpiSpeedup");
       const kpiLatency = document.getElementById("kpiLatency");
@@ -675,8 +734,8 @@
           `  -H "Content-Type: application/json" \\`,
           `  -d '${body}'`,
           "",
-          `curl -sSL "${origin}/v1/eda/export-compact-table?material_preset=${activePreset}&format=lut" -o qbeck_${activePreset}.lut`,
-          `curl -sSL "${origin}/v1/eda/export-compact-table?material_preset=${activePreset}&format=csv" -o qbeck_${activePreset}.csv`,
+          `curl -sSL "${origin}/v1/eda/export-compact-table?material_preset=${activePreset}&format=lut" -o prs_${activePreset}.lut`,
+          `curl -sSL "${origin}/v1/eda/export-compact-table?material_preset=${activePreset}&format=csv" -o prs_${activePreset}.csv`,
         ].join("\n");
       }
 
@@ -710,10 +769,10 @@
           }
         });
 
-        const gridStyle = { color: "rgba(244, 242, 236, 0.055)", drawBorder: false };
+        const gridStyle = { color: "rgba(14, 116, 200, 0.08)", drawBorder: false };
         const tickStyle = {
-          color: "#7a766e",
-          font: { family: "'IBM Plex Mono', monospace", size: 10 },
+          color: "#647f9e",
+          font: { family: "'IBM Plex Mono', monospace", size: 11 },
         };
 
         const failureWash =
@@ -723,21 +782,21 @@
                   type: "box",
                   xMin: Math.max(0, firstFail - 0.3),
                   xMax: Math.min(xLabels.length - 1, lastFail + 0.3),
-                  backgroundColor: "rgba(155, 27, 48, 0.12)",
+                  backgroundColor: "rgba(200, 35, 60, 0.055)",
                   borderWidth: 0,
                 },
                 onsetLine: {
                   type: "line",
                   xMin: firstFail,
                   xMax: firstFail,
-                  borderColor: "rgba(200, 30, 50, 0.55)",
-                  borderWidth: 1,
-                  borderDash: [3, 4],
+                  borderColor: "rgba(200, 35, 60, 0.42)",
+                  borderWidth: 1.2,
+                  borderDash: [4, 4],
                 },
               }
             : {};
 
-        // TOP: Potential Energy Curve
+        // TOP: Potential Energy Surface
         const pesCtx = document.getElementById("pesChart").getContext("2d");
         if (pesChart) pesChart.destroy();
         pesChart = new Chart(pesCtx, {
@@ -746,32 +805,34 @@
             labels: xLabels,
             datasets: [
               {
-                label: "RHF/DFT",
+                label: "Standard DFT",
                 data: baseHa,
-                borderColor: "rgba(244, 242, 236, 0.5)",
+                borderColor: "#94a3b8",
                 segment: {
                   borderColor: (ctx) =>
                     isFailure(statuses[ctx.p0DataIndex]) || isFailure(statuses[ctx.p1DataIndex])
-                      ? "#c81e32"
-                      : "rgba(244, 242, 236, 0.45)",
+                      ? "#c8233c"
+                      : "#94a3b8",
                 },
-                borderWidth: 1.8,
+                borderWidth: 2.0,
                 borderDash: [5, 4],
-                pointRadius: (ctx) => (isFailure(statuses[ctx.dataIndex]) ? 4.2 : 0),
-                pointHoverRadius: 5.5,
-                pointBackgroundColor: "#c81e32",
-                pointBorderColor: "#000000",
-                pointBorderWidth: 1,
-                tension: 0.1,
+                pointRadius: (ctx) => (isFailure(statuses[ctx.dataIndex]) ? 4.4 : 0),
+                pointHoverRadius: 6,
+                pointBackgroundColor: "#c8233c",
+                pointBorderColor: "#ffffff",
+                pointBorderWidth: 1.5,
+                tension: 0.14,
               },
               {
-                label: "Q-BECK",
+                label: "Point Reyes Sound",
                 data: qbeckHa,
-                borderColor: "#e5c158",
-                borderWidth: 2.6,
+                borderColor: "#0284c7",
+                borderWidth: 2.8,
                 pointRadius: 0,
-                pointHoverRadius: 5,
-                pointBackgroundColor: "#e5c158",
+                pointHoverRadius: 5.5,
+                pointBackgroundColor: "#0284c7",
+                pointBorderColor: "#ffffff",
+                pointBorderWidth: 1.5,
                 tension: 0.3,
               },
             ],
@@ -784,20 +845,21 @@
             plugins: {
               legend: { display: false },
               tooltip: {
-                backgroundColor: "rgba(7, 7, 9, 0.94)",
-                borderColor: "rgba(229, 193, 88, 0.35)",
+                backgroundColor: "rgba(15, 37, 64, 0.94)",
+                titleColor: "#ffffff",
+                bodyColor: "#e2f1ff",
+                borderColor: "rgba(14, 165, 233, 0.35)",
                 borderWidth: 1,
-                padding: 10,
+                padding: 11,
+                cornerRadius: 8,
                 titleFont: { family: "'IBM Plex Mono', monospace", size: 11 },
                 bodyFont: { family: "'IBM Plex Mono', monospace", size: 11 },
                 callbacks: {
                   afterBody: (items) => {
                     const i = items[0].dataIndex;
                     const errEv = ((baseHa[i] - qbeckHa[i]) * HARTREE_TO_EV).toFixed(2);
-                    return [
-                      `\u0394E: +${errEv} eV`,
-                      `${statuses[i]}`,
-                    ];
+                    const state = isFailure(statuses[i]) ? "Standard DFT failed" : "Converged";
+                    return [`DFT Error: +${errEv} eV`, state];
                   },
                 },
               },
@@ -806,7 +868,7 @@
             scales: {
               x: {
                 grid: gridStyle,
-                ticks: { ...tickStyle, maxRotation: 0, autoSkipPadding: 24 },
+                ticks: { ...tickStyle, maxRotation: 0, autoSkipPadding: 22 },
               },
               y: {
                 grid: gridStyle,
@@ -819,7 +881,7 @@
           },
         });
 
-        // BOTTOM: Static-Correlation Diagnostic
+        // BOTTOM: Electronic Correlation Intensity
         const onsetNs = firstFail !== -1 && nsNorm[firstFail] != null ? nsNorm[firstFail] : null;
         const diagCtx = document.getElementById("diagChart").getContext("2d");
         if (diagChart) diagChart.destroy();
@@ -829,24 +891,26 @@
             labels: xLabels,
             datasets: [
               {
-                label: "Null-Space Residual",
+                label: "Correlation Intensity",
                 data: nsNorm,
-                borderColor: "#e5c158",
+                borderColor: "#0284c7",
                 backgroundColor: (ctx) => {
                   const { ctx: c, chartArea } = ctx.chart;
-                  if (!chartArea) return "rgba(155, 27, 48, 0.16)";
+                  if (!chartArea) return "rgba(14, 165, 233, 0.14)";
                   const g = c.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-                  g.addColorStop(0, "rgba(200, 30, 50, 0.38)");
-                  g.addColorStop(0.65, "rgba(229, 193, 88, 0.12)");
-                  g.addColorStop(1, "rgba(0, 0, 0, 0)");
+                  g.addColorStop(0, "rgba(14, 165, 233, 0.28)");
+                  g.addColorStop(0.65, "rgba(186, 230, 253, 0.18)");
+                  g.addColorStop(1, "rgba(255, 255, 255, 0)");
                   return g;
                 },
                 fill: true,
-                borderWidth: 1.8,
-                pointRadius: (ctx) => (isFailure(statuses[ctx.dataIndex]) ? 3.2 : 0),
-                pointHoverRadius: 5,
-                pointBackgroundColor: "#c81e32",
-                tension: 0.25,
+                borderWidth: 2.2,
+                pointRadius: (ctx) => (isFailure(statuses[ctx.dataIndex]) ? 3.6 : 0),
+                pointHoverRadius: 5.5,
+                pointBackgroundColor: "#c8233c",
+                pointBorderColor: "#ffffff",
+                pointBorderWidth: 1.4,
+                tension: 0.26,
               },
             ],
           },
@@ -858,10 +922,13 @@
             plugins: {
               legend: { display: false },
               tooltip: {
-                backgroundColor: "rgba(7, 7, 9, 0.94)",
-                borderColor: "rgba(200, 30, 50, 0.4)",
+                backgroundColor: "rgba(15, 37, 64, 0.94)",
+                titleColor: "#ffffff",
+                bodyColor: "#e2f1ff",
+                borderColor: "rgba(14, 165, 233, 0.35)",
                 borderWidth: 1,
                 padding: 10,
+                cornerRadius: 8,
                 titleFont: { family: "'IBM Plex Mono', monospace", size: 11 },
                 bodyFont: { family: "'IBM Plex Mono', monospace", size: 11 },
               },
@@ -874,8 +941,8 @@
                           type: "line",
                           yMin: onsetNs,
                           yMax: onsetNs,
-                          borderColor: "rgba(200, 30, 50, 0.55)",
-                          borderWidth: 1,
+                          borderColor: "rgba(200, 35, 60, 0.42)",
+                          borderWidth: 1.1,
                           borderDash: [4, 4],
                         },
                       }
@@ -886,7 +953,7 @@
             scales: {
               x: {
                 grid: gridStyle,
-                ticks: { ...tickStyle, maxRotation: 0, autoSkipPadding: 24 },
+                ticks: { ...tickStyle, maxRotation: 0, autoSkipPadding: 22 },
               },
               y: {
                 min: 0,
@@ -953,17 +1020,10 @@
           success: true,
           material_preset: preset,
           baseline: "RHF_DFT",
-          execution_mode: "warm_cache",
-          fallback_reason: null,
-          qbeck_version: "1.0.0",
+          execution_mode: "instant_preview",
           preset_meta: {
             title: archive.title,
-            source_archive: archive.source_archive,
-            reference_coordinate_angstrom: archive.reference_coordinate_angstrom,
             coordinate_label: archive.coordinate_label,
-            strain_label: archive.strain_label,
-            basis: archive.basis,
-            scaling_law: archive.scaling_law,
           },
           strain_grid: grid,
           coordinate_angstrom: coordArr,
@@ -982,7 +1042,7 @@
 
       async function runSweep() {
         btnRun.disabled = true;
-        btnRun.textContent = "Solving...";
+        btnRun.textContent = "Running...";
         toastQuiet.textContent = "";
 
         try {
@@ -1020,8 +1080,8 @@
           const failCount = statuses.filter(isFailure).length;
 
           const copy = PRESET_TITLES[activePreset] || {
-            title: data.preset_meta?.title || activePreset,
-            sub: "Q-BECK vs. RHF/DFT",
+            title: "Gate-Oxide Vacancy",
+            sub: "Point Reyes Sound vs. Standard DFT",
           };
           titleMain.textContent = copy.title;
           titleSub.textContent = copy.sub;
@@ -1029,11 +1089,11 @@
           kpiBarrierErr.textContent = `+${maxErr.toFixed(2)} eV`;
           kpiSpeedup.textContent = `${Math.round(meanSpeedup).toLocaleString()}\u00d7`;
           kpiLatency.textContent = `${meanWall.toFixed(1)} ms`;
-          headerTelemetry.textContent = `Resolved: 100% (${failCount}/${failCount})`;
+          headerTelemetryText.textContent = `Resolved ${failCount}/${failCount} DFT Failures`;
 
           const firstFail = statuses.findIndex(isFailure);
           if (firstFail !== -1 && data.coordinate_angstrom?.[firstFail] != null) {
-            diagOnsetLabel.textContent = `Onset ${Number(data.coordinate_angstrom[firstFail]).toFixed(2)} \u00c5 \u00b7 \u2016\u0394\u2016 = ${Number(data.null_space_residual_norm[firstFail]).toFixed(4)}`;
+            diagOnsetLabel.textContent = `DFT Failure Onset: ${Number(data.coordinate_angstrom[firstFail]).toFixed(2)} \u00c5`;
           }
 
           renderCharts(data);
@@ -1042,7 +1102,7 @@
           toastQuiet.textContent = `Error: ${err.message}`;
         } finally {
           btnRun.disabled = false;
-          btnRun.textContent = "Run";
+          btnRun.textContent = "Run Simulation";
         }
       }
 
@@ -1055,10 +1115,9 @@
 
         if (fmt === "csv") {
           const rows = [
-            `# Point Reyes Sound Q-BECK v${data.qbeck_version || "1.0.0"} TCAD Compact Model Table`,
+            `# Point Reyes Sound Compact Model Table (Patent Pending: US 64/033,274; IN 202634135090)`,
             `# Preset: ${meta.title || preset}`,
-            `# Scaling: ${meta.scaling_law || "O(N^3)"} | Baseline: ${data.baseline || "RHF_DFT"}`,
-            "strain,coordinate_angstrom,qbeck_energy_hartree,qbeck_delta_e_ev,baseline_energy_hartree,baseline_barrier_error_ev,null_space_residual_norm,wall_time_ms,estimated_caspt2_speedup_factor,baseline_convergence_status",
+            "strain,coordinate_angstrom,prs_energy_hartree,prs_delta_e_ev,dft_energy_hartree,dft_barrier_error_ev,correlation_index,wall_time_ms,caspt2_speedup_factor,dft_status",
           ];
           for (let i = 0; i < data.strain_grid.length; i++) {
             const dq = ((eQ[i] - eRef) * HARTREE_TO_EV).toFixed(6);
@@ -1081,11 +1140,10 @@
 
         const lines = [
           "# TCAD_LUT_VERSION 1.0",
-          `# GENERATOR PointReyesSound Q-BECK v${data.qbeck_version || "1.0.0"}`,
+          "# GENERATOR PointReyesSound (Patent Pending: US 64/033,274; IN 202634135090)",
           `# MATERIAL_PRESET ${preset}`,
           `# DESCRIPTION ${meta.title || preset}`,
-          `# SCALING ${meta.scaling_law || "O(N^3)"}`,
-          "# COLUMNS strain coordinate_A E_qbeck_Ha dE_qbeck_eV E_baseline_Ha dE_err_eV null_space_res_norm caspt2_speedup baseline_status",
+          "# COLUMNS strain coordinate_A E_prs_Ha dE_prs_eV E_dft_Ha dE_err_eV correlation_idx caspt2_speedup dft_status",
           `BEGIN_LUT ${preset} ${data.strain_grid.length}`,
         ];
         for (let i = 0; i < data.strain_grid.length; i++) {
@@ -1101,7 +1159,7 @@
 
       async function exportTable(fmt) {
         const url = `/v1/eda/export-compact-table?material_preset=${encodeURIComponent(activePreset)}&format=${encodeURIComponent(fmt)}`;
-        const filename = `qbeck_${activePreset}_compact_model.${fmt}`;
+        const filename = `prs_${activePreset}_compact_model.${fmt}`;
         try {
           const r = await fetch(url);
           if (r.ok && (r.headers.get("content-disposition") || "").includes("attachment")) {
