@@ -13,6 +13,12 @@ const CAROUSEL_SLIDES = [
     imageSrc: "/assets/preprint/QBECK-slide2.png",
     alt: "Q-BECK",
     arxivUrl: "https://arxiv.org/abs/2611.17245"
+  },
+  {
+    id: "kqbeck",
+    imageSrc: "/assets/preprint/kQBECK-slide3.png",
+    alt: "k-Q-BECK",
+    arxivUrl: "https://arxiv.org/abs/2612.03652"
   }
 ];
 

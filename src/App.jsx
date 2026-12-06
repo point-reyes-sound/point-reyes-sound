@@ -870,6 +870,9 @@ export default function App() {
             <a href="/research/qbeck">
               Q-BECK (arXiv:2611.17245) &rarr;
             </a>
+            <a href="https://arxiv.org/abs/2612.03652" target="_blank" rel="noopener noreferrer">
+              k-Q-BECK (arXiv:2612.03652) &rarr;
+            </a>
             <a href="/public-deck" target="_blank" rel="noopener noreferrer">
               Technical Prospectus &rarr;
             </a>
