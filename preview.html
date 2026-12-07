@@ -8,15 +8,15 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/prs_favicon_180.png?v=6" />
   <link rel="shortcut icon" href="/favicon.ico?v=6" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Phase-Space Cinema — Crystalline Solids &amp; Molecules | Point Reyes Sound</title>
-  <meta name="description" content="3D Wigner phase-space simulations computed with Point Reyes Sound Quantum Boltzmann solvers across Graphene Dirac cones, Diamond spin defects, antiferromagnetic NiO, and molecular bond dissociation." />
+  <title>Phase-Space Cinema &amp; Platform Demo | Point Reyes Sound</title>
+  <meta name="description" content="Narrated platform &amp; Gate-Oxide TCAD demonstration film plus 3D Wigner phase-space simulations across Graphene Dirac cones, Diamond spin defects, antiferromagnetic NiO, and molecular bond dissociation." />
   <meta name="author" content="Point Reyes Sound, Inc." />
   <link rel="canonical" href="https://www.pointreyessound.com/preview" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="video.other" />
   <meta property="og:url" content="https://www.pointreyessound.com/preview" />
-  <meta property="og:title" content="Phase-Space Cinema — Crystalline Solids &amp; Molecules | Point Reyes Sound" />
-  <meta property="og:description" content="3D Wigner phase-space trajectories of crystalline solids and strongly correlated molecules." />
-  <meta property="og:image" content="https://www.pointreyessound.com/preview-films/n2_poster.png" />
+  <meta property="og:title" content="Phase-Space Cinema &amp; Platform Demo | Point Reyes Sound" />
+  <meta property="og:description" content="Deterministic Quantum Boltzmann solvers for semiconductors, defects, crystalline solids, and correlated molecules." />
+  <meta property="og:image" content="https://www.pointreyessound.com/prs_demo_film_poster.jpg" />
   <meta property="og:site_name" content="Point Reyes Sound, Inc." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -70,12 +70,22 @@
       object-fit: cover;
       box-shadow: 0 4px 16px rgba(180, 18, 58, 0.35);
     }
-    .brand-name {
-      font-family: 'EB Garamond', Georgia, serif;
-      font-size: 23px;
-      font-weight: 400;
-      letter-spacing: 0.015em;
-      color: #fff;
+    .demo-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: #dbeafe;
+      text-decoration: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(29, 78, 216, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.38);
+      transition: all 0.2s ease;
+    }
+    .demo-pill:hover {
+      background: rgba(37, 99, 235, 0.42);
+      border-color: rgba(147, 197, 253, 0.72);
+      color: #ffffff;
     }
 
     .stage {
@@ -98,7 +108,15 @@
       position: relative;
       box-shadow: 0 28px 90px rgba(0, 0, 0, 0.96),
                   0 0 38px rgba(130, 180, 255, 0.12);
-      transition: opacity 0.38s ease, transform 0.38s ease;
+      transition: opacity 0.34s ease, transform 0.34s ease;
+    }
+
+    .video-frame.is-landscape {
+      width: min(80vw, 1140px);
+      height: auto;
+      max-height: 74vh;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
     }
 
     .video-frame.is-fading {
@@ -112,6 +130,43 @@
       object-fit: cover;
       display: block;
       background: #010306;
+    }
+
+    .video-frame.is-landscape video {
+      object-fit: contain;
+      background: #000000;
+    }
+
+    .unmute-pill {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(10, 18, 38, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(96, 165, 250, 0.55);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      transition: all 0.2s ease;
+    }
+    .unmute-pill:hover {
+      background: rgba(29, 78, 216, 0.88);
+      border-color: rgba(191, 219, 254, 0.85);
+      transform: translateY(-1px);
+    }
+    .unmute-pill.is-hidden {
+      display: none;
     }
 
     .nav-arrow {
@@ -139,8 +194,8 @@
       border-color: rgba(255, 255, 255, 0.42);
       transform: translateY(-50%) scale(1.06);
     }
-    .nav-arrow.prev { left: max(20px, 6vw); }
-    .nav-arrow.next { right: max(20px, 6vw); }
+    .nav-arrow.prev { left: max(16px, 3.2vw); }
+    .nav-arrow.next { right: max(16px, 3.2vw); }
 
     .bottom-bar {
       display: flex;
@@ -156,11 +211,14 @@
       font-weight: 400;
       color: #ffffff;
       letter-spacing: 0.015em;
+      text-align: center;
     }
     .dots {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
     .dot {
       width: 8px;
@@ -175,6 +233,14 @@
       width: 28px;
       background: #ffffff;
     }
+
+    @media (max-width: 720px) {
+      .page { padding: 14px 14px 18px; }
+      .video-frame.is-landscape { width: 92vw; }
+      .nav-arrow { width: 38px; height: 38px; font-size: 18px; }
+      .nav-arrow.prev { left: 8px; }
+      .nav-arrow.next { right: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -183,13 +249,18 @@
       <a class="brand" href="/" aria-label="Point Reyes Sound">
         <img class="crest" src="/PRS_logo_v2.jpeg" alt="Point Reyes Sound" />
       </a>
+      <a class="demo-pill" href="/demo">Gate-Oxide TCAD Demo &rarr;</a>
     </header>
 
     <main class="stage">
       <button class="nav-arrow prev" onclick="step(-1)" aria-label="Previous">‹</button>
 
-      <div class="video-frame" id="video-frame">
-        <video id="player" autoplay muted playsinline controls></video>
+      <div class="video-frame is-landscape" id="video-frame">
+        <button type="button" class="unmute-pill is-hidden" id="unmute-pill" onclick="enableSound()">
+          <span aria-hidden="true">🔊</span>
+          <span id="unmute-label">Tap for Narration &amp; Sound</span>
+        </button>
+        <video id="player" autoplay playsinline controls></video>
       </div>
 
       <button class="nav-arrow next" onclick="step(1)" aria-label="Next">›</button>
@@ -204,6 +275,13 @@
   <script>
     const FILMS = [
       {
+        title: "Platform & Gate-Oxide TCAD Demo",
+        src: "/prs_demo_film_1080p.mp4",
+        poster: "/prs_demo_film_poster.jpg",
+        landscape: true,
+        voiced: true
+      },
+      {
         title: "Metamorphosis",
         src: "/preview-films/carbon_to_diamond.mp4",
         poster: "/preview-films/carbon_to_diamond_poster.png"
@@ -212,6 +290,16 @@
         title: "Dirac Cone",
         src: "/preview-films/graphene_dirac.mp4",
         poster: "/preview-films/graphene_dirac_poster.png"
+      },
+      {
+        title: "Spin Defect",
+        src: "/preview-films/diamond_vacancy.mp4",
+        poster: "/preview-films/diamond_vacancy_poster.png"
+      },
+      {
+        title: "Superexchange",
+        src: "/preview-films/nio_superexchange.mp4",
+        poster: "/preview-films/nio_superexchange_poster.png"
       },
       {
         title: "Point Defect",
@@ -249,14 +337,37 @@
     const player = document.getElementById("player");
     const capTitle = document.getElementById("cap-title");
     const dotsEl = document.getElementById("dots");
+    const unmutePill = document.getElementById("unmute-pill");
+    const unmuteLabel = document.getElementById("unmute-label");
 
     let activeIdx = 0;
-    let userMuted = true;
+    let userInteractedAudio = false;
+    let userMuted = false;
     let userVolume = 1.0;
+
+    function syncUnmutePill() {
+      const f = FILMS[activeIdx];
+      if (player.muted) {
+        unmuteLabel.textContent = f.voiced ? "Tap for Narration & Sound" : "Tap for Sound";
+        unmutePill.classList.remove("is-hidden");
+      } else {
+        unmutePill.classList.add("is-hidden");
+      }
+    }
+
+    function enableSound() {
+      userInteractedAudio = true;
+      userMuted = false;
+      player.muted = false;
+      player.volume = userVolume || 1.0;
+      player.play().catch(() => {});
+      syncUnmutePill();
+    }
 
     player.addEventListener("volumechange", () => {
       userMuted = player.muted;
       userVolume = player.volume;
+      syncUnmutePill();
     });
 
     player.addEventListener("ended", () => {
@@ -275,20 +386,34 @@
     function loadFilm(idx, animate = true) {
       const f = FILMS[idx];
       const apply = () => {
+        frame.classList.toggle("is-landscape", Boolean(f.landscape));
         player.src = f.src;
         if (f.poster) player.poster = f.poster;
         else player.removeAttribute("poster");
-        player.muted = userMuted;
+
         player.volume = userVolume;
+        player.muted = userInteractedAudio ? userMuted : false;
         player.load();
-        player.play().catch(() => {});
+
+        const playPromise = player.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            syncUnmutePill();
+          }).catch(() => {
+            // Browser blocked unmuted cold autoplay — fall back to muted autoplay + clear unmute pill
+            player.muted = true;
+            player.play().catch(() => {});
+            syncUnmutePill();
+          });
+        }
+
         capTitle.textContent = f.title;
         dots.forEach((d, i) => d.classList.toggle("active", i === idx));
         frame.classList.remove("is-fading");
       };
       if (animate) {
         frame.classList.add("is-fading");
-        setTimeout(apply, 260);
+        setTimeout(apply, 240);
       } else {
         apply();
       }
