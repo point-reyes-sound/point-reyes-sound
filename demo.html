@@ -50,6 +50,24 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.1.0/dist/chartjs-plugin-annotation.min.js"></script>
 
+  <!-- Vercel Web Analytics & Product Action Telemetry -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.prsTrack = function (name, data) {
+      try {
+        if (typeof window.va === 'function') {
+          window.va('event', data ? { name: name, data: data } : { name: name });
+        }
+      } catch (_) {}
+    };
+    (function() {
+      var s = document.createElement('script');
+      s.defer = true;
+      s.src = '/_vercel/insights/script.js';
+      document.head.appendChild(s);
+    })();
+  </script>
+
   <style>
     :root {
       --sky-top: #e6f3ff;
@@ -1232,6 +1250,7 @@
           presetBtns.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           activePreset = btn.dataset.preset;
+          window.prsTrack("demo_run_solver", { preset: activePreset, live: String(isLive), trigger: "preset" });
           renderDrawer();
           runSweep();
         });
@@ -1242,19 +1261,32 @@
           modeBtns.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           isLive = btn.dataset.live === "true";
+          window.prsTrack("demo_run_solver", { preset: activePreset, live: String(isLive), trigger: "mode" });
           renderDrawer();
           runSweep();
         });
       });
 
-      btnRun.addEventListener("click", runSweep);
-      btnExportLut.addEventListener("click", () => exportTable("lut"));
-      btnExportCsv.addEventListener("click", () => exportTable("csv"));
+      btnRun.addEventListener("click", () => {
+        window.prsTrack("demo_run_solver", { preset: activePreset, live: String(isLive), trigger: "run_btn" });
+        runSweep();
+      });
+      btnExportLut.addEventListener("click", () => {
+        window.prsTrack("demo_lut_export", { preset: activePreset });
+        exportTable("lut");
+      });
+      btnExportCsv.addEventListener("click", () => {
+        window.prsTrack("demo_csv_export", { preset: activePreset });
+        exportTable("csv");
+      });
 
       btnToggleApi.addEventListener("click", () => {
         const open = apiDrawer.classList.toggle("open");
         btnToggleApi.classList.toggle("open", open);
-        if (open) renderDrawer();
+        if (open) {
+          window.prsTrack("demo_api_inspect", { action: "open_drawer", preset: activePreset });
+          renderDrawer();
+        }
       });
 
       drawerTabs.forEach((tab) => {
@@ -1267,6 +1299,7 @@
       });
 
       btnCopyWire.addEventListener("click", async () => {
+        window.prsTrack("demo_api_inspect", { action: "copy_curl", tab: activeTab, preset: activePreset });
         try {
           await navigator.clipboard.writeText(wireCode.textContent);
           btnCopyWire.textContent = "Copied";

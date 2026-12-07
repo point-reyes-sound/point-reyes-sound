@@ -17,6 +17,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.prsTrack = function (name, data) {
+        try { if (typeof window.va === 'function') window.va('event', data ? { name: name, data: data } : { name: name }); } catch (_) {}
+      };
+      (function() {
+        var s = document.createElement('script');
+        s.defer = true;
+        s.src = '/_vercel/insights/script.js';
+        document.head.appendChild(s);
+      })();
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('/demo') !== -1) window.prsTrack('cta_demo_click', { from: 'research_qbescf' });
+        else if (href.indexOf('arxiv.org/') !== -1 || href.indexOf('zenodo.org/') !== -1) window.prsTrack('paper_outbound_click', { href: href, from: 'research_qbescf' });
+      }, { passive: true });
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

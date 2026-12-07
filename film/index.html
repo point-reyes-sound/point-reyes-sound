@@ -44,6 +44,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Vercel Web Analytics & Film Engagement Telemetry -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.prsTrack = function (name, data) {
+      try {
+        if (typeof window.va === 'function') {
+          window.va('event', data ? { name: name, data: data } : { name: name });
+        }
+      } catch (_) {}
+    };
+    (function() {
+      var s = document.createElement('script');
+      s.defer = true;
+      s.src = '/_vercel/insights/script.js';
+      document.head.appendChild(s);
+    })();
+  </script>
+
   <!-- Schema.org VideoObject Structured Data (Google Watch Page Compliant) -->
   <script type="application/ld+json">
   {
@@ -974,6 +992,7 @@
     function seekVideo(seconds) {
       const vid = document.getElementById('mainFilmVideo');
       const overlay = document.getElementById('playOverlay');
+      window.prsTrack('film_chapter_seek', { seconds: String(seconds), mode: currentMode });
       if (vid) {
         vid.currentTime = seconds;
         vid.play().then(() => {
@@ -985,10 +1004,32 @@
     window.addEventListener('DOMContentLoaded', () => {
       const vid = document.getElementById('mainFilmVideo');
       const overlay = document.getElementById('playOverlay');
+      const playTracked = {};
+      const pct80Tracked = {};
 
-      vid.addEventListener('play', () => overlay.classList.add('hidden'));
+      vid.addEventListener('play', () => {
+        overlay.classList.add('hidden');
+        if (!playTracked[currentMode]) {
+          playTracked[currentMode] = true;
+          window.prsTrack('film_play', { mode: currentMode });
+        }
+      });
+      vid.addEventListener('timeupdate', () => {
+        if (!pct80Tracked[currentMode] && vid.duration > 0 && vid.currentTime / vid.duration >= 0.8) {
+          pct80Tracked[currentMode] = true;
+          window.prsTrack('film_demo_80pct', { mode: currentMode });
+        }
+      });
       vid.addEventListener('pause', () => overlay.classList.remove('hidden'));
       vid.addEventListener('ended', () => overlay.classList.remove('hidden'));
+
+      document.addEventListener('click', (e) => {
+        const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        const href = a.getAttribute('href') || '';
+        if (href === '/demo') window.prsTrack('cta_demo_click', { from: 'film' });
+        else if (href === '/preview') window.prsTrack('cta_preview_click', { from: 'film' });
+      }, { passive: true });
 
       const params = new URLSearchParams(window.location.search);
       const isDeck = params.has('deck') || params.get('v') === 'deck';

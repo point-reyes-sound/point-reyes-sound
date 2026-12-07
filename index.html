@@ -55,12 +55,33 @@
     <!-- Vercel Web Analytics (100% Free Hobby Tier, Zero npm Dependencies) -->
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.prsTrack = function (name, data) {
+        try {
+          if (typeof window.va === 'function') {
+            window.va('event', data ? { name: name, data: data } : { name: name });
+          }
+        } catch (_) {}
+      };
       (function() {
         var s = document.createElement('script');
         s.defer = true;
         s.src = '/_vercel/insights/script.js';
         document.head.appendChild(s);
       })();
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href === '/demo' || href.indexOf('pointreyessound.com/demo') !== -1) {
+          window.prsTrack('cta_demo_click', { from: 'home' });
+        } else if (href === '/preview' || href.indexOf('pointreyessound.com/preview') !== -1) {
+          window.prsTrack('cta_preview_click', { from: 'home' });
+        } else if (href.indexOf('api.pointreyessound.com/docs') !== -1) {
+          window.prsTrack('cta_api_docs_click', { from: 'home' });
+        } else if (href.indexOf('arxiv.org/') !== -1 || href.indexOf('zenodo.org/') !== -1) {
+          window.prsTrack('paper_outbound_click', { href: href, from: 'home' });
+        }
+      }, { passive: true });
     </script>
 
     <!-- Ecosystem Authoritative Linked-Data JSON-LD Knowledge Graph -->

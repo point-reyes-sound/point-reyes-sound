@@ -21,6 +21,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.prsTrack = function (name, data) {
+      try {
+        if (typeof window.va === 'function') {
+          window.va('event', data ? { name: name, data: data } : { name: name });
+        }
+      } catch (_) {}
+    };
+    (function() {
+      var s = document.createElement('script');
+      s.defer = true;
+      s.src = '/_vercel/insights/script.js';
+      document.head.appendChild(s);
+    })();
+  </script>
   <style>
     :root {
       --bg-black: #000000;
@@ -344,6 +360,16 @@
     let userInteractedAudio = false;
     let userMuted = false;
     let userVolume = 1.0;
+    let demo80Tracked = false;
+    let unmuteTracked = false;
+    let coldFallbackMuted = false;
+
+    const demoPillLink = document.querySelector(".demo-pill");
+    if (demoPillLink) {
+      demoPillLink.addEventListener("click", () => {
+        window.prsTrack("cta_demo_click", { from: "preview", slide: FILMS[activeIdx].title });
+      });
+    }
 
     function syncUnmutePill() {
       const f = FILMS[activeIdx];
@@ -360,14 +386,30 @@
       userMuted = false;
       player.muted = false;
       player.volume = userVolume || 1.0;
+      if (!unmuteTracked) {
+        unmuteTracked = true;
+        window.prsTrack("preview_unmute", { film: FILMS[activeIdx].title, trigger: "pill" });
+      }
       player.play().catch(() => {});
       syncUnmutePill();
     }
 
     player.addEventListener("volumechange", () => {
+      if (!player.muted && coldFallbackMuted && !unmuteTracked) {
+        userInteractedAudio = true;
+        unmuteTracked = true;
+        window.prsTrack("preview_unmute", { film: FILMS[activeIdx].title, trigger: "controls" });
+      }
       userMuted = player.muted;
       userVolume = player.volume;
       syncUnmutePill();
+    });
+
+    player.addEventListener("timeupdate", () => {
+      if (activeIdx === 0 && !demo80Tracked && player.duration > 0 && player.currentTime / player.duration >= 0.8) {
+        demo80Tracked = true;
+        window.prsTrack("preview_demo_80pct", { audible: String(!player.muted) });
+      }
     });
 
     player.addEventListener("ended", () => {
@@ -401,6 +443,7 @@
             syncUnmutePill();
           }).catch(() => {
             // Browser blocked unmuted cold autoplay — fall back to muted autoplay + clear unmute pill
+            coldFallbackMuted = true;
             player.muted = true;
             player.play().catch(() => {});
             syncUnmutePill();
@@ -423,6 +466,7 @@
       const next = ((i % FILMS.length) + FILMS.length) % FILMS.length;
       if (next === activeIdx) return;
       activeIdx = next;
+      window.prsTrack("preview_slide_view", { index: String(activeIdx), title: FILMS[activeIdx].title });
       loadFilm(activeIdx, true);
     }
     function step(delta) { goTo(activeIdx + delta); }
