@@ -299,7 +299,7 @@ export function parseWorldPrompt(rawText) {
     if (/\b(dirac|k[- ]?point|cone|apex|massless)\b/.test(q)) targetU = 5.0 / 7.0;
     else if (/\bgamma\b/.test(q)) targetU = 0.02;
   } else if (
-    /\b(spin defect|qubit|neutral vacancy|gr1|vc0|jahn[- ]?teller|ruby|missing carbon|vacancy in diamond|diamond defect|diamond vacancy)\b/.test(q)
+    /\b(spin defect|qubit|neutral vacancy|vacancy|gr1|vc0|jahn[- ]?teller|ruby|missing carbon|vacancy in diamond|diamond defect|diamond vacancy)\b/.test(q)
   ) {
     worldId = "diamond-vacancy";
     if (/\b(jahn|d2d|relax|distort)\b/.test(q)) targetU = 0.50;
@@ -310,7 +310,7 @@ export function parseWorldPrompt(rawText) {
     worldId = "nio-superexchange";
     targetU = 0.50;
   } else if (
-    /\b(sio2|silicon|gate[- ]?oxide|transistor|tcad|sentaurus|oxygen vacancy|dielectric|cmos|semiconductor|quartz)\b/.test(q)
+    /\b(sio2|silica|silicon|gate[- ]?oxide|transistor|tcad|sentaurus|oxygen vacancy|dielectric|cmos|semiconductor|quartz|glass)\b/.test(q)
   ) {
     worldId = "sio2-vacancy";
     if (/\b(stretch|strain|rupture|break|trap|failure|spike)\b/.test(q)) targetU = 0.48;

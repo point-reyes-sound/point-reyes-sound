@@ -8,26 +8,26 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/prs_favicon_192.png?v=6" />
   <link rel="apple-touch-icon" sizes="180x180" href="/prs_favicon_180.png?v=6" />
   <link rel="shortcut icon" href="/favicon.ico?v=6" />
-  <title>Quantum Worlds — Speak Matter Into Phase Space | Point Reyes Sound</title>
-  <meta name="description" content="Multimodal Quantum World Slate by Point Reyes Sound. Speak an audio prompt to materialize real 3D crystalline solids, Dirac cones, spin defects, gate-oxide vacancies, and Wigner phase-space soundscapes." />
+  <title>Quantum Worlds — Speak a World | Point Reyes Sound</title>
+  <meta name="description" content="Speak a material world into existence. Multimodal 3D Wigner phase-space and quantum acoustic instrument by Point Reyes Sound." />
   <meta name="keywords" content="Point Reyes Sound, Quantum Worlds, Interactive Wigner Phase Space, Audio to Material Simulation, Graphene Dirac Cone, Diamond Spin Defect, Antiferromagnetic NiO, Quantum Sonification" />
   <link rel="canonical" href="https://www.pointreyessound.com/worlds" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.pointreyessound.com/worlds" />
-  <meta property="og:title" content="Quantum Worlds — Speak Matter Into Phase Space | Point Reyes Sound" />
-  <meta property="og:description" content="Speak an audio prompt to materialize 3D quantum crystals, Wigner phase-space fluids, and live harmonic soundscapes." />
+  <meta property="og:title" content="Quantum Worlds — Speak a World | Point Reyes Sound" />
+  <meta property="og:description" content="Speak an audio prompt to materialize real 3D quantum crystals, Wigner phase-space fluids, and live harmonic sound." />
   <meta property="og:image" content="https://www.pointreyessound.com/figures/point-reyes-sound-quantum-worlds-ipad.png" />
   <meta property="og:image:width" content="1600" />
-  <meta property="og:image:height" content="1153" />
+  <meta property="og:image:height" content="1067" />
   <meta property="og:site_name" content="Point Reyes Sound, Inc." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Quantum Worlds — Speak Matter Into Phase Space | Point Reyes Sound" />
-  <meta name="twitter:description" content="Multimodal 3D Wigner phase-space &amp; acoustic material world generator by Point Reyes Sound." />
+  <meta name="twitter:title" content="Quantum Worlds — Speak a World | Point Reyes Sound" />
+  <meta name="twitter:description" content="Speak an audio prompt to materialize real 3D quantum crystals and Wigner phase-space sound." />
   <meta name="twitter:image" content="https://www.pointreyessound.com/figures/point-reyes-sound-quantum-worlds-ipad.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
 
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -45,11 +45,7 @@
   <style>
     :root {
       --serif: "EB Garamond", Georgia, serif;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, monospace;
-      --gold: #f8df98;
-      --crimson: #e11d48;
-      --sapphire: #3b82f6;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -59,58 +55,87 @@
       height: 100%;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 68% 58% at 50% 48%, rgba(28, 56, 128, 0.22) 0%, rgba(138, 18, 48, 0.08) 46%, rgba(2, 4, 10, 0) 78%),
-        #02040a;
+        radial-gradient(ellipse 62% 54% at 50% 50%, rgba(28, 56, 128, 0.16) 0%, rgba(128, 16, 46, 0.055) 44%, rgba(2, 3, 7, 0) 76%),
+        #020307;
       color: #f8fafc;
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: clamp(10px, 2.2vh, 22px);
     }
 
     /* =========================================================================
-       PHYSICAL IPAD PRO 4:3 MACHINED TITANIUM & OBSIDIAN GLASS FORM FACTOR
+       SPACE-BLACK IPAD PRO 4:3 CHASSIS (APPLE INDUSTRIAL DESIGN)
        ========================================================================= */
-    .ipad-chassis {
+    .ipad-frame {
       position: relative;
-      width: min(96vw, calc((100dvh - 28px) * 4 / 3), 1200px);
+      width: min(94vw, calc((100dvh - clamp(20px, 4.4vh, 44px)) * 4 / 3), 1160px);
       aspect-ratio: 4 / 3;
-      padding: 11px;
-      border-radius: 30px;
-      background: linear-gradient(145deg, #273042 0%, #0d121c 48%, #1d2536 100%);
+      padding: clamp(9px, 1.35vh, 13px);
+      border-radius: clamp(24px, 3.2vh, 34px);
+      background:
+        linear-gradient(155deg, #2d3545 0%, #11151f 28%, #090c13 55%, #171d29 84%, #262e3e 100%);
       box-shadow:
-        0 34px 90px rgba(0, 0, 0, 0.88),
-        0 0 0 1px rgba(226, 238, 255, 0.18),
-        inset 0 1px 1px rgba(255, 255, 255, 0.24);
+        0 40px 110px rgba(0, 0, 0, 0.92),
+        0 12px 32px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.15),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.07);
       display: flex;
       user-select: none;
     }
 
-    /* Subtle iPad landscape top-center camera lens dot */
-    .ipad-camera-dot {
+    /* Subtle machined hardware volume buttons along top-right & power on left edge */
+    .ipad-frame::before {
+      content: "";
       position: absolute;
-      top: 4px;
+      top: -2px;
+      left: 72px;
+      width: 34px;
+      height: 2px;
+      border-radius: 2px 2px 0 0;
+      background: rgba(210, 224, 248, 0.24);
+      box-shadow: 42px 0 0 rgba(210, 224, 248, 0.24);
+      pointer-events: none;
+    }
+    .ipad-frame::after {
+      content: "";
+      position: absolute;
+      left: -2px;
+      top: 66px;
+      width: 2px;
+      height: 30px;
+      border-radius: 2px 0 0 2px;
+      background: rgba(210, 224, 248, 0.22);
+      pointer-events: none;
+    }
+
+    /* Micro TrueDepth landscape camera lens */
+    .ipad-camera {
+      position: absolute;
+      top: clamp(3px, 0.45vh, 4.5px);
       left: 50%;
       transform: translateX(-50%);
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #253b6e 0%, #050811 75%);
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
-      z-index: 50;
+      background: radial-gradient(circle at 34% 34%, #2e4b8a 0%, #050811 72%);
+      box-shadow: 0 0 0 0.75px rgba(255, 255, 255, 0.10);
+      z-index: 60;
       pointer-events: none;
     }
 
-    .ipad-screen {
+    .ipad-glass {
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 20px;
+      border-radius: clamp(16px, 2.2vh, 22px);
       background: #000000;
       overflow: hidden;
-      box-shadow: inset 0 0 0 1px rgba(180, 210, 255, 0.14);
+      box-shadow: inset 0 0 0 0.75px rgba(255, 255, 255, 0.09);
     }
 
     #world-canvas {
@@ -126,14 +151,26 @@
       cursor: grabbing;
     }
 
-    /* Genesis flash/veil during audio-prompt world creation */
+    /* Soft OLED bottom vignette so floating orb reads cleanly */
+    .vignette-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 30%;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.56) 62%, rgba(0, 0, 0, 0.86) 100%);
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    /* Soft Genesis dissolve veil during world morph */
     .genesis-veil {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, rgba(76, 132, 255, 0.22), rgba(0, 0, 0, 0.92));
+      background: radial-gradient(circle at 50% 48%, rgba(82, 138, 255, 0.14) 0%, rgba(0, 0, 0, 0.88) 72%);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.36s ease;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 18;
     }
     .genesis-veil.is-active {
@@ -141,516 +178,532 @@
     }
 
     /* =========================================================================
-       TOP IPAD GLASS STATUS & ACTION BAR
+       TOP BAR — PURE CREST, 1 WORD TITLE, 4 VISIONOS ICON DISCS
        ========================================================================= */
-    .slate-topbar {
+    .topbar {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      padding: 14px 18px 10px;
-      display: flex;
+      padding: clamp(14px, 2.2vh, 22px) clamp(16px, 2.4vw, 26px);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 100%);
       z-index: 30;
       pointer-events: none;
     }
 
-    .slate-brand {
+    .crest-link {
+      justify-self: start;
       display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      color: #f8fafc;
       pointer-events: auto;
+      border-radius: 8px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      opacity: 0.90;
     }
-    .slate-brand img {
-      width: 26px;
-      height: 26px;
-      border-radius: 5px;
-      border: 1px solid rgba(248, 223, 152, 0.45);
+    .crest-link:hover {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+    .crest-link img {
+      width: clamp(26px, 3.4vh, 32px);
+      height: clamp(26px, 3.4vh, 32px);
+      border-radius: 7px;
+      border: 0.5px solid rgba(255, 255, 255, 0.22);
       object-fit: cover;
-    }
-    .slate-brand-text {
-      font-family: var(--serif);
-      font-size: 0.86rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(236, 244, 255, 0.88);
-      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(155, 22, 42, 0.28);
     }
 
-    .slate-actions {
+    /* WORD 1 OF 4 */
+    .world-name {
+      justify-self: center;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.35rem, 2.8vh, 2.05rem);
+      letter-spacing: 0.025em;
+      line-height: 1;
+      color: rgba(248, 251, 255, 0.94);
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.85);
+      transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+    .world-name.is-switching {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    .icon-cluster {
+      justify-self: end;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       pointer-events: auto;
-      flex-wrap: wrap;
-      justify-content: flex-end;
     }
 
-    .glass-pill {
-      appearance: none;
-      border: 1px solid rgba(206, 226, 255, 0.22);
-      background: rgba(8, 15, 32, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: #e8f1ff;
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-family: var(--mono);
-      font-size: 0.69rem;
-      letter-spacing: 0.03em;
+    .icon-disc {
+      position: relative;
+      width: clamp(30px, 3.8vh, 35px);
+      height: clamp(30px, 3.8vh, 35px);
+      border-radius: 50%;
+      border: 0.5px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      color: rgba(238, 244, 255, 0.78);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       text-decoration: none;
+      box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.18);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+    }
+    .icon-disc:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+    .icon-disc.is-active {
+      border-color: rgba(248, 223, 152, 0.52);
+      background: rgba(248, 223, 152, 0.10);
+      color: #f8df98;
+    }
+    .icon-disc.is-recording {
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fb7185;
+    }
+    .rec-ring {
+      position: absolute;
+      inset: -1px;
+      width: calc(100% + 2px);
+      height: calc(100% + 2px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+      opacity: 0;
+    }
+    .icon-disc.is-recording .rec-ring {
+      opacity: 1;
+    }
+    .rec-ring circle {
+      fill: none;
+      stroke: #f43f5e;
+      stroke-width: 2;
+      stroke-dasharray: 106.8;
+      stroke-dashoffset: 106.8;
+      stroke-linecap: round;
+    }
+    .icon-disc.is-recording .rec-ring circle {
+      animation: recSweep 6s linear forwards;
+    }
+    @keyframes recSweep {
+      from { stroke-dashoffset: 106.8; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    /* Whisper side chevrons */
+    .side-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: rgba(232, 242, 255, 0.20);
+      font-size: 1.85rem;
+      font-weight: 200;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      transition: all 0.18s ease;
-      white-space: nowrap;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 24;
+      transition: color 0.22s ease, transform 0.22s ease;
     }
-    .glass-pill:hover {
-      border-color: rgba(248, 223, 152, 0.55);
-      background: rgba(18, 32, 64, 0.86);
-      color: #ffffff;
+    .side-arrow:hover {
+      color: rgba(255, 255, 255, 0.82);
     }
-    .glass-pill.is-sound-on {
-      border-color: rgba(248, 223, 152, 0.65);
-      color: var(--gold);
-      box-shadow: 0 0 16px rgba(248, 223, 152, 0.16);
-    }
-    .glass-pill.is-recording {
-      border-color: rgba(244, 63, 94, 0.85);
-      background: rgba(136, 19, 55, 0.72);
-      color: #ffe4e6;
-    }
-    .glass-pill.tcad-cta {
-      border-color: rgba(59, 130, 246, 0.45);
-      background: rgba(23, 45, 98, 0.62);
-    }
+    .side-arrow.prev { left: 10px; }
+    .side-arrow.prev:hover { transform: translate(-2px, -50%); }
+    .side-arrow.next { right: 10px; }
+    .side-arrow.next:hover { transform: translate(2px, -50%); }
 
     /* =========================================================================
-       EDITORIAL WORLD HEADER & INTUITION SUBTITLE (UPPER-LEFT GLASS OVERLAY)
+       BOTTOM FLOATING SIRI / VISIONOS VOICE ORB CLUSTER (ZERO BOXES)
        ========================================================================= */
-    .world-editorial {
+    .bottom-cluster {
       position: absolute;
-      top: 50px;
-      left: 22px;
-      max-width: min(325px, 44%);
-      z-index: 24;
+      left: 50%;
+      bottom: clamp(14px, 2.2vh, 22px);
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(8px, 1.25vh, 12px);
+      z-index: 30;
       pointer-events: none;
-    }
-    .world-kicker {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold);
-      opacity: 0.92;
-      margin-bottom: 3px;
-      white-space: nowrap;
-    }
-    .world-title {
-      font-family: var(--serif);
-      font-size: clamp(1.55rem, 2.7vw, 2.25rem);
-      font-weight: 600;
-      line-height: 1.04;
-      color: #ffffff;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
-    }
-    .world-subtitle {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(0.92rem, 1.35vw, 1.08rem);
-      color: rgba(214, 232, 255, 0.90);
-      margin-top: 3px;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92);
-    }
-    .world-intuition {
-      margin-top: 7px;
-      font-size: 0.76rem;
-      line-height: 1.45;
-      color: rgba(196, 214, 240, 0.78);
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);
+      width: min(440px, 86%);
     }
 
-    /* Live spoken prompt whisper toast */
-    .prompt-banner {
-      position: absolute;
-      top: 52px;
-      right: 20px;
-      max-width: 320px;
-      background: rgba(8, 16, 36, 0.82);
-      border: 1px solid rgba(248, 223, 152, 0.40);
-      backdrop-filter: blur(12px);
-      border-radius: 12px;
-      padding: 8px 12px;
+    /* Transient live transcript whisper — ONLY visible while speaking */
+    .transcript-whisper {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 0.88rem;
-      color: #f8fafc;
-      z-index: 28;
+      font-size: clamp(0.95rem, 1.65vh, 1.18rem);
+      color: rgba(242, 247, 255, 0.88);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
+      text-align: center;
+      min-height: 1.3em;
       opacity: 0;
-      transform: translateY(-6px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transform: translateY(4px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
       pointer-events: none;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
-    .prompt-banner.is-visible {
+    .transcript-whisper.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Projected 3D Phase-Space Axis Labels */
-    .axis-tag {
-      position: absolute;
-      pointer-events: none;
-      z-index: 15;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.15rem;
-      color: #eaf2ff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.96);
-      transform: translate(-50%, -50%);
-      white-space: nowrap;
-    }
-    .axis-tag.mom {
-      color: #ffbfd6;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.96), 0 0 10px rgba(232, 34, 88, 0.55);
-    }
-    .axis-tag sub {
-      font-size: 0.68em;
-      vertical-align: -0.2em;
-    }
-
-    /* =========================================================================
-       BOTTOM MULTIMODAL VOICE + COORDINATE GLASS DOCK
-       ========================================================================= */
-    .multimodal-dock {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 12px;
-      z-index: 30;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      background: rgba(6, 12, 26, 0.76);
-      border: 1px solid rgba(196, 220, 255, 0.18);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-radius: 18px;
-      padding: 9px 13px 10px;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
-    }
-
-    /* Coordinate Scrubber Row */
-    .scrubber-row {
-      display: flex;
+    /* Hairline glass coordinate thread */
+    .scrubber-wrap {
+      display: inline-flex;
       align-items: center;
       gap: 10px;
+      width: min(216px, 60%);
+      pointer-events: auto;
+      opacity: 0.62;
+      transition: opacity 0.24s ease;
     }
-    .play-toggle {
-      width: 24px;
-      height: 24px;
+    .scrubber-wrap:hover,
+    .scrubber-wrap:focus-within {
+      opacity: 1;
+    }
+    .play-dot {
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      border: 1px solid rgba(206, 226, 255, 0.26);
-      background: rgba(15, 28, 56, 0.8);
-      color: #eaf2ff;
-      font-size: 0.65rem;
-      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: rgba(235, 244, 255, 0.82);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
       flex-shrink: 0;
+      padding: 0;
     }
-    .coord-caption {
-      font-family: var(--mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(196, 216, 244, 0.72);
-      white-space: nowrap;
-    }
-    .coord-slider {
+    .coord-thread {
       flex: 1;
       -webkit-appearance: none;
       appearance: none;
-      height: 4px;
+      height: 2px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(59, 130, 246, 0.45), rgba(225, 29, 72, 0.65));
+      background: linear-gradient(90deg, rgba(160, 200, 255, 0.42), rgba(244, 63, 94, 0.68));
       outline: none;
       cursor: pointer;
     }
-    .coord-slider::-webkit-slider-thumb {
+    .coord-thread::-webkit-slider-thumb {
       -webkit-appearance: none;
-      width: 13px;
-      height: 13px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 0 10px rgba(248, 223, 152, 0.9);
-      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+      transition: transform 0.16s ease;
     }
-    .coord-readout {
-      font-family: var(--mono);
-      font-size: 0.71rem;
-      color: var(--gold);
-      white-space: nowrap;
-      min-width: 170px;
-      text-align: right;
+    .coord-thread::-webkit-slider-thumb:hover {
+      transform: scale(1.3);
     }
 
-    /* Voice Orb + Prompt Input + Spectrum Bars */
-    .voice-row {
+    /* Luminous Liquid-Glass Voice Orb */
+    .orb-shell {
+      position: relative;
+      width: clamp(46px, 6.2vh, 56px);
+      height: clamp(46px, 6.2vh, 56px);
       display: flex;
       align-items: center;
-      gap: 9px;
+      justify-content: center;
+      pointer-events: auto;
     }
 
-    .mic-orb {
-      height: 36px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(248, 223, 152, 0.48);
-      background: linear-gradient(135deg, rgba(29, 78, 216, 0.88) 0%, rgba(159, 18, 57, 0.92) 100%);
+    .orb-halo {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.34) 0%, rgba(225, 29, 72, 0.22) 48%, rgba(0, 0, 0, 0) 74%);
+      transform: scale(0.92);
+      opacity: 0.55;
+      pointer-events: none;
+      transition: transform 0.08s linear, opacity 0.2s ease;
+      filter: blur(5px);
+    }
+    .orb-shell.is-listening .orb-halo {
+      opacity: 1;
+    }
+
+    .orb-btn {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 0.75px solid rgba(255, 255, 255, 0.32);
+      background: #070d1c;
       color: #ffffff;
-      font-family: var(--sans);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
       cursor: pointer;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.72),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.42),
+        inset 0 -4px 12px rgba(225, 29, 72, 0.35);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+    }
+    .orb-btn:hover {
+      transform: scale(1.07);
+      border-color: rgba(255, 255, 255, 0.54);
+    }
+    .orb-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Rotating Siri-like sapphire-crimson-pearl liquid plasma inside the orb */
+    .orb-plasma {
+      position: absolute;
+      inset: -38%;
+      background: conic-gradient(
+        from 0deg,
+        rgba(37, 99, 235, 0.90),
+        rgba(147, 197, 253, 0.78),
+        rgba(225, 29, 72, 0.92),
+        rgba(248, 223, 152, 0.65),
+        rgba(37, 99, 235, 0.90)
+      );
+      filter: blur(9px);
+      opacity: 0.72;
+      animation: plasmaSpin 9s linear infinite;
+      pointer-events: none;
+    }
+    .orb-shell.is-listening .orb-plasma {
+      opacity: 0.96;
+      animation-duration: 2.2s;
+    }
+    @keyframes plasmaSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Specular glass sheen cap */
+    .orb-btn::after {
+      content: "";
+      position: absolute;
+      top: 4%;
+      left: 14%;
+      right: 14%;
+      height: 44%;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+    .orb-btn svg {
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.55));
+    }
+
+    /* WORDS 2, 3, 4 OF 4 — "Speak a world" (click to type silently if desired) */
+    .speak-cue {
+      appearance: none;
+      border: none;
+      background: transparent;
+      font-family: var(--sans);
+      font-size: clamp(0.68rem, 1.15vh, 0.76rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: rgba(235, 242, 255, 0.56);
+      cursor: text;
+      pointer-events: auto;
+      padding: 2px 8px;
+      transition: color 0.2s ease;
+    }
+    .speak-cue:hover {
+      color: rgba(248, 251, 255, 0.88);
+    }
+    .speak-cue.is-hidden {
+      display: none;
+    }
+
+    /* Invisible-at-rest silent text input revealed ONLY when user clicks text or types */
+    .silent-form {
+      display: none;
+      pointer-events: auto;
+      width: min(300px, 82vw);
+    }
+    .silent-form.is-open {
+      display: block;
+    }
+    .silent-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 0.75px solid rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.96rem;
+      text-align: center;
+      padding: 2px 6px 4px;
+      outline: none;
+    }
+
+    /* 6 iOS pagination micro-dots */
+    .dots {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      flex-shrink: 0;
-      box-shadow: 0 4px 18px rgba(190, 24, 93, 0.32);
-      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      pointer-events: auto;
+      margin-top: 1px;
     }
-    .mic-orb:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 22px rgba(225, 29, 72, 0.48);
-    }
-    .mic-orb.is-listening {
-      background: linear-gradient(135deg, #e11d48 0%, #f59e0b 100%);
-      animation: pulseMic 1.15s infinite ease-in-out;
-    }
-    @keyframes pulseMic {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); }
-      50% { box-shadow: 0 0 0 9px rgba(225, 29, 72, 0); }
-    }
-
-    .prompt-box {
-      flex: 1;
-      height: 36px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      background: rgba(3, 7, 18, 0.78);
-      border: 1px solid rgba(148, 178, 224, 0.24);
+    .dot {
+      width: 5px;
+      height: 5px;
       border-radius: 999px;
-      padding: 0 6px 0 14px;
-      gap: 8px;
-    }
-    .prompt-box:focus-within {
-      border-color: rgba(248, 223, 152, 0.55);
-    }
-
-    .prompt-input {
-      flex: 1;
-      background: transparent;
       border: none;
-      outline: none;
-      color: #f8fafc;
-      font-family: var(--sans);
-      font-size: 0.80rem;
-      min-width: 0;
-    }
-    .prompt-input::placeholder {
-      color: rgba(180, 200, 230, 0.52);
-    }
-
-    .voice-bars {
-      display: none;
-      align-items: center;
-      gap: 2px;
-      height: 18px;
-      padding-right: 4px;
-    }
-    .voice-bars.is-active {
-      display: inline-flex;
-    }
-    .voice-bar {
-      width: 2.5px;
-      height: 4px;
-      border-radius: 2px;
-      background: linear-gradient(180deg, #f8df98, #f43f5e);
-      transition: height 0.06s linear;
-    }
-
-    .prompt-go {
-      height: 26px;
-      padding: 0 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(206, 226, 255, 0.22);
-      background: rgba(30, 58, 138, 0.55);
-      color: #e2efff;
-      font-family: var(--mono);
-      font-size: 0.68rem;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.24);
       cursor: pointer;
-      flex-shrink: 0;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease;
     }
-    .prompt-go:hover {
-      background: rgba(37, 99, 235, 0.75);
-      color: #ffffff;
+    .dot:hover {
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .dot.active {
+      width: 18px;
+      background: rgba(255, 255, 255, 0.86);
     }
 
-    /* Quick-Intuition World Selector Strip */
-    .world-chips {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .world-chips::-webkit-scrollbar { display: none; }
-
-    .world-chip {
-      appearance: none;
-      border: 1px solid rgba(176, 204, 245, 0.18);
-      background: rgba(12, 22, 46, 0.62);
-      color: rgba(214, 230, 252, 0.82);
+    /* Subtle iPadOS home-indicator hairline */
+    .home-bar {
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: clamp(86px, 11vw, 118px);
+      height: 3.5px;
       border-radius: 999px;
-      padding: 4px 10px;
-      font-family: var(--sans);
-      font-size: 0.71rem;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.16s ease;
-    }
-    .world-chip:hover {
-      border-color: rgba(248, 223, 152, 0.45);
-      color: #ffffff;
-    }
-    .world-chip.active {
-      background: rgba(37, 99, 235, 0.34);
-      border-color: rgba(248, 223, 152, 0.68);
-      color: var(--gold);
+      background: rgba(255, 255, 255, 0.20);
+      pointer-events: none;
+      z-index: 35;
     }
 
-    @media (max-width: 740px) and (orientation: portrait) {
-      html, body { padding: 6px; }
-      .ipad-chassis {
-        width: 97vw;
-        height: min(95dvh, 820px);
+    @media (max-width: 720px) and (orientation: portrait) {
+      html, body { padding: 8px; }
+      .ipad-frame {
+        width: 96vw;
+        height: min(94dvh, 840px);
         aspect-ratio: auto;
-        padding: 8px;
-        border-radius: 24px;
+        padding: 9px;
+        border-radius: 28px;
       }
-      .world-editorial {
-        max-width: 88%;
-        top: 46px;
-        left: 14px;
-      }
-      .world-intuition { display: none; }
-      .coord-readout { min-width: 115px; font-size: 0.65rem; }
-      .slate-brand-text { font-size: 0.74rem; letter-spacing: 0.08em; }
+      .side-arrow { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="ipad-chassis" role="application" aria-label="Point Reyes Sound Multimodal Quantum World Slate">
-    <div class="ipad-camera-dot"></div>
+  <div class="ipad-frame" role="application" aria-label="Point Reyes Sound Quantum Worlds">
+    <div class="ipad-camera"></div>
 
-    <div class="ipad-screen">
+    <div class="ipad-glass">
       <canvas id="world-canvas"></canvas>
+      <div class="vignette-bottom"></div>
       <div class="genesis-veil" id="genesis-veil"></div>
 
-      <!-- Top iPad Glass Bezel Controls -->
-      <header class="slate-topbar">
-        <a class="slate-brand" href="/" title="Point Reyes Sound Home">
+      <!-- Top Bar: Crest + Word 1 + 4 Icon Discs -->
+      <header class="topbar">
+        <a class="crest-link" href="/" aria-label="Point Reyes Sound Home" title="Point Reyes Sound">
           <img src="/PRS_logo_v2.jpeg" alt="Point Reyes Sound" />
-          <span class="slate-brand-text">Point Reyes Sound &middot; Worlds</span>
         </a>
 
-        <div class="slate-actions">
-          <button type="button" class="glass-pill" id="btn-sound" title="Toggle live quantum harmonic sonification">
-            <svg id="sound-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <h1 class="world-name" id="world-name">Metamorphosis</h1>
+
+        <div class="icon-cluster">
+          <button type="button" class="icon-disc" id="btn-sound" aria-label="Toggle Sound" title="Sound">
+            <svg id="sound-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <line x1="23" y1="9" x2="17" y2="15"></line>
-              <line x1="17" y1="9" x2="23" y2="15"></line>
+              <line x1="22" y1="9" x2="16" y2="15"></line>
+              <line x1="16" y1="9" x2="22" y2="15"></line>
             </svg>
-            <span id="sound-label">Sound Off</span>
           </button>
-          <button type="button" class="glass-pill" id="btn-record" title="Record 6-second video clip with live quantum sound">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <circle cx="12" cy="12" r="8"></circle>
+
+          <button type="button" class="icon-disc" id="btn-record" aria-label="Record 6-Second Clip" title="Record clip">
+            <svg class="rec-ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="17"></circle></svg>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="9"></circle>
             </svg>
-            <span id="record-label">Record Clip</span>
           </button>
-          <button type="button" class="glass-pill" id="btn-share" title="Copy permalink to this Quantum World">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+
+          <button type="button" class="icon-disc" id="btn-share" aria-label="Copy World Link" title="Share link">
+            <svg id="share-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+              <polyline points="16 6 12 2 8 6"></polyline>
+              <line x1="12" y1="2" x2="12" y2="15"></line>
             </svg>
-            <span id="share-label">Share</span>
           </button>
-          <a class="glass-pill tcad-cta" href="/demo">TCAD Demo &rarr;</a>
+
+          <a class="icon-disc" href="/demo" aria-label="Gate-Oxide TCAD Workstation" title="TCAD Demo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
         </div>
       </header>
 
-      <!-- Editorial World Title & Physics Intuition -->
-      <div class="world-editorial">
-        <div class="world-kicker" id="world-kicker">WORLD 01 &middot; k-Q-BECK PERIODIC PHASE SPACE</div>
-        <h1 class="world-title" id="world-title">Metamorphosis</h1>
-        <div class="world-subtitle" id="world-subtitle">Amorphous Carbon &rarr; Crystalline Diamond</div>
-        <p class="world-intuition" id="world-intuition">
-          Under compression to 25 GPa, disordered sp&sup2;/sp&sup3; carbon snaps into a periodic tetrahedral diamond cage above its Wigner phase-space fluid.
-        </p>
-      </div>
+      <!-- Whisper Edge Navigation -->
+      <button type="button" class="side-arrow prev" id="btn-prev" aria-label="Previous world">&#8249;</button>
+      <button type="button" class="side-arrow next" id="btn-next" aria-label="Next world">&#8250;</button>
 
-      <!-- Spoken Audio Prompt Feedback Toast -->
-      <div class="prompt-banner" id="prompt-banner"></div>
+      <!-- Floating Bottom Voice Orb Cluster: Words 2, 3, 4 ("Speak a world") -->
+      <div class="bottom-cluster">
+        <div class="transcript-whisper" id="transcript-whisper" aria-live="polite"></div>
 
-      <!-- Projected 3D Wigner Phase-Space Axes -->
-      <div class="axis-tag" id="lbl-pos">r<sub>[111]</sub></div>
-      <div class="axis-tag mom" id="lbl-mom">p<sub>[111]</sub></div>
-
-      <!-- Bottom Multimodal Voice & Coordinate Glass Dock -->
-      <footer class="multimodal-dock">
-        <div class="scrubber-row">
-          <button type="button" class="play-toggle" id="btn-play" aria-label="Pause or resume evolution">⏸</button>
-          <span class="coord-caption" id="coord-caption">Pressure</span>
-          <input type="range" class="coord-slider" id="coord-slider" min="0" max="1000" value="500" aria-label="Quantum world coordinate" />
-          <span class="coord-readout" id="coord-readout">25.0 GPa &middot; Diamond</span>
+        <div class="scrubber-wrap">
+          <button type="button" class="play-dot" id="btn-play" aria-label="Pause or play">
+            <svg id="play-svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="5" y="4" width="5" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="5" height="16" rx="1"></rect>
+            </svg>
+          </button>
+          <input type="range" class="coord-thread" id="coord-slider" min="0" max="1000" value="500" aria-label="Coordinate" />
         </div>
 
-        <div class="voice-row">
-          <button type="button" class="mic-orb" id="btn-mic">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="orb-shell" id="orb-shell">
+          <div class="orb-halo" id="orb-halo"></div>
+          <button type="button" class="orb-btn" id="btn-mic" aria-label="Speak a world">
+            <div class="orb-plasma"></div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
               <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
               <line x1="12" y1="19" x2="12" y2="22"></line>
             </svg>
-            <span id="mic-label">Speak World</span>
           </button>
-
-          <form class="prompt-box" id="prompt-form">
-            <input
-              type="text"
-              class="prompt-input"
-              id="prompt-input"
-              autocomplete="off"
-              placeholder='Speak or type: "Turn carbon into diamond", "Graphene Dirac cone", "Diamond spin defect", "NiO superexchange"...'
-            />
-            <div class="voice-bars" id="voice-bars" aria-hidden="true"></div>
-            <button type="submit" class="prompt-go">Create &crarr;</button>
-          </form>
         </div>
 
-        <div class="world-chips" id="world-chips" role="tablist" aria-label="Material Worlds"></div>
-      </footer>
+        <button type="button" class="speak-cue" id="speak-cue">Speak a world</button>
+        <form class="silent-form" id="silent-form">
+          <input type="text" class="silent-input" id="silent-input" autocomplete="off" aria-label="Describe a world" />
+        </form>
+
+        <div class="dots" id="dots" role="tablist" aria-label="Worlds"></div>
+      </div>
+
+      <div class="home-bar"></div>
     </div>
   </div>
 
