@@ -756,16 +756,30 @@ export default function App() {
           </a>
 
           <nav className="header-nav">
-            <button 
-              className="nav-header-tab"
-              onClick={() => { stopAudioIfPlaying(); window.location.href = "/preview"; }}
-              title="Electronic Quantum Fluid in Phase Space — Preview"
+            <a
+              href="/demo"
+              onClick={() => stopAudioIfPlaying()}
+              title="Interactive Gate-Oxide Defect & Synopsys Sentaurus .LUT Workstation"
             >
-              Preview
-            </button>
-            <a href="#about">About</a>
+              TCAD Demo
+            </a>
+            <a
+              href="/preview"
+              onClick={() => stopAudioIfPlaying()}
+              title="Narrated Platform Demo & 3D Phase-Space Gallery"
+            >
+              Phase-Space
+            </a>
             <a href="#research" className="nav-research-link">
               <span className="pulse-dot"></span> Research
+            </a>
+            <a
+              href="https://api.pointreyessound.com/docs"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Point Reyes Sound REST API & OpenAPI 3.1 Specification"
+            >
+              API Docs
             </a>
             <a 
               href="https://github.com/point-reyes-sound" 
@@ -782,9 +796,9 @@ export default function App() {
             <a 
               href="/film"
               className="nav-header-tab nav-tab-film"
-              title="Watch Executive Film: Continuous Phase-Space Kinetics (pointreyessound.com/film)"
+              title="Platform & Gate-Oxide TCAD Overview Film"
             >
-              Film
+              Overview
             </a>
           </nav>
         </div>
@@ -837,7 +851,7 @@ export default function App() {
               </div>
             </div>
             <p className="footer-desc">
-              Commercializing non-equilibrium kinetic transport equations for molecular simulation.
+              Deterministic Quantum Boltzmann solvers for molecules, crystalline solids, and semiconductor TCAD.
             </p>
             <div className="footer-address">
               2261 Market Street, STE 72927 &bull; San Francisco, CA 94114 &bull; United States
@@ -849,58 +863,45 @@ export default function App() {
           </div>
 
           <div className="footer-col-nav">
-            <h4>Platform</h4>
-            <a href="#about">About</a>
-            <a href="#research">Research</a>
-            <a href="#contact">Contact</a>
-            <a href="/demo">Gate-Oxide TCAD Demo &rarr;</a>
-            <a href="/preview">Phase-Space Cinema &rarr;</a>
-            <a href="/film">Cinematic Overview (Film) &rarr;</a>
+            <h4>Products &amp; Platform</h4>
+            <a href="/demo">Gate-Oxide TCAD Workstation &rarr;</a>
+            <a href="https://api.pointreyessound.com/docs" target="_blank" rel="noopener noreferrer">REST API &amp; OpenAPI Docs ↗</a>
+            <a href="/preview">3D Phase-Space Gallery &rarr;</a>
+            <a href="/film">Platform Overview Film &rarr;</a>
+            <a href="#research">Research Carousel</a>
           </div>
 
           <div className="footer-col-resources">
-            <h4>Resources</h4>
+            <h4>Publications &amp; Benchmarks</h4>
             <a href="/research/kqbeck">
-              k-Q-BECK Solids (arXiv:2612.03652) &rarr;
+              k-Q-BECK: Crystalline Solids (arXiv:2612.03652) &rarr;
             </a>
             <a href="/research/qbeck">
-              Q-BECK Molecules (arXiv:2611.17245) &rarr;
+              Q-BECK: Correlated Molecules (arXiv:2611.17245) &rarr;
             </a>
             <a href="/research/qbe-scf">
-              QBE-SCF (J. Chem. Phys. 2026) &rarr;
-            </a>
-            <a href="/public-deck" target="_blank" rel="nofollow noopener noreferrer">
-              Technical Prospectus &rarr;
-            </a>
-            <a href="/news/alchemist-chicago-2026">
-              Alchemist Chicago Milestone &rarr;
-            </a>
-            <a href="https://polsky.uchicago.edu/2026/10/19/meet-the-30-semifinalists-in-alchemist-chicagos-second-cohort/" target="_blank" rel="noopener noreferrer">
-              Polsky Center (Cohort 2) ↗
-            </a>
-            <a href="https://rchakraborty.dev" target="_blank" rel="noopener noreferrer">
-              Romit Chakraborty (Founder Dossier) &rarr;
-            </a>
-            <a href="https://github.com/RomitChakraborty" target="_blank" rel="noopener noreferrer">
-              Romit Chakraborty (GitHub Profile) &rarr;
+              QBE-SCF: J. Chem. Phys. (Accepted, 2026) &rarr;
             </a>
             <a href="https://github.com/point-reyes-sound" target="_blank" rel="noopener noreferrer">
-              GitHub (point-reyes-sound) &rarr;
+              Open Benchmark Archives (GitHub) ↗
             </a>
           </div>
 
           <div className="footer-col-legal">
-            <h4>Connect & Legal</h4>
+            <h4>Company &amp; Licensing</h4>
             <div className="footer-connect-links">
-              <a href="https://www.linkedin.com/company/point-reyes-sound/" target="_blank" rel="noopener noreferrer">
-                LinkedIn &rarr;
+              <a href="mailto:romit@pointreyessound.com?subject=Point%20Reyes%20Sound%20Enterprise%20%26%20Licensing%20Inquiry">
+                Enterprise &amp; Academic Licensing &rarr;
               </a>
-              <a href="https://www.crunchbase.com/organization/point-reyes-sound-inc-4399" target="_blank" rel="noopener noreferrer">
-                Crunchbase &rarr;
+              <a href="https://rchakraborty.dev" target="_blank" rel="noopener noreferrer">
+                Leadership — Dr. Romit Chakraborty ↗
+              </a>
+              <a href="https://www.linkedin.com/company/point-reyes-sound/" target="_blank" rel="noopener noreferrer">
+                LinkedIn ↗
               </a>
             </div>
             <p className="footer-notice-text">
-              U.S. Provisional Patent Application No. 64/033,274. &copy; 2026 Point Reyes Sound, Inc. All rights reserved.
+              U.S. Provisional Patent App. No. 64/033,274; Indian Convention Patent Apps. 202634135090 &amp; 202634144024. &copy; 2026 Point Reyes Sound, Inc. All rights reserved.
             </p>
           </div>
         </div>

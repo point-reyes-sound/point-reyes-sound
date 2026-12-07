@@ -264,7 +264,7 @@
       ]
     },
     {
-      "source": "/(a16z|speciale|mighty-capital|anfa|alchemist-deck|lynam|pre-seed-deck|quantonation|genesis-q|plug-and-play|point-reyes-sound-deck|public-deck|deck|nvidia-brief|aws-braket|usistef-qmf-deck|interactive|lab|simulator|orbitals|q-boltz|vercel-x)(.*)",
+      "source": "/(a16z|speciale|mighty-capital|anfa|alchemist-deck|news/alchemist-chicago-2026|lynam|pre-seed-deck|quantonation|genesis-q|plug-and-play|point-reyes-sound-deck|public-deck|deck|nvidia-brief|aws-braket|usistef-qmf-deck|interactive|lab|simulator|orbitals|q-boltz|vercel-x)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
