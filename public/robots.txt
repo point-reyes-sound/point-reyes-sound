@@ -6,6 +6,7 @@
 User-agent: *
 Allow: /
 Allow: /demo
+Allow: /worlds
 Allow: /preview
 Allow: /film
 Allow: /research/

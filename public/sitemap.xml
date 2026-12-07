@@ -42,6 +42,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://www.pointreyessound.com/worlds</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-quantum-worlds-ipad.png</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.pointreyessound.com/research/kqbeck</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>

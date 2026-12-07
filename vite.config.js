@@ -54,6 +54,13 @@ export default defineConfig({
           if (req.url === '/demo' || req.url === '/demo/') {
             req.url = '/demo.html';
           }
+          if (
+            req.url === '/worlds' || req.url === '/worlds/' ||
+            req.url === '/create' || req.url === '/create/' ||
+            req.url === '/play' || req.url === '/play/'
+          ) {
+            req.url = '/worlds.html';
+          }
           next();
         });
       }
@@ -67,6 +74,7 @@ export default defineConfig({
         q_boltz: resolve(__dirname, 'q-boltz.html'),
         interactive: resolve(__dirname, 'interactive.html'),
         demo: resolve(__dirname, 'demo.html'),
+        worlds: resolve(__dirname, 'worlds.html'),
         anfa: resolve(__dirname, 'anfa-deck.html'),
         alchemist: resolve(__dirname, 'alchemist-deck.html'),
         a16z: resolve(__dirname, 'a16z-deck.html'),
