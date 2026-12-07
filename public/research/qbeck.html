@@ -70,6 +70,11 @@
             },
             "datePublished": "2026-11-12",
             "identifier": "arXiv:2611.17245",
+            "image": [
+              "https://www.pointreyessound.com/figures/point-reyes-sound-q-beck-slide-2.png",
+              "https://www.pointreyessound.com/figures/point-reyes-sound-q-beck-cubic-scaling-memory-benchmark.png",
+              "https://www.pointreyessound.com/figures/point-reyes-sound-n2-triple-bond-wigner-cumulant-tomography.png"
+            ],
             "sameAs": [
               "https://arxiv.org/abs/2611.17245",
               "https://doi.org/10.5281/zenodo.24149207"
@@ -226,6 +231,40 @@
         font-size: 0.82rem;
         color: #e2e8f0;
       }
+      .fig-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin: 20px 0 8px;
+      }
+      .fig-card {
+        margin: 0;
+        background: #070d1f;
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        border-radius: 14px;
+        padding: 16px;
+        overflow: hidden;
+      }
+      .fig-card.slide-card {
+        max-width: 540px;
+        margin: 0 auto;
+      }
+      .fig-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        background: #ffffff;
+      }
+      .fig-card.dark-img img {
+        background: #040814;
+      }
+      .fig-card figcaption {
+        margin-top: 12px;
+        font-size: 0.84rem;
+        line-height: 1.55;
+        color: #94a3b8;
+      }
     </style>
   </head>
   <body>
@@ -275,6 +314,24 @@
           <li><strong>Collinear H<sub>3</sub> Generalized Pauli Constraint Polytope:</strong> Pure <em>N</em>-representability preservation throughout exchange dynamics.</li>
           <li><strong>D<sub>4h</sub> Square H<sub>4</sub> Mott Transition, BeH<sub>2</sub> Avoided Crossing, H<sub>2</sub>O Symmetric Cleavage, &amp; MR-MGN-BE17 (11 molecules).</strong></li>
         </ul>
+      </section>
+
+      <section>
+        <h2>Figures &amp; Phase-Space Visualizations</h2>
+        <div class="fig-grid">
+          <figure class="fig-card slide-card dark-img">
+            <img src="/figures/point-reyes-sound-q-beck-slide-2.png" alt="Point Reyes Sound — Q-BECK Static Correlation at Scale in O(N³) Runtime and O(N²) Memory (Slide 02/03, arXiv:2611.17245)" width="1280" height="1600" loading="eager" />
+            <figcaption><strong>Point Reyes Sound &mdash; Q-BECK Summary Card (02 / 03):</strong> Near-cubic empirical <em>O(N<sup>2.98</sup>)</em> runtime and bounded <em>O(N&sup2;)</em> working memory (&lt; 29 MB at 300 atomic orbitals) across 36 strongly correlated molecular systems.</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <img src="/figures/point-reyes-sound-q-beck-cubic-scaling-memory-benchmark.png" alt="Point Reyes Sound — Q-BECK Wall-Clock Runtime Scaling and 1-RDM vs 2-RDM Memory Footprint up to 300 Atomic Orbitals" width="2000" height="1626" loading="lazy" />
+            <figcaption><strong>Point Reyes Sound &mdash; Scaling &amp; Memory Benchmark:</strong> (a) Per-step wall-clock time across hydrogen chains, linear alkanes, N<sub>2</sub> basis progressions (DZ &rarr; aug-cc-pV5Z), and MR-MGN-BE17; (b) quadratic 1-RDM working memory (&lt; 29 MB at <em>N</em><sub>AO</sub> = 300) versus quartic 2-RDM storage.</figcaption>
+          </figure>
+          <figure class="fig-card dark-img">
+            <img src="/figures/point-reyes-sound-n2-triple-bond-wigner-cumulant-tomography.png" alt="Point Reyes Sound — N2 Triple-Bond Dissociation One-Body Wigner and Two-Body Cumulant Phase-Space Tomography" width="1024" height="861" loading="lazy" />
+            <figcaption><strong>Point Reyes Sound &mdash; N<sub>2</sub> Wigner &amp; Cumulant Phase-Space Tomography:</strong> Evolution of the one-body Wigner distribution <em>W</em><sup>(1)</sup>(<em>z</em>, <em>p<sub>z</sub></em>) and two-body cumulant &Delta;<em>W</em><sup>(2)</sup> from equilibrium (<em>R</em> = 1.1 &Aring;) to triple-bond cleavage (<em>R</em> = 4.0 &Aring;).</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section>

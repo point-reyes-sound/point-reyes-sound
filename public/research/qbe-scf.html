@@ -70,6 +70,10 @@
             },
             "datePublished": "2026-08-01",
             "identifier": "arXiv:2608.14979",
+            "image": [
+              "https://www.pointreyessound.com/figures/point-reyes-sound-qbe-scf-slide-1.png",
+              "https://www.pointreyessound.com/figures/point-reyes-sound-qbe-scf-beh2-conical-wigner-phase-space.png"
+            ],
             "sameAs": [
               "https://arxiv.org/abs/2608.14979",
               "https://doi.org/10.5281/zenodo.21940451"
@@ -204,6 +208,40 @@
         font-size: 0.82rem;
         color: #e2e8f0;
       }
+      .fig-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin: 20px 0 8px;
+      }
+      .fig-card {
+        margin: 0;
+        background: #070d1f;
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        border-radius: 14px;
+        padding: 16px;
+        overflow: hidden;
+      }
+      .fig-card.slide-card {
+        max-width: 540px;
+        margin: 0 auto;
+      }
+      .fig-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        background: #ffffff;
+      }
+      .fig-card.dark-img img {
+        background: #040814;
+      }
+      .fig-card figcaption {
+        margin-top: 12px;
+        font-size: 0.84rem;
+        line-height: 1.55;
+        color: #94a3b8;
+      }
     </style>
   </head>
   <body>
@@ -243,6 +281,20 @@
           <li><strong>H<sub>4</sub> Rectangular Automerization (D<sub>2h</sub> &rarr; D<sub>4h</sub> &rarr; D<sub>2h</sub>):</strong> Positive semi-definite orbital Hessians across the square barrier.</li>
           <li><strong>N<sub>2</sub> Triple-Bond Dissociation:</strong> Exact trace conservation and zero [F, P] commutator residual across STO-3G, 6-31G, and cc-pVTZ.</li>
         </ul>
+      </section>
+
+      <section>
+        <h2>Figures &amp; Phase-Space Visualizations</h2>
+        <div class="fig-grid">
+          <figure class="fig-card slide-card dark-img">
+            <img src="/figures/point-reyes-sound-qbe-scf-slide-1.png" alt="Point Reyes Sound — QBE-SCF Quantum Boltzmann Equation Self-Consistent-Field Wigner Phase-Space Distribution (Slide 01/03, J. Chem. Phys. 2026)" width="1280" height="1600" loading="eager" />
+            <figcaption><strong>Point Reyes Sound &mdash; QBE-SCF Summary Card (01 / 03):</strong> Accepted for publication in <em>The Journal of Chemical Physics</em> (2026). Wigner phase-space quasi-probability distribution <em>W</em>(<em>y</em>, <em>k<sub>y</sub></em>) across the BeH<sub>2</sub> avoided crossing.</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <img src="/figures/point-reyes-sound-qbe-scf-beh2-conical-wigner-phase-space.png" alt="Point Reyes Sound — QBE-SCF BeH2 Avoided Crossing Potential Energy Surfaces, Configurational Entropy, Density Reorganization, and Wigner Distribution" width="2000" height="1622" loading="lazy" />
+            <figcaption><strong>Point Reyes Sound &mdash; Entropic Regularization of the BeH<sub>2</sub> Avoided Crossing:</strong> (a) Smooth free-energy traversal across the <em>C</em><sub>2<em>v</em></sub> avoided crossing, (b) configurational entropy peak localizing static correlation, (c) differential charge reorganization &Delta;&rho;, and (d) transverse Wigner phase-space interference.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section>

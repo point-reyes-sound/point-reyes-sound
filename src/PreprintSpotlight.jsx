@@ -4,20 +4,23 @@ import "./PreprintSpotlight.css";
 const CAROUSEL_SLIDES = [
   {
     id: "qbescf",
-    imageSrc: "/assets/preprint/QBESCF-slide1.png",
-    alt: "QBE-SCF",
+    imageSrc: "/figures/point-reyes-sound-qbe-scf-slide-1.png",
+    alt: "Point Reyes Sound — QBE-SCF Quantum Boltzmann Equation Self-Consistent-Field Wigner Phase-Space Distribution (Accepted, The Journal of Chemical Physics 2026; arXiv:2608.14979)",
+    label: "Slide 1: QBE-SCF (J. Chem. Phys. 2026)",
     arxivUrl: "https://arxiv.org/abs/2608.14979"
   },
   {
     id: "qbeck",
-    imageSrc: "/assets/preprint/QBECK-slide2.png",
-    alt: "Q-BECK",
+    imageSrc: "/figures/point-reyes-sound-q-beck-slide-2.png",
+    alt: "Point Reyes Sound — Q-BECK Static Correlation at Scale in O(N³) Runtime and O(N²) Memory Across 36 Molecular Systems (arXiv:2611.17245)",
+    label: "Slide 2: Q-BECK (arXiv:2611.17245)",
     arxivUrl: "https://arxiv.org/abs/2611.17245"
   },
   {
     id: "kqbeck",
-    imageSrc: "/assets/preprint/kQBECK-slide3.png",
-    alt: "k-Q-BECK",
+    imageSrc: "/figures/point-reyes-sound-k-q-beck-slide-3.png",
+    alt: "Point Reyes Sound — k-Q-BECK Correlated Crystalline Solids at Scale: Antiferromagnetic NiO Wigner Superexchange and Diamond Spin Defects (arXiv:2612.03652)",
+    label: "Slide 3: k-Q-BECK (arXiv:2612.03652)",
     arxivUrl: "https://arxiv.org/abs/2612.03652"
   }
 ];
@@ -114,6 +117,9 @@ export default function PreprintSpotlight() {
                   <img
                     src={slide.imageSrc}
                     alt={slide.alt}
+                    title={slide.alt}
+                    width="1280"
+                    height="1600"
                     className="research-slide-img"
                     draggable={false}
                     loading="eager"
@@ -154,7 +160,7 @@ export default function PreprintSpotlight() {
               type="button"
               role="tab"
               aria-selected={idx === activeIdx}
-              aria-label={slide.alt}
+              aria-label={slide.label}
               className={`research-dot-btn ${idx === activeIdx ? "active" : ""}`}
               onClick={() => goToSlide(idx)}
             />

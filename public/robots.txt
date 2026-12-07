@@ -10,6 +10,8 @@ Allow: /preview
 Allow: /film
 Allow: /research/
 Allow: /notes/
+Allow: /figures/
+Allow: /assets/preprint/
 Allow: /llms.txt
 Allow: /llms-full.txt
 

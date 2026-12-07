@@ -1,59 +1,138 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.pointreyessound.com/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-qbe-scf-slide-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-q-beck-slide-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-k-q-beck-slide-3.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/assets/preprint/prs_og_card_v3.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-bloch-wigner-phase-space-solids.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-graphene-dirac-cone-brillouin-zone.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-nio-superexchange-wigner-phase-space.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-n2-triple-bond-wigner-cumulant-tomography.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pointreyessound.com/demo</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/prs_demo_film_poster.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pointreyessound.com/research/kqbeck</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-k-q-beck-slide-3.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-bloch-wigner-phase-space-solids.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-graphene-dirac-cone-brillouin-zone.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-diamond-silicon-wigner-covalent-solids.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pointreyessound.com/research/qbeck</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-q-beck-slide-2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-q-beck-cubic-scaling-memory-benchmark.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-n2-triple-bond-wigner-cumulant-tomography.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pointreyessound.com/research/qbe-scf</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-qbe-scf-slide-1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-qbe-scf-beh2-conical-wigner-phase-space.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pointreyessound.com/notes/sio2-oxygen-vacancy-sentaurus-lut</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-diamond-silicon-wigner-covalent-solids.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pointreyessound.com/notes/nio-antiferromagnetic-gap-zero-hubbard-u</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-nio-superexchange-wigner-phase-space.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-bloch-wigner-phase-space-solids.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pointreyessound.com/notes/diamond-neutral-vacancy-spin-defect</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-diamond-spin-defect-nio-benchmarks.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pointreyessound.com/preview</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/preview-films/graphene_dirac_poster.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/preview-films/nio_superexchange_poster.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/preview-films/diamond_vacancy_poster.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/preview-films/carbon_to_diamond_poster.png</image:loc>
+    </image:image>
     <video:video>
       <video:thumbnail_loc>https://www.pointreyessound.com/prs_demo_film_poster.jpg</video:thumbnail_loc>
       <video:title>Point Reyes Sound — Platform &amp; Gate-Oxide TCAD Demonstration</video:title>

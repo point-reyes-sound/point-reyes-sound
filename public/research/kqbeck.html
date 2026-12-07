@@ -74,6 +74,12 @@
             },
             "datePublished": "2026-12-03",
             "identifier": "arXiv:2612.03652",
+            "image": [
+              "https://www.pointreyessound.com/figures/point-reyes-sound-k-q-beck-slide-3.png",
+              "https://www.pointreyessound.com/figures/point-reyes-sound-bloch-wigner-phase-space-solids.png",
+              "https://www.pointreyessound.com/figures/point-reyes-sound-graphene-dirac-cone-brillouin-zone.png",
+              "https://www.pointreyessound.com/figures/point-reyes-sound-diamond-silicon-wigner-covalent-solids.png"
+            ],
             "sameAs": [
               "https://arxiv.org/abs/2612.03652",
               "https://doi.org/10.5281/zenodo.24746910"
@@ -230,6 +236,40 @@
         font-size: 0.82rem;
         color: #e2e8f0;
       }
+      .fig-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin: 20px 0 8px;
+      }
+      .fig-card {
+        margin: 0;
+        background: #070d1f;
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        border-radius: 14px;
+        padding: 16px;
+        overflow: hidden;
+      }
+      .fig-card.slide-card {
+        max-width: 540px;
+        margin: 0 auto;
+      }
+      .fig-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        background: #ffffff;
+      }
+      .fig-card.dark-img img {
+        background: #040814;
+      }
+      .fig-card figcaption {
+        margin-top: 12px;
+        font-size: 0.84rem;
+        line-height: 1.55;
+        color: #94a3b8;
+      }
     </style>
   </head>
   <body>
@@ -284,6 +324,28 @@
           <li><strong>Graphene 2D Brillouin-Zone Atlas:</strong> Automatically localizes cumulant activity sharply onto the massless Dirac <em>K</em> and <em>K&prime;</em> valleys while remaining dormant at &Gamma;.</li>
           <li><strong>Crystalline Silicon &amp; Periodic Hydrogen Chains:</strong> Preserves exact single-reference covalent band structures and Peierls dimerization parity.</li>
         </ul>
+      </section>
+
+      <section>
+        <h2>Figures &amp; Phase-Space Visualizations</h2>
+        <div class="fig-grid">
+          <figure class="fig-card slide-card dark-img">
+            <img src="/figures/point-reyes-sound-k-q-beck-slide-3.png" alt="Point Reyes Sound — k-Q-BECK Correlated Crystalline Solids at Scale (Slide 03/03, arXiv:2612.03652)" width="1280" height="1600" loading="eager" />
+            <figcaption><strong>Point Reyes Sound &mdash; k-Q-BECK Summary Card (03 / 03):</strong> Parameter-free 1.87 &mu;<sub>B</sub> AFM-II NiO magnetic moment (zero Hubbard <em>U</em>), symmetric 2/3 <em>t</em><sub>2</sub> occupation in <em>T<sub>d</sub></em> diamond neutral vacancies, and Wigner superexchange phase-space interference.</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <img src="/figures/point-reyes-sound-bloch-wigner-phase-space-solids.png" alt="Point Reyes Sound — Bloch-Space Quantum Boltzmann Transport in Graphene Brillouin Zone and Antiferromagnetic NiO Wigner Phase Space" width="1950" height="1050" loading="lazy" />
+            <figcaption><strong>Point Reyes Sound &mdash; Bloch-Space Quantum Boltzmann Transport:</strong> (Left) Hexagonal Brillouin-zone cumulant trace Tr[&Delta;&#771;<sub>2</sub>(<strong>k</strong>)] localizing at graphene&rsquo;s <em>K</em>/<em>K&prime;</em> Dirac valleys; (Right) Wigner phase-space superexchange <em>W</em>(<em>x</em>, <em>p<sub>x</sub></em>) across Ni<sub>2</sub>(&darr;)&ndash;O<sub>1</sub>&ndash;Ni<sub>1</sub>(&uarr;).</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <img src="/figures/point-reyes-sound-graphene-dirac-cone-brillouin-zone.png" alt="Point Reyes Sound — Graphene 3D Dirac Cone Dispersion and Brillouin-Zone Static Correlation Heatmap" width="2000" height="1563" loading="lazy" />
+            <figcaption><strong>Point Reyes Sound &mdash; 2D Graphene Dirac-Cone Atlas:</strong> (a) 3D massless Dirac dispersion around <em>K</em>, (b) 2D Brillouin-zone cumulant heatmap, (c) smooth natural-orbital occupation crossover across &Gamma;&ndash;<em>M</em>&ndash;<em>K</em>&ndash;&Gamma;, and (d) exponential commutator convergence.</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <img src="/figures/point-reyes-sound-diamond-silicon-wigner-covalent-solids.png" alt="Point Reyes Sound — Diamond and Crystalline Silicon Equations of State and [111] Wigner Phase-Space Distributions" width="2000" height="1541" loading="lazy" />
+            <figcaption><strong>Point Reyes Sound &mdash; Covalent Semiconductor Crystals:</strong> Equilibrium lattice equations of state and [111] bond-axis Wigner phase-space distributions <em>W</em>(<em>r</em>, <em>p</em>) for diamond (C) and crystalline silicon (Si).</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section>
