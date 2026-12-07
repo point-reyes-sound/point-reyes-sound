@@ -12,16 +12,19 @@
     <meta name="description" content="Technical Application Note: Preserving exact three-fold T_d t_2² open-shell degeneracy and multiplet ordering (³T₁, ¹E, ¹T₂, ¹A₁) in periodic diamond neutral vacancies (VC⁰) in deterministic O(N_k N³) time and < 5.6 GB memory." />
     <meta name="keywords" content="diamond neutral vacancy VC0, GR1 center diamond electronic structure, spin defect multireference periodic solid, Jahn-Teller Td t2 open shell degeneracy, quantum sensing spin defect simulation, k-Q-BECK, k-Q-BESC, Point Reyes Sound" />
     <link rel="canonical" href="https://www.pointreyessound.com/notes/diamond-neutral-vacancy-spin-defect" />
+    <link rel="alternate" type="application/rss+xml" href="https://www.pointreyessound.com/feed.xml" title="Point Reyes Sound Research &amp; Technical Notes (RSS)" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="Diamond Neutral Vacancy (VC⁰) Spin-Defect Multiplet Structure at Periodic Scale" />
     <meta property="og:description" content="Preserving exact three-fold T_d t_2² open-shell degeneracy and singlet-triplet multiplet ordering in periodic diamond supercells (< 5.6 GB RAM)." />
-    <meta property="og:image" content="https://www.pointreyessound.com/assets/preprint/kQBECK-slide3.png" />
+    <meta property="og:image" content="https://www.pointreyessound.com/assets/preprint/og_kqbeck_1600x840.png" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="840" />
     <meta property="og:url" content="https://www.pointreyessound.com/notes/diamond-neutral-vacancy-spin-defect" />
     <meta property="og:site_name" content="Point Reyes Sound, Inc." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Diamond Neutral Vacancy (VC⁰) Spin Defects | Point Reyes Sound" />
     <meta name="twitter:description" content="Deterministic O(N_k N³) static correlation for wide-bandgap solid-state spin defects." />
-    <meta name="twitter:image" content="https://www.pointreyessound.com/assets/preprint/kQBECK-slide3.png" />
+    <meta name="twitter:image" content="https://www.pointreyessound.com/assets/preprint/og_kqbeck_1600x840.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -48,21 +51,33 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "Preserving Td Open-Shell Degeneracy and Multiplet Ordering in the Diamond Neutral Vacancy (VC⁰) in O(N_k N³) Time",
-        "author": {
-          "@type": "Person",
-          "name": "Romit Chakraborty",
-          "url": "https://rchakraborty.dev"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Point Reyes Sound, Inc.",
-          "url": "https://www.pointreyessound.com"
-        },
-        "datePublished": "2026-12-06",
-        "proficiencyLevel": "Expert",
-        "url": "https://www.pointreyessound.com/notes/diamond-neutral-vacancy-spin-defect"
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "Preserving Td Open-Shell Degeneracy and Multiplet Ordering in the Diamond Neutral Vacancy (VC⁰) in O(N_k N³) Time",
+            "author": {
+              "@type": "Person",
+              "name": "Romit Chakraborty",
+              "url": "https://rchakraborty.dev"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Point Reyes Sound, Inc.",
+              "url": "https://www.pointreyessound.com"
+            },
+            "datePublished": "2026-12-06",
+            "proficiencyLevel": "Expert",
+            "url": "https://www.pointreyessound.com/notes/diamond-neutral-vacancy-spin-defect"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Point Reyes Sound", "item": "https://www.pointreyessound.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Technical Notes", "item": "https://www.pointreyessound.com/research/kqbeck" },
+              { "@type": "ListItem", "position": 3, "name": "Diamond Vacancy Spin Defects", "item": "https://www.pointreyessound.com/notes/diamond-neutral-vacancy-spin-defect" }
+            ]
+          }
+        ]
       }
     </script>
     <style>
@@ -279,6 +294,15 @@
             </tr>
           </tbody>
         </table>
+      </section>
+
+      <section>
+        <h2>Companion Technical Application Notes</h2>
+        <ul>
+          <li><a href="/notes/sio2-oxygen-vacancy-sentaurus-lut" style="color: #93c5fd;">&alpha;-SiO<sub>2</sub> Gate-Oxide Oxygen Vacancy Trap Tables (.LUT) for Synopsys Sentaurus</a></li>
+          <li><a href="/notes/nio-antiferromagnetic-gap-zero-hubbard-u" style="color: #93c5fd;">Parameter-Free Antiferromagnetic Electronic Structure in Rock-Salt NiO Without Hubbard +U</a></li>
+          <li><a href="/research/kqbeck" style="color: #93c5fd;">k-Q-BECK Periodic Solid-State Research Dossier (arXiv:2612.03652)</a></li>
+        </ul>
       </section>
 
       <div class="ip-foot">

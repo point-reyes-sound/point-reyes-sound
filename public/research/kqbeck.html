@@ -20,12 +20,19 @@
     <meta name="citation_technical_report_institution" content="Point Reyes Sound, Inc." />
     <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.03652.pdf" />
     <meta name="citation_public_url" content="https://www.pointreyessound.com/research/kqbeck" />
+    <link rel="alternate" type="application/rss+xml" href="https://www.pointreyessound.com/feed.xml" title="Point Reyes Sound Research &amp; Technical Notes (RSS)" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="k-Q-BECK: Correlated Solids at Scale (arXiv:2612.03652)" />
     <meta property="og:description" content="Parameter-free Bloch-space static correlation in O(N_k N^3) time across semiconductor crystals, spin defects, 2D Dirac matter, and Mott/charge-transfer oxides." />
-    <meta property="og:image" content="https://www.pointreyessound.com/assets/preprint/kQBECK-slide3.png" />
+    <meta property="og:image" content="https://www.pointreyessound.com/assets/preprint/og_kqbeck_1600x840.png" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="840" />
     <meta property="og:url" content="https://www.pointreyessound.com/research/kqbeck" />
     <meta property="og:site_name" content="Point Reyes Sound, Inc." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="k-Q-BECK: Correlated Solids at Scale (arXiv:2612.03652)" />
+    <meta name="twitter:description" content="Parameter-free Bloch-space static correlation in O(N_k N^3) time across semiconductor crystals, spin defects, 2D Dirac matter, and Mott/charge-transfer oxides." />
+    <meta name="twitter:image" content="https://www.pointreyessound.com/assets/preprint/og_kqbeck_1600x840.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -51,30 +58,63 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ScholarlyArticle",
-        "headline": "Quantum Boltzmann Equation for Static Correlation in Crystalline Solids",
-        "author": {
-          "@type": "Person",
-          "name": "Romit Chakraborty",
-          "url": "https://rchakraborty.dev"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Point Reyes Sound, Inc.",
-          "url": "https://www.pointreyessound.com"
-        },
-        "datePublished": "2026-12-03",
-        "identifier": "arXiv:2612.03652",
-        "sameAs": [
-          "https://arxiv.org/abs/2612.03652",
-          "https://doi.org/10.5281/zenodo.24746910"
-        ],
-        "url": "https://www.pointreyessound.com/research/kqbeck",
-        "isPartOf": {
-          "@type": "WebSite",
-          "name": "Point Reyes Sound, Inc.",
-          "url": "https://www.pointreyessound.com"
-        }
+        "@graph": [
+          {
+            "@type": "ScholarlyArticle",
+            "headline": "Quantum Boltzmann Equation for Static Correlation in Crystalline Solids",
+            "author": {
+              "@type": "Person",
+              "name": "Romit Chakraborty",
+              "url": "https://rchakraborty.dev"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Point Reyes Sound, Inc.",
+              "url": "https://www.pointreyessound.com"
+            },
+            "datePublished": "2026-12-03",
+            "identifier": "arXiv:2612.03652",
+            "sameAs": [
+              "https://arxiv.org/abs/2612.03652",
+              "https://doi.org/10.5281/zenodo.24746910"
+            ],
+            "url": "https://www.pointreyessound.com/research/kqbeck",
+            "isPartOf": {
+              "@type": "WebSite",
+              "name": "Point Reyes Sound, Inc.",
+              "url": "https://www.pointreyessound.com"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "name": "kqbe-solid-state-data: Benchmark Observables and Verification Suite for Quantum Boltzmann Equation Static Correlation in Crystalline Solids",
+            "description": "Cryptographically verified macroscopic benchmark observables across 140 periodic solid-state runs covering silicon, diamond, graphene Dirac cones, diamond neutral vacancies (VC⁰), and Type-II antiferromagnetic NiO.",
+            "identifier": "https://doi.org/10.5281/zenodo.24746910",
+            "url": "https://doi.org/10.5281/zenodo.24746910",
+            "sameAs": "https://github.com/point-reyes-sound/kqbe-solid-state-data",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Person",
+              "name": "Romit Chakraborty",
+              "url": "https://rchakraborty.dev"
+            },
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/zip",
+                "contentUrl": "https://doi.org/10.5281/zenodo.24746910"
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Point Reyes Sound", "item": "https://www.pointreyessound.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://www.pointreyessound.com/#research" },
+              { "@type": "ListItem", "position": 3, "name": "k-Q-BECK Crystalline Solids", "item": "https://www.pointreyessound.com/research/kqbeck" }
+            ]
+          }
+        ]
       }
     </script>
     <style>
@@ -243,6 +283,15 @@
           <li><strong>Neutral Vacancy Spin Defect in Diamond (<em>T<sub>d</sub></em> <em>V</em><sub>C</sub><sup>0</sup>):</strong> Preserves exact threefold <em>t</em><sub>2</sub> orbital degeneracy (2/3 occupation per spatial channel) and smooth Jahn&ndash;Teller <em>D</em><sub>2<em>d</em></sub> relaxation.</li>
           <li><strong>Graphene 2D Brillouin-Zone Atlas:</strong> Automatically localizes cumulant activity sharply onto the massless Dirac <em>K</em> and <em>K&prime;</em> valleys while remaining dormant at &Gamma;.</li>
           <li><strong>Crystalline Silicon &amp; Periodic Hydrogen Chains:</strong> Preserves exact single-reference covalent band structures and Peierls dimerization parity.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Related Engineering Application Notes</h2>
+        <ul>
+          <li><a href="/notes/sio2-oxygen-vacancy-sentaurus-lut" style="color: #93c5fd;">&alpha;-SiO<sub>2</sub> Gate-Oxide Oxygen Vacancy Trap Tables (.LUT) for Synopsys Sentaurus</a></li>
+          <li><a href="/notes/nio-antiferromagnetic-gap-zero-hubbard-u" style="color: #93c5fd;">Parameter-Free Antiferromagnetic Electronic Structure in Rock-Salt NiO (Zero Hubbard U)</a></li>
+          <li><a href="/notes/diamond-neutral-vacancy-spin-defect" style="color: #93c5fd;">Preserving T<sub>d</sub> Open-Shell Degeneracy in Diamond Spin Defects (V<sub>C</sub><sup>0</sup>)</a></li>
         </ul>
       </section>
 

@@ -1,0 +1,28 @@
+{
+  "name": "Point Reyes Sound — Quantum Boltzmann & TCAD Workstation",
+  "short_name": "PRS Solver",
+  "description": "Deterministic O(N³) Quantum Boltzmann solvers for molecules, crystalline solids, spin defects, and Synopsys Sentaurus TCAD .LUT generation.",
+  "start_url": "/demo",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#040814",
+  "theme_color": "#040814",
+  "icons": [
+    {
+      "src": "/prs_favicon_32.png?v=6",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/prs_favicon_180.png?v=6",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/prs_favicon_192.png?v=6",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

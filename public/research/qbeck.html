@@ -17,11 +17,19 @@
     <meta name="citation_technical_report_institution" content="Point Reyes Sound, Inc." />
     <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.17245.pdf" />
     <meta name="citation_public_url" content="https://www.pointreyessound.com/research/qbeck" />
+    <link rel="alternate" type="application/rss+xml" href="https://www.pointreyessound.com/feed.xml" title="Point Reyes Sound Research &amp; Technical Notes (RSS)" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="Q-BECK: Static Correlation at Scale (arXiv:2611.17245)" />
     <meta property="og:description" content="O(N^3) runtime and O(N^2) working memory static correlation solver benchmarked across 36 molecular systems up to 300 atomic orbitals." />
-    <meta property="og:image" content="https://www.pointreyessound.com/assets/preprint/QBECK-slide2.png" />
+    <meta property="og:image" content="https://www.pointreyessound.com/assets/preprint/og_qbeck_1600x840.png" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="840" />
     <meta property="og:url" content="https://www.pointreyessound.com/research/qbeck" />
+    <meta property="og:site_name" content="Point Reyes Sound, Inc." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Q-BECK: Static Correlation at Scale (arXiv:2611.17245)" />
+    <meta name="twitter:description" content="O(N^3) runtime and O(N^2) working memory static correlation solver benchmarked across 36 molecular systems up to 300 atomic orbitals." />
+    <meta name="twitter:image" content="https://www.pointreyessound.com/assets/preprint/og_qbeck_1600x840.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -47,26 +55,62 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ScholarlyArticle",
-        "headline": "Quantum Boltzmann Equation for Static Correlation with Cumulant Kernel Closure",
-        "author": {
-          "@type": "Person",
-          "name": "Romit Chakraborty",
-          "url": "https://rchakraborty.dev"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Point Reyes Sound, Inc."
-        },
-        "datePublished": "2026-11-12",
-        "identifier": "arXiv:2611.17245",
-        "sameAs": "https://arxiv.org/abs/2611.17245",
-        "url": "https://www.pointreyessound.com/research/qbeck",
-        "isPartOf": {
-          "@type": "WebSite",
-          "name": "Point Reyes Sound, Inc.",
-          "url": "https://www.pointreyessound.com"
-        }
+        "@graph": [
+          {
+            "@type": "ScholarlyArticle",
+            "headline": "Quantum Boltzmann Equation for Static Correlation with Cumulant Kernel Closure",
+            "author": {
+              "@type": "Person",
+              "name": "Romit Chakraborty",
+              "url": "https://rchakraborty.dev"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Point Reyes Sound, Inc."
+            },
+            "datePublished": "2026-11-12",
+            "identifier": "arXiv:2611.17245",
+            "sameAs": [
+              "https://arxiv.org/abs/2611.17245",
+              "https://doi.org/10.5281/zenodo.24149207"
+            ],
+            "url": "https://www.pointreyessound.com/research/qbeck",
+            "isPartOf": {
+              "@type": "WebSite",
+              "name": "Point Reyes Sound, Inc.",
+              "url": "https://www.pointreyessound.com"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "name": "qbeck-static-correlation-data: Benchmark Observables and Two-Tier Verification Suite for Q-BECK",
+            "description": "Benchmark observables across 36 strongly correlated molecular systems up to 300 atomic orbitals including N2 dissociation, benzyne diradicals, H4 Mott transition, and MR-MGN-BE17.",
+            "identifier": "https://doi.org/10.5281/zenodo.24149207",
+            "url": "https://doi.org/10.5281/zenodo.24149207",
+            "sameAs": "https://github.com/point-reyes-sound/qbeck-static-correlation-data",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Person",
+              "name": "Romit Chakraborty",
+              "url": "https://rchakraborty.dev"
+            },
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/zip",
+                "contentUrl": "https://doi.org/10.5281/zenodo.24149207"
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Point Reyes Sound", "item": "https://www.pointreyessound.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://www.pointreyessound.com/#research" },
+              { "@type": "ListItem", "position": 3, "name": "Q-BECK Static Correlation", "item": "https://www.pointreyessound.com/research/qbeck" }
+            ]
+          }
+        ]
       }
     </script>
     <style>
@@ -230,6 +274,15 @@
           <li><strong>Benzyne Diradical Isomers (<em>o</em>-, <em>m</em>-, <em>p</em>-Benzyne):</strong> Accurate singlet&ndash;triplet splittings across 1-RDM relaxation.</li>
           <li><strong>Collinear H<sub>3</sub> Generalized Pauli Constraint Polytope:</strong> Pure <em>N</em>-representability preservation throughout exchange dynamics.</li>
           <li><strong>D<sub>4h</sub> Square H<sub>4</sub> Mott Transition, BeH<sub>2</sub> Avoided Crossing, H<sub>2</sub>O Symmetric Cleavage, &amp; MR-MGN-BE17 (11 molecules).</strong></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Related Engineering Application Notes</h2>
+        <ul>
+          <li><a href="/notes/sio2-oxygen-vacancy-sentaurus-lut" style="color: #93c5fd;">&alpha;-SiO<sub>2</sub> Gate-Oxide Oxygen Vacancy Trap Tables (.LUT) for Synopsys Sentaurus</a></li>
+          <li><a href="/notes/nio-antiferromagnetic-gap-zero-hubbard-u" style="color: #93c5fd;">Parameter-Free Antiferromagnetic Electronic Structure in Rock-Salt NiO (Zero Hubbard U)</a></li>
+          <li><a href="/notes/diamond-neutral-vacancy-spin-defect" style="color: #93c5fd;">Preserving T<sub>d</sub> Open-Shell Degeneracy in Diamond Spin Defects (V<sub>C</sub><sup>0</sup>)</a></li>
         </ul>
       </section>
 

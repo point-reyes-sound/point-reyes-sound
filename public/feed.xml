@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Point Reyes Sound — Research &amp; Technical Application Notes</title>
+    <link>https://www.pointreyessound.com/</link>
+    <description>Deterministic O(N³) Quantum Boltzmann solvers (QBE-SCF, Q-BECK, k-Q-BECK), benchmark datasets, and semiconductor TCAD application notes from Point Reyes Sound, Inc.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 06 Dec 2026 23:00:00 GMT</lastBuildDate>
+    <atom:link href="https://www.pointreyessound.com/feed.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>Technical Note: Eliminating Artificial DFT Barrier Spikes in α-SiO₂ Gate-Oxide Oxygen Vacancies for Synopsys Sentaurus TCAD .LUT Compact Models</title>
+      <link>https://www.pointreyessound.com/notes/sio2-oxygen-vacancy-sentaurus-lut</link>
+      <guid isPermaLink="true">https://www.pointreyessound.com/notes/sio2-oxygen-vacancy-sentaurus-lut</guid>
+      <pubDate>Sun, 06 Dec 2026 18:00:00 GMT</pubDate>
+      <description>Resolving +3.98 eV single-determinant RHF/DFT convergence spikes across 81 strained Si–Si oxygen-vacancy coordinates (2.20–3.80 Å) at 27.1 ms per point with direct Synopsys Sentaurus .LUT trap-table export.</description>
+    </item>
+
+    <item>
+      <title>Technical Note: Parameter-Free Antiferromagnetic Electronic Structure in Rock-Salt NiO Without Empirical Hubbard +U Tuning</title>
+      <link>https://www.pointreyessound.com/notes/nio-antiferromagnetic-gap-zero-hubbard-u</link>
+      <guid isPermaLink="true">https://www.pointreyessound.com/notes/nio-antiferromagnetic-gap-zero-hubbard-u</guid>
+      <pubDate>Sun, 06 Dec 2026 17:00:00 GMT</pubDate>
+      <description>Recovering 1.87 μ_B local Ni magnetic moments (exp. 1.90 μ_B) and insulating charge-transfer gaps in periodic Type-II antiferromagnetic NiO with zero empirical Hubbard U in O(N_k N³) scaling.</description>
+    </item>
+
+    <item>
+      <title>Technical Note: Preserving Td Open-Shell Degeneracy and Multiplet Ordering in the Diamond Neutral Vacancy (VC⁰) in O(N_k N³) Time</title>
+      <link>https://www.pointreyessound.com/notes/diamond-neutral-vacancy-spin-defect</link>
+      <guid isPermaLink="true">https://www.pointreyessound.com/notes/diamond-neutral-vacancy-spin-defect</guid>
+      <pubDate>Sun, 06 Dec 2026 16:00:00 GMT</pubDate>
+      <description>Symmetry-preserving fractional t2² occupancy and spin-pure multiplet resolution (³T₁, ¹E, ¹T₂, ¹A₁) in periodic diamond supercells under 5.6 GB RAM.</description>
+    </item>
+
+    <item>
+      <title>k-Q-BECK: Quantum Boltzmann Equation for Static Correlation in Crystalline Solids (arXiv:2612.03652)</title>
+      <link>https://www.pointreyessound.com/research/kqbeck</link>
+      <guid isPermaLink="true">https://www.pointreyessound.com/research/kqbeck</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Periodic Bloch-space cumulant-kernel transport with out-of-core RSGDF in O(N_k N³) time and under 6 GB memory across silicon, graphene Dirac cones, diamond spin defects, and antiferromagnetic NiO.</description>
+    </item>
+
+    <item>
+      <title>Q-BECK: Quantum Boltzmann Equation for Static Correlation with Cumulant Kernel Closure (arXiv:2611.17245)</title>
+      <link>https://www.pointreyessound.com/research/qbeck</link>
+      <guid isPermaLink="true">https://www.pointreyessound.com/research/qbeck</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Empirical O(N^2.98) runtime and under 29 MB working memory up to 300 atomic orbitals across 36 strongly correlated molecular systems without explicit O(N⁴) 2-RDM storage.</description>
+    </item>
+
+    <item>
+      <title>QBE-SCF Accepted in The Journal of Chemical Physics (2026, Emerging Investigators): Entropic Regularization of Mean-Field Singularities</title>
+      <link>https://www.pointreyessound.com/research/qbe-scf</link>
+      <guid isPermaLink="true">https://www.pointreyessound.com/research/qbe-scf</guid>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Accepted in The Journal of Chemical Physics (arXiv:2608.14979). Non-equilibrium BGK 1-RDM kinetic relaxation regularizing Coulson–Fischer cusps and conical intersections in deterministic O(N³) complexity.</description>
+    </item>
+  </channel>
+</rss>
