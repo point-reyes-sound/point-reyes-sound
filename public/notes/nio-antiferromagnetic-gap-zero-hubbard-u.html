@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/prs_favicon.svg?v=6" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/prs_favicon_32.png?v=6" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/prs_favicon_192.png?v=6" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/prs_favicon_180.png?v=6" />
+    <link rel="shortcut icon" href="/favicon.ico?v=6" />
+    <title>Parameter-Free Antiferromagnetic NiO Without Hubbard +U Tuning | Point Reyes Sound</title>
+    <meta name="description" content="Technical Application Note: Recovering the insulating charge-transfer state and 1.87 μ_B local Ni magnetic moment (exp. 1.90 μ_B) in Type-II antiferromagnetic rock-salt NiO with zero empirical Hubbard U in O(N_k N³) Bloch-space scaling." />
+    <meta name="keywords" content="NiO antiferromagnetic band gap without Hubbard U, DFT+U alternative correlated oxides, rock-salt NiO magnetic moment, periodic static correlation, Bloch-space Quantum Boltzmann Equation, k-Q-BECK, k-Q-BESC, Point Reyes Sound" />
+    <link rel="canonical" href="https://www.pointreyessound.com/notes/nio-antiferromagnetic-gap-zero-hubbard-u" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Antiferromagnetic NiO Electronic Structure With Zero Empirical Hubbard U" />
+    <meta property="og:description" content="k-Q-BECK recovers 1.87 μ_B local Ni magnetic moment (exp. 1.90 μ_B) and insulating gaps in 2×2×2 periodic rock-salt NiO without fitted +U parameters." />
+    <meta property="og:image" content="https://www.pointreyessound.com/assets/preprint/kQBECK-slide3.png" />
+    <meta property="og:url" content="https://www.pointreyessound.com/notes/nio-antiferromagnetic-gap-zero-hubbard-u" />
+    <meta property="og:site_name" content="Point Reyes Sound, Inc." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Parameter-Free Antiferromagnetic NiO (Zero Hubbard U) | Point Reyes Sound" />
+    <meta name="twitter:description" content="1.87 μ_B Ni magnetic moment and insulating charge-transfer gap in periodic rock-salt NiO with zero Hubbard U." />
+    <meta name="twitter:image" content="https://www.pointreyessound.com/assets/preprint/kQBECK-slide3.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.prsTrack = function (name, data) {
+        try { if (typeof window.va === 'function') window.va('event', data ? { name: name, data: data } : { name: name }); } catch (_) {}
+      };
+      (function() {
+        var s = document.createElement('script');
+        s.defer = true;
+        s.src = '/_vercel/insights/script.js';
+        document.head.appendChild(s);
+      })();
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('/demo') !== -1) window.prsTrack('cta_demo_click', { from: 'note_nio' });
+        else if (href.indexOf('/preview') !== -1) window.prsTrack('cta_preview_click', { from: 'note_nio' });
+        else if (href.indexOf('arxiv.org/') !== -1 || href.indexOf('zenodo.org/') !== -1) window.prsTrack('paper_outbound_click', { href: href, from: 'note_nio' });
+      }, { passive: true });
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Parameter-Free Antiferromagnetic Electronic Structure in Rock-Salt NiO Without Empirical Hubbard +U Tuning",
+        "author": {
+          "@type": "Person",
+          "name": "Romit Chakraborty",
+          "url": "https://rchakraborty.dev"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Point Reyes Sound, Inc.",
+          "url": "https://www.pointreyessound.com"
+        },
+        "datePublished": "2026-12-06",
+        "proficiencyLevel": "Expert",
+        "url": "https://www.pointreyessound.com/notes/nio-antiferromagnetic-gap-zero-hubbard-u"
+      }
+    </script>
+    <style>
+      body {
+        margin: 0;
+        background: #040814;
+        color: #f8fafc;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.7;
+      }
+      .wrap { max-width: 820px; margin: 0 auto; padding: 56px 24px 80px; }
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 44px;
+        font-size: 0.9rem;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .nav a { color: #93c5fd; text-decoration: none; }
+      .nav a:hover { text-decoration: underline; }
+      .kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        color: #f8df98;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-family: "EB Garamond", Georgia, serif;
+        font-size: clamp(2rem, 4.2vw, 2.85rem);
+        font-weight: 600;
+        line-height: 1.15;
+        margin: 0 0 14px;
+      }
+      .meta { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 28px; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+      .btn {
+        display: inline-block;
+        padding: 11px 22px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.92rem;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #1d4ed8 0%, #991b1b 100%);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+      .btn-secondary {
+        background: rgba(15, 23, 42, 0.85);
+        color: #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin: 24px 0;
+      }
+      .metric-card {
+        background: rgba(9, 25, 74, 0.45);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 12px;
+        padding: 18px 20px;
+      }
+      .metric-val {
+        font-family: "EB Garamond", Georgia, serif;
+        font-size: 2rem;
+        font-weight: 600;
+        color: #f8df98;
+      }
+      .metric-label { font-size: 0.85rem; color: #cbd5e1; }
+      section {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(148, 163, 184, 0.18);
+      }
+      h2 {
+        font-family: "EB Garamond", Georgia, serif;
+        font-size: 1.55rem;
+        margin: 0 0 12px;
+        color: #f8df98;
+      }
+      p, li { color: #cbd5e1; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.88rem;
+      }
+      th, td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+        color: #cbd5e1;
+      }
+      th {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.76rem;
+        color: #f8df98;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .ip-foot {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(148, 163, 184, 0.16);
+        font-size: 0.8rem;
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <nav class="nav">
+        <a href="https://www.pointreyessound.com/research/kqbeck">&larr; k-Q-BECK Research Dossier</a>
+        <a href="https://www.pointreyessound.com/demo">Launch Gate-Oxide TCAD Demo &rarr;</a>
+      </nav>
+
+      <div class="kicker">Technical Application Note &middot; Correlated Transition-Metal Oxides</div>
+      <h1>Parameter-Free Antiferromagnetic Electronic Structure in Rock-Salt NiO Without Empirical Hubbard +U Tuning</h1>
+      <div class="meta">
+        Point Reyes Sound, Inc. &middot; December 2026 &middot; Benchmark Data: <code>arXiv:2612.03652</code> &amp; <code>doi:10.5281/zenodo.24746910</code>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2612.03652" target="_blank" rel="noopener noreferrer">Read Full Paper (arXiv:2612.03652)</a>
+        <a class="btn btn-secondary" href="https://www.pointreyessound.com/preview?s=superexchange">View 3D NiO Superexchange Short</a>
+        <a class="btn btn-secondary" href="https://doi.org/10.5281/zenodo.24746910" target="_blank" rel="noopener noreferrer">Zenodo Archive (v1.0.3)</a>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-val">1.87 &mu;<sub>B</sub></div>
+          <div class="metric-label"><code>k-Q-BECK</code> local Ni magnetic moment vs. 1.90 &mu;<sub>B</sub> neutron-diffraction experiment (U = 0)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">8.90 eV</div>
+          <div class="metric-label"><code>k-Q-BESC</code> (28e, 16o) Ni 3d + O 2p static fundamental gap matching embedded CASSCF (7&ndash;9 eV)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">&le; 3.5 GB</div>
+          <div class="metric-label">Peak resident memory across 2&times;2&times;2 RSGDF Brillouin-zone sampling</div>
+        </div>
+      </div>
+
+      <section>
+        <h2>1. Why DFT+U Fails Predictive Materials Design Across Interfaces</h2>
+        <p>
+          Transition-metal oxides in resistive memories, cathode coatings, and high-<em>k</em> dielectric stacks exhibit strong on-site 3<em>d</em> Coulomb repulsion coupled to O 2<em>p</em>&ndash;metal 3<em>d</em> superexchange. Semilocal Kohn&ndash;Sham functionals (<code>KPBE</code> with <em>U</em> = 0) severely delocalize the Ni 3<em>d</em> shell in Type-II antiferromagnetic rock-salt NiO, collapsing the fundamental gap to <strong>0.40 eV</strong> (exp. 4.30 eV) and underpredicting the local magnetic moment at <strong>1.39 &mu;<sub>B</sub></strong>.
+        </p>
+        <p>
+          Conventional DFT+<em>U</em> workarounds introduce an empirical species- and coordination-dependent Hubbard parameter <em>U</em><sub>eff</sub> that destroys energy comparability across heterogeneous oxide/semiconductor interfaces, defects, and oxidation states.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Ab Initio Bloch-Space Cumulant Closure (Zero Hubbard U)</h2>
+        <p>
+          <code>k-Q-BECK</code> evaluates crystal-momentum-resolved two-body cumulant scattering directly in Bloch space using out-of-core range-separated Gaussian density fitting (<code>RSGDF</code>) in deterministic <em>O(N<sub>k</sub> N&sup3;)</em> scaling, while <code>k-Q-BESC</code> embeds Wannierized Ni 3<em>d</em> + O 2<em>p</em> active manifolds to capture explicit ligand-to-metal charge-transfer screening without fitted Hubbard parameters:
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Method (2&times;2&times;2 AFM-II NiO, RSGDF)</th>
+              <th>E<sub>tot</sub> (E<sub>h</sub>)</th>
+              <th>Fund. Gap (eV)</th>
+              <th>|m<sub>Ni</sub>| (&mu;<sub>B</sub>)</th>
+              <th>RSS (MB)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>KPBE (U = 0)</td>
+              <td>&minus;371.225672</td>
+              <td>0.40</td>
+              <td>1.39</td>
+              <td>3,498.5</td>
+            </tr>
+            <tr>
+              <td>k-Q-BECK (U = 0, 65 cycles)</td>
+              <td>&minus;367.682100</td>
+              <td>12.36</td>
+              <td>1.87</td>
+              <td>3,498.5</td>
+            </tr>
+            <tr>
+              <td>k-Q-BESC Ni 3d + O 2p (28e, 16o)</td>
+              <td>&minus;368.226490</td>
+              <td>8.90 (static; lit. CASSCF 7&ndash;9)</td>
+              <td>2.00</td>
+              <td>1,355.2</td>
+            </tr>
+            <tr>
+              <td>Experimental Reference</td>
+              <td>&mdash;</td>
+              <td>4.30 (incl. dynamic screening)</td>
+              <td>1.90</td>
+              <td>&mdash;</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="ip-foot">
+        &copy; 2026 Point Reyes Sound, Inc. &middot; Macroscopic observables only &middot; Patent Pending (U.S. Provisional Patent Application No. 64/033,274; Indian Convention Patent Applications 202634135090 and 202634144024).
+      </div>
+    </main>
+  </body>
+</html>

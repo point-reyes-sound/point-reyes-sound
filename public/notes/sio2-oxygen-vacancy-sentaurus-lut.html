@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/prs_favicon.svg?v=6" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/prs_favicon_32.png?v=6" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/prs_favicon_192.png?v=6" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/prs_favicon_180.png?v=6" />
+    <link rel="shortcut icon" href="/favicon.ico?v=6" />
+    <title>α-SiO₂ Gate-Oxide Oxygen Vacancy Trap Tables (.LUT) for Synopsys Sentaurus | Point Reyes Sound</title>
+    <meta name="description" content="Technical Application Note: Eliminating +3.98 eV single-determinant DFT convergence spikes across α-SiO₂ neutral oxygen-vacancy (V_O⁰) dimer relaxation coordinates and generating smooth Synopsys Sentaurus TCAD .LUT trap tables in 27 ms per point." />
+    <meta name="keywords" content="SiO2 oxygen vacancy, gate oxide defect trap table, Synopsys Sentaurus LUT, BTI TDDB reliability modeling, DFT convergence failure stretched Si-Si bond, semiconductor TCAD compact model, Q-BECK, k-Q-BECK, Point Reyes Sound" />
+    <link rel="canonical" href="https://www.pointreyessound.com/notes/sio2-oxygen-vacancy-sentaurus-lut" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="α-SiO₂ Oxygen-Vacancy Trap Tables (.LUT) Without DFT Barrier Spikes" />
+    <meta property="og:description" content="Continuous O(N³) potential energy surfaces across strained Si–Si oxygen-vacancy dimer coordinates (2.20–3.80 Å) with automated Synopsys Sentaurus .LUT export." />
+    <meta property="og:image" content="https://www.pointreyessound.com/prs_demo_film_poster.jpg" />
+    <meta property="og:url" content="https://www.pointreyessound.com/notes/sio2-oxygen-vacancy-sentaurus-lut" />
+    <meta property="og:site_name" content="Point Reyes Sound, Inc." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="α-SiO₂ Gate-Oxide Vacancy .LUT Generation | Point Reyes Sound" />
+    <meta name="twitter:description" content="Eliminating +3.98 eV DFT barrier spikes across strained α-SiO₂ oxygen vacancies for semiconductor TCAD." />
+    <meta name="twitter:image" content="https://www.pointreyessound.com/prs_demo_film_poster.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.prsTrack = function (name, data) {
+        try { if (typeof window.va === 'function') window.va('event', data ? { name: name, data: data } : { name: name }); } catch (_) {}
+      };
+      (function() {
+        var s = document.createElement('script');
+        s.defer = true;
+        s.src = '/_vercel/insights/script.js';
+        document.head.appendChild(s);
+      })();
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('/demo') !== -1) window.prsTrack('cta_demo_click', { from: 'note_sio2_lut' });
+        else if (href.indexOf('/preview') !== -1) window.prsTrack('cta_preview_click', { from: 'note_sio2_lut' });
+        else if (href.indexOf('arxiv.org/') !== -1 || href.indexOf('zenodo.org/') !== -1) window.prsTrack('paper_outbound_click', { href: href, from: 'note_sio2_lut' });
+      }, { passive: true });
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Eliminating Artificial DFT Barrier Spikes in α-SiO₂ Gate-Oxide Oxygen Vacancies for Synopsys Sentaurus TCAD .LUT Compact Models",
+        "author": {
+          "@type": "Person",
+          "name": "Romit Chakraborty",
+          "url": "https://rchakraborty.dev"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Point Reyes Sound, Inc.",
+          "url": "https://www.pointreyessound.com"
+        },
+        "datePublished": "2026-12-06",
+        "proficiencyLevel": "Expert",
+        "url": "https://www.pointreyessound.com/notes/sio2-oxygen-vacancy-sentaurus-lut"
+      }
+    </script>
+    <style>
+      body {
+        margin: 0;
+        background: #040814;
+        color: #f8fafc;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.7;
+      }
+      .wrap {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 56px 24px 80px;
+      }
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 44px;
+        font-size: 0.9rem;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .nav a { color: #93c5fd; text-decoration: none; }
+      .nav a:hover { text-decoration: underline; }
+      .kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        color: #f8df98;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-family: "EB Garamond", Georgia, serif;
+        font-size: clamp(2rem, 4.2vw, 2.85rem);
+        font-weight: 600;
+        line-height: 1.15;
+        margin: 0 0 14px;
+      }
+      .meta { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 28px; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+      .btn {
+        display: inline-block;
+        padding: 11px 22px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.92rem;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #1d4ed8 0%, #991b1b 100%);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+      .btn-secondary {
+        background: rgba(15, 23, 42, 0.85);
+        color: #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin: 24px 0;
+      }
+      .metric-card {
+        background: rgba(9, 25, 74, 0.45);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 12px;
+        padding: 18px 20px;
+      }
+      .metric-val {
+        font-family: "EB Garamond", Georgia, serif;
+        font-size: 2rem;
+        font-weight: 600;
+        color: #f8df98;
+      }
+      .metric-label { font-size: 0.85rem; color: #cbd5e1; }
+      section {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(148, 163, 184, 0.18);
+      }
+      h2 {
+        font-family: "EB Garamond", Georgia, serif;
+        font-size: 1.55rem;
+        margin: 0 0 12px;
+        color: #f8df98;
+      }
+      p, li { color: #cbd5e1; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 0.88rem;
+      }
+      th, td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+        color: #cbd5e1;
+      }
+      th {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.76rem;
+        color: #f8df98;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      pre {
+        background: #02050d;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 10px;
+        padding: 16px;
+        overflow-x: auto;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.82rem;
+        color: #e2e8f0;
+      }
+      .ip-foot {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(148, 163, 184, 0.16);
+        font-size: 0.8rem;
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <nav class="nav">
+        <a href="https://www.pointreyessound.com/#research">&larr; Point Reyes Sound Research</a>
+        <a href="https://www.pointreyessound.com/demo">Open Interactive TCAD Workstation &rarr;</a>
+      </nav>
+
+      <div class="kicker">Technical Application Note &middot; Semiconductor Reliability &amp; TCAD</div>
+      <h1>Eliminating Artificial DFT Barrier Spikes in &alpha;-SiO<sub>2</sub> Gate-Oxide Oxygen Vacancies for Synopsys Sentaurus TCAD .LUT Compact Models</h1>
+      <div class="meta">
+        Point Reyes Sound, Inc. &middot; December 2026 &middot; Companion to <code>arXiv:2611.17245</code> &amp; <code>arXiv:2612.03652</code>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.pointreyessound.com/demo">Run Live &alpha;-SiO<sub>2</sub> Sweep &amp; Export .LUT</a>
+        <a class="btn btn-secondary" href="https://www.pointreyessound.com/preview?s=point-defect">View 3D Phase-Space Defect Short</a>
+        <a class="btn btn-secondary" href="https://arxiv.org/abs/2612.03652" target="_blank" rel="noopener noreferrer">Read Periodic Solver Paper</a>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-val">+3.98 eV</div>
+          <div class="metric-label">Peak artificial single-determinant RHF/DFT barrier error eliminated across strained Si&ndash;Si coordinates</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">27.1 ms</div>
+          <div class="metric-label">Mean single-point wall latency per strained defect geometry (<code>N<sub>AO</sub> = 148</code>, <code>def2-SVP</code>)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">54 / 81</div>
+          <div class="metric-label">Strained coordinates beyond 2.74 &Aring; where standard single-reference SCF suffers cusps or oscillation</div>
+        </div>
+      </div>
+
+      <section>
+        <h2>1. The Semiconductor TCAD Bottleneck</h2>
+        <p>
+          Bias temperature instability (BTI), stress-induced leakage current (SILC), and time-dependent dielectric breakdown (TDDB) in scaled CMOS and wide-bandgap power devices are governed by carrier capture and structural relaxation across neutral and charged oxygen vacancies (<em>V</em><sub>O</sub><sup>0</sup>) in amorphous and &alpha;-quartz SiO<sub>2</sub> interlayers. When the Si&ndash;Si dimer bond across an oxygen vacancy stretches beyond its Coulson&ndash;Fischer onset (~2.74 &Aring;), the frontier &sigma; and &sigma;* dangling-bond orbitals become near-degenerate.
+        </p>
+        <p>
+          Restricted Kohn&ndash;Sham DFT and Hartree&ndash;Fock enforce idempotent single-determinant occupancies, producing unphysical energy spikes up to <strong>+3.98 eV</strong> or charge-sloshing SCF non-convergence. Conversely, multi-reference active-space methods (CASSCF/CASPT2) require manual orbital curation at each strain coordinate and scale combinatorially, preventing automated generation of dense compact-model look-up tables (<code>.LUT</code>) for device simulators.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Continuous Phase-Space Resolution Across 81 Strained Coordinates</h2>
+        <p>
+          Point Reyes Sound&rsquo;s <code>Q-BECK</code> / <code>k-Q-BECK</code> solver propagates the one-particle reduced density matrix (<sup>1</sup><strong>P</strong>) under an autonomous BBGKY cumulant-kernel closure in deterministic <em>O(N&sup3;)</em> matrix complexity. Without active-space hand-tuning or spin-symmetry contamination, <sup>1</sup><strong>P</strong> relaxes smoothly into fractional natural-orbital occupancies across the entire 2.20 &Aring; &rarr; 3.80 &Aring; Si&ndash;Si relaxation coordinate.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Metric (def2-SVP, N<sub>AO</sub> = 148)</th>
+              <th>Single-Reference RHF / DFT</th>
+              <th>Point Reyes Sound (Q-BECK)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Coordinate Sweep Range (81 points)</td>
+              <td>2.20 &Aring; &ndash; 3.80 &Aring;</td>
+              <td>2.20 &Aring; &ndash; 3.80 &Aring;</td>
+            </tr>
+            <tr>
+              <td>Breakdown / Singularity Onset</td>
+              <td>2.74 &Aring; (54 strained points fail)</td>
+              <td>None (smooth <em>C</em><sup>1</sup> PES across all 81 points)</td>
+            </tr>
+            <tr>
+              <td>Max Strained Barrier Overestimation</td>
+              <td>+3.98 eV</td>
+              <td>0.00 eV (cumulant-regularized reference)</td>
+            </tr>
+            <tr>
+              <td>Mean Single-Point Runtime</td>
+              <td>Oscillatory / unconverged &gt; 2.74 &Aring;</td>
+              <td>27.1 ms (~1,876&times; vs. active-space CASPT2)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>3. Direct Synopsys Sentaurus Compact Trap-Table (.LUT) Export</h2>
+        <p>
+          The live workstation and REST API export converged strain, coordinate, relative trap barrier (<code>dE_prs_eV</code>), and correlation diagnostics directly into TCAD-ready <code>.LUT</code> and <code>.CSV</code> tables:
+        </p>
+        <pre>curl -sSL "https://www.pointreyessound.com/v1/eda/export-compact-table?material_preset=sio2_oxygen_vacancy&amp;format=lut" \
+  -o prs_sio2_oxygen_vacancy.lut</pre>
+      </section>
+
+      <div class="ip-foot">
+        &copy; 2026 Point Reyes Sound, Inc. &middot; Macroscopic observables only &middot; Patent Pending (U.S. Provisional Patent Application No. 64/033,274; Indian Convention Patent Applications 202634135090 and 202634144024).
+      </div>
+    </main>
+  </body>
+</html>

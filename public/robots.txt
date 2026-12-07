@@ -9,6 +9,7 @@ Allow: /demo
 Allow: /preview
 Allow: /film
 Allow: /research/
+Allow: /notes/
 Allow: /llms.txt
 Allow: /llms-full.txt
 

@@ -17,7 +17,35 @@
   <meta property="og:title" content="Phase-Space Cinema &amp; Platform Demo | Point Reyes Sound" />
   <meta property="og:description" content="Deterministic Quantum Boltzmann solvers for semiconductors, defects, crystalline solids, and correlated molecules." />
   <meta property="og:image" content="https://www.pointreyessound.com/prs_demo_film_poster.jpg" />
+  <meta property="og:video" content="https://www.pointreyessound.com/prs_demo_film_1080p.mp4" />
+  <meta property="og:video:type" content="video/mp4" />
+  <meta property="og:video:width" content="1920" />
+  <meta property="og:video:height" content="1080" />
   <meta property="og:site_name" content="Point Reyes Sound, Inc." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Phase-Space Cinema &amp; Platform Demo | Point Reyes Sound" />
+  <meta name="twitter:description" content="Narrated platform &amp; Gate-Oxide TCAD demonstration plus 3D Wigner phase-space simulations across crystalline solids and correlated molecules." />
+  <meta name="twitter:image" content="https://www.pointreyessound.com/prs_demo_film_poster.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Point Reyes Sound — Platform & Gate-Oxide TCAD Demonstration",
+    "description": "Narrated platform and Gate-Oxide TCAD demonstration of deterministic O(N³) Quantum Boltzmann solvers across α-SiO₂ gate-oxide vacancies, Synopsys Sentaurus .LUT export, Graphene Dirac cones, Diamond spin defects, and antiferromagnetic NiO.",
+    "thumbnailUrl": [
+      "https://www.pointreyessound.com/prs_demo_film_poster.jpg"
+    ],
+    "uploadDate": "2026-12-06T00:00:00Z",
+    "duration": "PT2M53S",
+    "contentUrl": "https://www.pointreyessound.com/prs_demo_film_1080p.mp4",
+    "embedUrl": "https://www.pointreyessound.com/preview",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Point Reyes Sound, Inc.",
+      "url": "https://www.pointreyessound.com"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -291,6 +319,7 @@
   <script>
     const FILMS = [
       {
+        slug: "demo",
         title: "Platform & Gate-Oxide TCAD Demo",
         src: "/prs_demo_film_1080p.mp4",
         poster: "/prs_demo_film_poster.jpg",
@@ -298,51 +327,61 @@
         voiced: true
       },
       {
+        slug: "metamorphosis",
         title: "Metamorphosis",
         src: "/preview-films/carbon_to_diamond.mp4",
         poster: "/preview-films/carbon_to_diamond_poster.png"
       },
       {
+        slug: "dirac-cone",
         title: "Dirac Cone",
         src: "/preview-films/graphene_dirac.mp4",
         poster: "/preview-films/graphene_dirac_poster.png"
       },
       {
+        slug: "spin-defect",
         title: "Spin Defect",
         src: "/preview-films/diamond_vacancy.mp4",
         poster: "/preview-films/diamond_vacancy_poster.png"
       },
       {
+        slug: "superexchange",
         title: "Superexchange",
         src: "/preview-films/nio_superexchange.mp4",
         poster: "/preview-films/nio_superexchange_poster.png"
       },
       {
+        slug: "point-defect",
         title: "Point Defect",
         src: "/preview-films/sio2_vacancy_satie.mp4",
         poster: "/preview-films/sio2_vacancy_poster.png"
       },
       {
+        slug: "triple-bond",
         title: "Triple Bond Dissociation",
         src: "/preview-films/n2_beethoven.mp4",
         poster: "/preview-films/n2_poster.png"
       },
       {
+        slug: "symmetric-stretch",
         title: "Symmetric Stretch",
         src: "/preview-films/h2o_debussy.mp4",
         poster: "/preview-films/h2o_poster.png"
       },
       {
+        slug: "automerization",
         title: "Automerization",
         src: "/preview-films/h4_automerization.mp4",
         poster: ""
       },
       {
+        slug: "conical-intersection",
         title: "Conical Intersection",
         src: "/preview-films/beh2_conical.mp4",
         poster: ""
       },
       {
+        slug: "conical-seam",
         title: "Conical Seam",
         src: "/preview-films/h3_conical_seam.mp4",
         poster: ""
@@ -462,10 +501,23 @@
       }
     }
 
+    function syncPreviewUrl(idx) {
+      try {
+        const u = new URL(window.location.href);
+        if (idx > 0 && FILMS[idx] && FILMS[idx].slug) {
+          u.searchParams.set("s", FILMS[idx].slug);
+        } else {
+          u.searchParams.delete("s");
+        }
+        window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+      } catch (_) {}
+    }
+
     function goTo(i) {
       const next = ((i % FILMS.length) + FILMS.length) % FILMS.length;
       if (next === activeIdx) return;
       activeIdx = next;
+      syncPreviewUrl(activeIdx);
       window.prsTrack("preview_slide_view", { index: String(activeIdx), title: FILMS[activeIdx].title });
       loadFilm(activeIdx, true);
     }
@@ -476,7 +528,15 @@
       if (e.key === "ArrowLeft") step(-1);
     });
 
-    loadFilm(0, false);
+    try {
+      const q = (new URLSearchParams(window.location.search).get("s") || "").toLowerCase();
+      if (q) {
+        const found = FILMS.findIndex((f) => f.slug === q);
+        if (found >= 0) activeIdx = found;
+      }
+    } catch (_) {}
+
+    loadFilm(activeIdx, false);
   </script>
 </body>
 </html>

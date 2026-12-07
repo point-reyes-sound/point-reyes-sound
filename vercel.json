@@ -190,6 +190,18 @@
       "destination": "/research/kqbeck.html"
     },
     {
+      "source": "/notes/sio2-oxygen-vacancy-sentaurus-lut",
+      "destination": "/notes/sio2-oxygen-vacancy-sentaurus-lut.html"
+    },
+    {
+      "source": "/notes/nio-antiferromagnetic-gap-zero-hubbard-u",
+      "destination": "/notes/nio-antiferromagnetic-gap-zero-hubbard-u.html"
+    },
+    {
+      "source": "/notes/diamond-neutral-vacancy-spin-defect",
+      "destination": "/notes/diamond-neutral-vacancy-spin-defect.html"
+    },
+    {
       "source": "/vercel-x",
       "destination": "/vercel-x.html"
     },

@@ -49,7 +49,14 @@
 
 ---
 
-## 4. Leadership & Contact
+## 4. Technical Application Notes
+- **α-SiO₂ Gate-Oxide Vacancy Sentaurus `.LUT` Generation**: https://www.pointreyessound.com/notes/sio2-oxygen-vacancy-sentaurus-lut
+- **Antiferromagnetic Rock-Salt NiO With Zero Hubbard `U`**: https://www.pointreyessound.com/notes/nio-antiferromagnetic-gap-zero-hubbard-u
+- **Diamond Neutral Vacancy (`V_C^0`) Periodic Spin-Defect Multiplets**: https://www.pointreyessound.com/notes/diamond-neutral-vacancy-spin-defect
+
+---
+
+## 5. Leadership & Contact
 - **Founder & CEO**: Dr. Romit Chakraborty (Ph.D., University of Chicago; Postdoctoral Fellow, UC Berkeley & Lawrence Berkeley National Laboratory; Senior Computational Scientist, PsiQuantum; co-author of Q-Chem 5).
   - Academic Dossier & CV: https://rchakraborty.dev | https://rchakraborty.dev/cv.pdf
   - Google Scholar: https://scholar.google.com/citations?user=m4HlFRIAAAAJ&hl=en

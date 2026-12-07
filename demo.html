@@ -1169,6 +1169,7 @@
         if (fmt === "csv") {
           const rows = [
             `# Point Reyes Sound Compact Model Table (Patent Pending: US 64/033,274; IN 202634135090)`,
+            `# Workstation: https://www.pointreyessound.com/demo?preset=${preset}`,
             `# Preset: ${meta.title || preset}`,
             "strain,coordinate_angstrom,prs_energy_hartree,prs_delta_e_ev,dft_energy_hartree,dft_barrier_error_ev,correlation_index,wall_time_ms,caspt2_speedup_factor,dft_status",
           ];
@@ -1194,6 +1195,7 @@
         const lines = [
           "# TCAD_LUT_VERSION 1.0",
           "# GENERATOR PointReyesSound (Patent Pending: US 64/033,274; IN 202634135090)",
+          `# WORKSTATION https://www.pointreyessound.com/demo?preset=${preset}`,
           `# MATERIAL_PRESET ${preset}`,
           `# DESCRIPTION ${meta.title || preset}`,
           "# COLUMNS strain coordinate_A E_prs_Ha dE_prs_eV E_dft_Ha dE_err_eV correlation_idx caspt2_speedup dft_status",
@@ -1245,11 +1247,24 @@
         }
       }
 
+      function syncDemoUrl() {
+        try {
+          const u = new URL(window.location.href);
+          if (activePreset && activePreset !== "sio2_oxygen_vacancy") {
+            u.searchParams.set("preset", activePreset);
+          } else {
+            u.searchParams.delete("preset");
+          }
+          window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+        } catch (_) {}
+      }
+
       presetBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           presetBtns.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           activePreset = btn.dataset.preset;
+          syncDemoUrl();
           window.prsTrack("demo_run_solver", { preset: activePreset, live: String(isLive), trigger: "preset" });
           renderDrawer();
           runSweep();
@@ -1308,6 +1323,19 @@
           btnCopyWire.textContent = "Copy";
         }
       });
+
+      try {
+        const initParams = new URLSearchParams(window.location.search);
+        const reqPreset = initParams.get("preset");
+        if (reqPreset && PRESET_TITLES[reqPreset]) {
+          activePreset = reqPreset;
+          presetBtns.forEach((b) => b.classList.toggle("active", b.dataset.preset === activePreset));
+        }
+        if (initParams.get("api") === "1") {
+          apiDrawer.classList.add("open");
+          btnToggleApi.classList.add("open");
+        }
+      } catch (_) {}
 
       renderDrawer();
       runSweep();

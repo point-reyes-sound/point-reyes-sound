@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.pointreyessound.com/</loc>
     <lastmod>2026-12-06</lastmod>
@@ -31,16 +32,52 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://www.pointreyessound.com/notes/sio2-oxygen-vacancy-sentaurus-lut</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://www.pointreyessound.com/notes/nio-antiferromagnetic-gap-zero-hubbard-u</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://www.pointreyessound.com/notes/diamond-neutral-vacancy-spin-defect</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
     <loc>https://www.pointreyessound.com/preview</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.pointreyessound.com/prs_demo_film_poster.jpg</video:thumbnail_loc>
+      <video:title>Point Reyes Sound — Platform &amp; Gate-Oxide TCAD Demonstration</video:title>
+      <video:description>Narrated platform and Gate-Oxide TCAD demonstration of deterministic O(N^3) Quantum Boltzmann solvers across alpha-SiO2 gate-oxide vacancies, Synopsys Sentaurus .LUT export, Graphene Dirac cones, Diamond spin defects, and antiferromagnetic NiO.</video:description>
+      <video:content_loc>https://www.pointreyessound.com/prs_demo_film_1080p.mp4</video:content_loc>
+      <video:duration>173</video:duration>
+      <video:publication_date>2026-12-06T00:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://www.pointreyessound.com/film</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.pointreyessound.com/prs_demo_film_poster.jpg</video:thumbnail_loc>
+      <video:title>Cinematic Overview — Quantum Boltzmann Solvers for Semiconductors, Defects &amp; Periodic Solids</video:title>
+      <video:description>Narrated platform and Gate-Oxide TCAD demonstration of Point Reyes Sound's deterministic O(N^3) Quantum Boltzmann solvers across crystalline solids, semiconductor gate oxides, spin defects, and strongly correlated molecules.</video:description>
+      <video:content_loc>https://www.pointreyessound.com/prs_demo_film_1080p.mp4</video:content_loc>
+      <video:duration>173</video:duration>
+      <video:publication_date>2026-12-06T00:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://www.pointreyessound.com/cv.pdf</loc>

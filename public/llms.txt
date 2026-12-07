@@ -29,6 +29,11 @@
    - Open Benchmark Suite: https://doi.org/10.5281/zenodo.21940451 | https://github.com/point-reyes-sound/p1_qbescf
    - Key Results: Bhatnagar–Gross–Krook (BGK) 1-RDM kinetic relaxation regularizing Coulson–Fischer cusps and conical intersections with smooth $C^1$ potential energy surfaces.
 
+## Technical Application Notes (Engineering Bottlenecks)
+- **Semiconductor Gate-Oxide TCAD (.LUT)**: https://www.pointreyessound.com/notes/sio2-oxygen-vacancy-sentaurus-lut — Eliminating +3.98 eV single-reference DFT convergence spikes across strained α-SiO₂ neutral oxygen vacancies (2.20–3.80 Å, 27.1 ms/point) for Synopsys Sentaurus compact trap tables.
+- **Correlated Oxides Without Hubbard +U**: https://www.pointreyessound.com/notes/nio-antiferromagnetic-gap-zero-hubbard-u — Recovering 1.87 μ_B local Ni magnetic moments (exp. 1.90 μ_B) and insulating charge-transfer gaps in periodic rock-salt NiO with zero empirical Hubbard U.
+- **Wide-Bandgap Spin Defects**: https://www.pointreyessound.com/notes/diamond-neutral-vacancy-spin-defect — Preserving three-fold T_d t_2² open-shell degeneracy and spin-pure multiplet ordering (³T₁, ¹E, ¹T₂, ¹A₁) in periodic diamond neutral vacancies (V_C⁰) in < 5.6 GB RAM.
+
 ## Canonical URLs & Contact
 - Main Website: https://www.pointreyessound.com/
 - Gate-Oxide Defect & Sentaurus TCAD Workstation: https://www.pointreyessound.com/demo
