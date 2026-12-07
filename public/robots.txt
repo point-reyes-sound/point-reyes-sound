@@ -1,76 +1,15 @@
 # robots.txt for Point Reyes Sound, Inc.
-# https://pointreyessound.com
+# https://www.pointreyessound.com
+# Note: Private/investor decks and legacy routes carry HTTP X-Robots-Tag: noindex, nofollow, noarchive
+# and are intentionally left crawlable here so search engines read the noindex header and purge stale entries.
 
 User-agent: *
 Allow: /
+Allow: /demo
+Allow: /preview
+Allow: /film
+Allow: /research/
 Allow: /llms.txt
 Allow: /llms-full.txt
-Disallow: /papers/
-Disallow: /nvidia-brief
-Disallow: /nvidia-brief.html
-Disallow: /anfa-deck
-Disallow: /anfa-deck.html
-Disallow: /alchemist-deck
-Disallow: /alchemist-deck.html
-Disallow: /quantonation-deck
-Disallow: /quantonation-deck.html
-Disallow: /genesis-q
-Disallow: /genesis-q.html
-Disallow: /genesis-q-deck
-Disallow: /genesis-q-deck.html
-Disallow: /a16z
-Disallow: /a16z.html
-Disallow: /a16z-deck
-Disallow: /a16z-deck.html
-Disallow: /a16z-appendix
-Disallow: /a16z-appendix.html
-Disallow: /lynam
-Disallow: /lynam.html
-Disallow: /lynam-deck
-Disallow: /lynam-deck.html
-Disallow: /pre-seed-deck
-Disallow: /usistef-qmf-deck
-Disallow: /usistef-qmf-deck.html
-
-# Search Engine Crawlers
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-# AI Agent, Search & LLM Crawlers (Generative Engine Optimization)
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Anthropic-AI
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: cohere-ai
-Allow: /
-
-User-agent: Meta-ExternalAgent
-Allow: /
-
-User-agent: Diffbot
-Allow: /
 
 Sitemap: https://www.pointreyessound.com/sitemap.xml

@@ -47,10 +47,12 @@ export default defineConfig({
             req.url === '/preview' || req.url === '/preview/' ||
             req.url === '/q-boltz' || req.url === '/q-boltz/' ||
             req.url === '/qboltz' || req.url === '/qboltz/' ||
-            req.url === '/demo' || req.url === '/demo/' ||
             req.url === '/orbitals' || req.url === '/orbitals/'
           ) {
             req.url = '/preview.html';
+          }
+          if (req.url === '/demo' || req.url === '/demo/') {
+            req.url = '/demo.html';
           }
           next();
         });

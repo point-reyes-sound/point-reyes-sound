@@ -396,9 +396,9 @@ export default function App() {
       setCurrentView(view);
       setLabTab(getInitialLabTab());
       if (view === "interactive") {
-        document.title = "Quantum Gas // Continuous Phase-Space Kinetics | Point Reyes Sound";
+        document.title = "Point Reyes Sound | Quantum Boltzmann Solvers for Molecules & Materials";
       } else {
-        document.title = "Point Reyes Sound | Continuous Phase-Space Kinetics for Strongly Correlated Electrons";
+        document.title = "Point Reyes Sound | Quantum Boltzmann Solvers for Molecules & Materials";
       }
     };
 
@@ -407,7 +407,7 @@ export default function App() {
 
     const initView = getInitialActiveView();
     if (initView === "interactive") {
-      document.title = "Quantum Gas // Continuous Phase-Space Kinetics | Point Reyes Sound";
+      document.title = "Point Reyes Sound | Quantum Boltzmann Solvers for Molecules & Materials";
     }
 
     return () => {
@@ -853,27 +853,23 @@ export default function App() {
             <a href="#about">About</a>
             <a href="#research">Research</a>
             <a href="#contact">Contact</a>
+            <a href="/demo">Gate-Oxide TCAD Demo &rarr;</a>
+            <a href="/preview">Phase-Space Cinema &rarr;</a>
             <a href="/film">Cinematic Overview (Film) &rarr;</a>
-            <button className="footer-link-btn" onClick={() => openAppView("orbitals")}>
-              Q-BOLTZ Interactive Demo &rarr;
-            </button>
           </div>
 
           <div className="footer-col-resources">
             <h4>Resources</h4>
-            <a href="https://arxiv.org/abs/2608.14979" target="_blank" rel="noopener noreferrer">
-              Preprint (arXiv:2608.14979) &rarr;
+            <a href="/research/kqbeck">
+              k-Q-BECK Solids (arXiv:2612.03652) &rarr;
+            </a>
+            <a href="/research/qbeck">
+              Q-BECK Molecules (arXiv:2611.17245) &rarr;
             </a>
             <a href="/research/qbe-scf">
               QBE-SCF (J. Chem. Phys. 2026) &rarr;
             </a>
-            <a href="/research/qbeck">
-              Q-BECK (arXiv:2611.17245) &rarr;
-            </a>
-            <a href="https://arxiv.org/abs/2612.03652" target="_blank" rel="noopener noreferrer">
-              k-Q-BECK (arXiv:2612.03652) &rarr;
-            </a>
-            <a href="/public-deck" target="_blank" rel="noopener noreferrer">
+            <a href="/public-deck" target="_blank" rel="nofollow noopener noreferrer">
               Technical Prospectus &rarr;
             </a>
             <a href="/news/alchemist-chicago-2026">
