@@ -757,18 +757,11 @@ export default function App() {
 
           <nav className="header-nav">
             <a
-              href="/demo"
-              onClick={() => stopAudioIfPlaying()}
-              title="Interactive Gate-Oxide Defect & Synopsys Sentaurus .LUT Workstation"
-            >
-              TCAD Demo
-            </a>
-            <a
               href="/preview"
               onClick={() => stopAudioIfPlaying()}
-              title="Narrated Platform Demo & 3D Phase-Space Gallery"
+              title="Interactive Gate-Oxide TCAD Demo & 3D Phase-Space Preview"
             >
-              Phase-Space
+              Preview
             </a>
             <a href="#research" className="nav-research-link">
               <span className="pulse-dot"></span> Research
