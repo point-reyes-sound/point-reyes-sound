@@ -1061,6 +1061,615 @@
     }
 
     /* =====================================================================
+       SLIDE 05 — DYNAMIC HEADERLESS INTERCONNECTED CONSTELLATION WEB
+       (Styled after Point Reyes Sound phase-space shorts)
+       ===================================================================== */
+    .slide.slide-nexus {
+      padding: 0;
+      background:
+        radial-gradient(ellipse 58% 58% at 86% 45%, rgba(196, 32, 56, 0.24), transparent 64%),
+        radial-gradient(ellipse 68% 54% at 44% 22%, rgba(248, 223, 152, 0.085), transparent 64%),
+        radial-gradient(ellipse 64% 52% at 38% 72%, rgba(56, 189, 248, 0.11), transparent 66%),
+        radial-gradient(ellipse 95% 95% at 50% 48%, #07163e 0%, #03091f 58%, #01030b 100%);
+    }
+
+    #nexus-bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .nexus-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .nexus-edge {
+      fill: none;
+      stroke-linecap: round;
+      transition: opacity 280ms ease, stroke-width 280ms ease, filter 280ms ease;
+    }
+
+    .nexus-edge.patent-chain {
+      stroke: url(#nxGoldGrad);
+      stroke-width: 2.8;
+      opacity: 0.78;
+    }
+
+    .nexus-edge.preprint-chain {
+      stroke: url(#nxIceGrad);
+      stroke-width: 2.8;
+      opacity: 0.78;
+    }
+
+    .nexus-edge.cross-link {
+      stroke: rgba(251, 113, 133, 0.42);
+      stroke-width: 1.45;
+      stroke-dasharray: 5 7;
+      opacity: 0.62;
+    }
+
+    .nexus-edge.funnel-main-gold {
+      stroke: url(#nxGoldApiGrad);
+      stroke-width: 3.1;
+      opacity: 0.86;
+    }
+
+    .nexus-edge.funnel-main-ice {
+      stroke: url(#nxIceApiGrad);
+      stroke-width: 3.1;
+      opacity: 0.86;
+    }
+
+    .nexus-edge.funnel-trib-gold {
+      stroke: rgba(248, 223, 152, 0.24);
+      stroke-width: 1.25;
+      opacity: 0.56;
+    }
+
+    .nexus-edge.funnel-trib-ice {
+      stroke: rgba(125, 211, 252, 0.24);
+      stroke-width: 1.25;
+      opacity: 0.56;
+    }
+
+    .nexus-stage.has-focus .nexus-edge {
+      opacity: 0.11;
+    }
+
+    .nexus-stage.has-focus .nexus-edge.is-lit {
+      opacity: 1;
+      stroke-width: 3.5;
+      filter: drop-shadow(0 0 8px rgba(248, 223, 152, 0.52));
+    }
+
+    .nexus-stage.has-focus .nexus-edge.preprint-chain.is-lit,
+    .nexus-stage.has-focus .nexus-edge.funnel-main-ice.is-lit,
+    .nexus-stage.has-focus .nexus-edge.funnel-trib-ice.is-lit {
+      filter: drop-shadow(0 0 9px rgba(125, 211, 252, 0.65));
+    }
+
+    .nexus-stage.has-focus .nexus-edge.cross-link.is-lit {
+      stroke: rgba(251, 113, 133, 0.92);
+      stroke-width: 2.2;
+      filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.65));
+    }
+
+    .nexus-corner-mark {
+      position: absolute;
+      top: 2.8cqh;
+      left: 2.6cqw;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 0.65cqw;
+      opacity: 0.86;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      color: var(--mist);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .nexus-corner-mark:hover {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .nexus-phi-badge {
+      width: 2.15cqw;
+      height: 2.15cqw;
+      border-radius: 5px;
+      background: linear-gradient(155deg, #b81838, #7f0d22);
+      border: 1px solid rgba(255, 214, 222, 0.35);
+      box-shadow: 0 0 18px rgba(196, 32, 56, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 2.4cqh;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .nexus-corner-num {
+      position: absolute;
+      top: 3.2cqh;
+      right: 2.8cqw;
+      z-index: 6;
+      font-family: var(--font-mono);
+      font-size: 1.18cqh;
+      letter-spacing: 0.14em;
+      color: rgba(233, 199, 209, 0.68);
+      pointer-events: none;
+    }
+
+    .nexus-lane-label {
+      position: absolute;
+      z-index: 4;
+      font-family: var(--font-mono);
+      font-size: 1.02cqh;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5cqw;
+    }
+
+    .nexus-lane-label::before {
+      content: "";
+      width: 0.52cqh;
+      height: 0.52cqh;
+      border-radius: 50%;
+    }
+
+    .nexus-lane-label.patents {
+      left: 4.5%;
+      top: 13.4%;
+      color: rgba(248, 223, 152, 0.84);
+    }
+
+    .nexus-lane-label.patents::before {
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .nexus-lane-label.preprints {
+      left: 7.4%;
+      top: 49.4%;
+      color: rgba(147, 197, 253, 0.88);
+    }
+
+    .nexus-lane-label.preprints::before {
+      background: #7dd3fc;
+      box-shadow: 0 0 10px #7dd3fc;
+    }
+
+    .nexus-lane-label.gateway {
+      left: 86.7%;
+      top: 23.2%;
+      transform: translateX(-50%);
+      color: rgba(253, 164, 175, 0.88);
+      white-space: nowrap;
+    }
+
+    .nexus-lane-label.gateway::before {
+      background: #fb7185;
+      box-shadow: 0 0 10px #f43f5e;
+    }
+
+    .nexus-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+    }
+
+    /* Interactive Constellation Nodes (Positioned in Exact % of 1920x1080) */
+    .nx-node {
+      position: absolute;
+      transform: translate(-50%, 0);
+      margin-top: -3.9cqh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.72cqh;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: #ffffff;
+      z-index: 4;
+      transform-origin: 50% 3.9cqh;
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease;
+      outline: none;
+    }
+
+    .nx-node:hover,
+    .nx-node:focus-visible,
+    .nx-node.is-active {
+      transform: translate(-50%, 0) scale(1.1);
+      z-index: 8;
+    }
+
+    .nx-node.api-hub {
+      margin-top: -8.8cqh;
+      transform-origin: 50% 8.8cqh;
+    }
+
+    .nexus-stage.has-focus .nx-node {
+      opacity: 0.36;
+    }
+
+    .nexus-stage.has-focus .nx-node.is-lit,
+    .nexus-stage.has-focus .nx-node.is-active {
+      opacity: 1;
+    }
+
+    .nx-orb {
+      width: 7.8cqh;
+      height: 7.8cqh;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      transition: box-shadow 260ms ease, border-color 260ms ease, background 260ms ease;
+    }
+
+    .nx-orb::before {
+      content: "";
+      position: absolute;
+      inset: -0.65cqh;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      opacity: 0.45;
+      transition: transform 320ms ease, opacity 260ms ease;
+    }
+
+    .nx-node.patent .nx-orb {
+      background: radial-gradient(circle at 35% 30%, rgba(255, 245, 204, 0.30) 0%, rgba(196, 152, 54, 0.16) 46%, rgba(8, 20, 56, 0.92) 100%);
+      border: 1.5px solid rgba(248, 223, 152, 0.74);
+      box-shadow: 0 0 26px rgba(248, 223, 152, 0.24), inset 0 0 14px rgba(248, 223, 152, 0.16);
+    }
+
+    .nx-node.patent .nx-orb::before {
+      border-color: rgba(248, 223, 152, 0.26);
+    }
+
+    .nx-node.patent:hover .nx-orb,
+    .nx-node.patent.is-active .nx-orb {
+      border-color: #FFF5CC;
+      box-shadow: 0 0 38px rgba(248, 223, 152, 0.58), inset 0 0 18px rgba(248, 223, 152, 0.34);
+    }
+
+    .nx-node.preprint .nx-orb {
+      background: radial-gradient(circle at 35% 30%, rgba(224, 242, 254, 0.32) 0%, rgba(56, 189, 248, 0.18) 48%, rgba(8, 22, 62, 0.92) 100%);
+      border: 1.5px solid rgba(125, 211, 252, 0.78);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.26), inset 0 0 14px rgba(125, 211, 252, 0.18);
+    }
+
+    .nx-node.preprint .nx-orb::before {
+      border-color: rgba(125, 211, 252, 0.28);
+    }
+
+    .nx-node.preprint:hover .nx-orb,
+    .nx-node.preprint.is-active .nx-orb {
+      border-color: #E0F2FE;
+      box-shadow: 0 0 38px rgba(56, 189, 248, 0.62), inset 0 0 18px rgba(186, 230, 253, 0.36);
+    }
+
+    .nx-node:hover .nx-orb::before,
+    .nx-node.is-active .nx-orb::before {
+      transform: scale(1.16);
+      opacity: 0.92;
+    }
+
+    .nx-node.is-pulse .nx-orb {
+      animation: nxBurst 700ms ease-out;
+    }
+
+    @keyframes nxBurst {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.16); box-shadow: 0 0 48px rgba(255, 245, 204, 0.8); }
+      100% { transform: scale(1); }
+    }
+
+    .nx-index {
+      font-family: var(--font-mono);
+      font-size: 0.96cqh;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      opacity: 0.88;
+    }
+
+    .nx-node.patent .nx-index { color: var(--champagne); }
+    .nx-node.preprint .nx-index { color: #e0f2fe; }
+
+    .nx-label {
+      font-family: var(--font-serif);
+      font-size: 2.35cqh;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.06;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      text-shadow: 0 2px 14px rgba(1, 3, 11, 0.95);
+    }
+
+    .nx-sub {
+      font-family: var(--font-mono);
+      font-size: 0.92cqh;
+      letter-spacing: 0.06em;
+      padding: 0.22cqh 0.55cqw;
+      border-radius: 999px;
+      background: rgba(4, 11, 34, 0.82);
+      border: 1px solid rgba(167, 189, 242, 0.2);
+      white-space: nowrap;
+      color: var(--mist);
+    }
+
+    .nx-node.patent .nx-sub {
+      color: rgba(248, 223, 152, 0.92);
+      border-color: rgba(248, 223, 152, 0.28);
+    }
+
+    .nx-node.preprint .nx-sub {
+      color: rgba(186, 230, 253, 0.94);
+      border-color: rgba(125, 211, 252, 0.30);
+    }
+
+    /* Central-Right Focal API Server Hub */
+    .nx-node.api-hub .nx-orb-hub {
+      width: 17.6cqh;
+      height: 17.6cqh;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45cqh;
+      background:
+        radial-gradient(circle at 38% 28%, rgba(251, 113, 133, 0.32) 0%, rgba(168, 16, 56, 0.28) 38%, rgba(8, 18, 52, 0.96) 80%);
+      border: 2px solid rgba(248, 223, 152, 0.86);
+      box-shadow:
+        0 0 60px rgba(196, 32, 56, 0.48),
+        0 0 28px rgba(248, 223, 152, 0.24),
+        inset 0 0 28px rgba(244, 63, 94, 0.28);
+      transition: box-shadow 260ms ease, border-color 260ms ease;
+    }
+
+    .nx-hub-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .nx-hub-ring.r1 {
+      inset: -1.8cqh;
+      border: 1px dashed rgba(248, 223, 152, 0.38);
+      animation: nxSpin 28s linear infinite;
+    }
+
+    .nx-hub-ring.r2 {
+      inset: -3.5cqh;
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      animation: nxSpinRev 40s linear infinite;
+    }
+
+    .nx-hub-ring.r3 {
+      inset: -5.3cqh;
+      border: 1px solid rgba(244, 63, 94, 0.16);
+      animation: nxBreathe 3.8s ease-in-out infinite;
+    }
+
+    @keyframes nxSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes nxSpinRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes nxBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.25; }
+      50% { transform: scale(1.06); opacity: 0.72; }
+    }
+
+    .nx-node.api-hub:hover .nx-orb-hub,
+    .nx-node.api-hub.is-active .nx-orb-hub {
+      border-color: #FFF5CC;
+      box-shadow:
+        0 0 82px rgba(244, 63, 94, 0.65),
+        0 0 42px rgba(248, 223, 152, 0.42),
+        inset 0 0 34px rgba(244, 63, 94, 0.36);
+    }
+
+    .nx-hub-phi {
+      font-family: var(--font-serif);
+      font-size: 5.2cqh;
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 0.92;
+      text-shadow: 0 0 22px rgba(255, 214, 222, 0.65);
+    }
+
+    .nx-hub-title {
+      font-family: var(--font-mono);
+      font-size: 1.02cqh;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .nx-hub-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35cqw;
+      font-family: var(--font-mono);
+      font-size: 0.82cqh;
+      color: #86efac;
+      letter-spacing: 0.08em;
+    }
+
+    .nx-hub-live-dot {
+      width: 0.56cqh;
+      height: 0.56cqh;
+      border-radius: 50%;
+      background: #35ff82;
+      box-shadow: 0 0 8px #35ff82;
+      animation: nxDotPulse 2.1s ease-in-out infinite;
+    }
+
+    @keyframes nxDotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .nx-hub-routes {
+      margin-top: 1.8cqh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.42cqh;
+    }
+
+    .nx-route-chip {
+      font-family: var(--font-mono);
+      font-size: 0.88cqh;
+      letter-spacing: 0.04em;
+      color: rgba(226, 232, 240, 0.88);
+      background: rgba(5, 13, 38, 0.86);
+      border: 1px solid rgba(251, 113, 133, 0.28);
+      border-radius: 6px;
+      padding: 0.24cqh 0.62cqw;
+      white-space: nowrap;
+    }
+
+    /* Stealth Floating Frosted Glass Dock (Verified Filings, Papers & Links) */
+    .nexus-dock {
+      position: absolute;
+      left: 50%;
+      bottom: 7.4cqh;
+      transform: translateX(-50%);
+      width: min(86cqw, 92%);
+      z-index: 9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.6cqw;
+      padding: 1.15cqh 1.8cqw;
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(8, 20, 56, 0.86), rgba(3, 9, 26, 0.92));
+      border: 1px solid rgba(167, 189, 242, 0.26);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+      transition: border-color 220ms ease;
+    }
+
+    .nexus-dock.tone-patent { border-color: rgba(248, 223, 152, 0.5); }
+    .nexus-dock.tone-preprint { border-color: rgba(125, 211, 252, 0.52); }
+    .nexus-dock.tone-api { border-color: rgba(251, 113, 133, 0.56); }
+
+    .nexus-dock-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32cqh;
+      min-width: 0;
+    }
+
+    .nexus-dock-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.94cqh;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .nexus-dock.tone-preprint .nexus-dock-kicker { color: #7dd3fc; }
+    .nexus-dock.tone-api .nexus-dock-kicker { color: #fda4af; }
+
+    .nexus-dock-title {
+      font-family: var(--font-serif);
+      font-size: 2.15cqh;
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.16;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nexus-dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65cqw;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nx-dock-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3cqw;
+      padding: 0.55cqh 0.95cqw;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.98cqh;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      color: #ffffff;
+      background: rgba(167, 189, 242, 0.12);
+      border: 1px solid rgba(167, 189, 242, 0.34);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 160ms ease;
+    }
+
+    .nx-dock-link:hover {
+      background: rgba(248, 223, 152, 0.22);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .nx-dock-link.primary {
+      background: rgba(248, 223, 152, 0.18);
+      border-color: rgba(248, 223, 152, 0.65);
+      color: var(--champagne);
+    }
+
+    .nx-dock-link.primary:hover {
+      background: var(--gold);
+      color: #061030;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nx-hub-ring,
+      .nx-hub-live-dot {
+        animation: none !important;
+      }
+    }
+
+    /* =====================================================================
        EXACT 16:9 STANDALONE PDF PRINT MODE (1920px x 1080px per slide)
        ===================================================================== */
     @page {
@@ -1084,8 +1693,14 @@
       .deck-controls,
       .cover-seq-controls,
       .cover-seq-stage,
-      .seq-progress-track {
+      .seq-progress-track,
+      #nexus-bg-canvas {
         display: none !important;
+      }
+
+      .nx-hub-ring,
+      .nx-hub-live-dot {
+        animation: none !important;
       }
 
       .cover-plate.seq-active .cover-plate-img {
@@ -1151,7 +1766,7 @@
             <span class="brand-sep">|</span>
             <span class="section-tag">Investor Deck</span>
           </div>
-          <span class="slide-num">01 / 06</span>
+          <span class="slide-num">01 / 07</span>
         </header>
 
         <div class="cover-grid">
@@ -1237,7 +1852,7 @@
             <span class="brand-sep">|</span>
             <span class="section-tag">Executive Film</span>
           </div>
-          <span class="slide-num">02 / 06</span>
+          <span class="slide-num">02 / 07</span>
         </header>
 
         <div class="slide-body" style="padding-top:1.4cqh;">
@@ -1279,7 +1894,7 @@
             <span class="brand-sep">|</span>
             <span class="section-tag">Sub-2nm EDA Engine</span>
           </div>
-          <span class="slide-num">03 / 06</span>
+          <span class="slide-num">03 / 07</span>
         </header>
 
         <div class="slide-headline-block centered">
@@ -1334,7 +1949,7 @@
             <span class="brand-sep">|</span>
             <span class="section-tag">Market &amp; EDA Revenue</span>
           </div>
-          <span class="slide-num">04 / 06</span>
+          <span class="slide-num">04 / 07</span>
         </header>
 
         <div class="slide-headline-block centered" style="margin:1.4cqh 0 1.6cqh;">
@@ -1401,9 +2016,161 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 05 / 06 — LEADERSHIP & SCIENTIFIC ADVISORY BOARD (PORTRAITS + INSTITUTIONS ONLY)
+           SLIDE 05 / 07 — DYNAMIC INTERCONNECTED PATENTS, PREPRINTS & API WEB (NO HEADER)
            ================================================================= -->
-      <section class="slide" id="slide-5" data-slide="5">
+      <section class="slide slide-nexus" id="slide-5" data-slide="5" aria-label="Interconnected Patent, Preprint, and API Architecture">
+        <canvas id="nexus-bg-canvas" aria-hidden="true"></canvas>
+
+        <!-- Subtle floating corner emblem (click to replay energy cascade) & slide counter -->
+        <button type="button" class="nexus-corner-mark" id="btn-nexus-pulse" title="Replay phase-space cascade" aria-label="Replay constellation pulse">
+          <span class="nexus-phi-badge">&#934;</span>
+        </button>
+        <span class="nexus-corner-num">05 / 07</span>
+
+        <div class="nexus-lane-label patents">Patents</div>
+        <div class="nexus-lane-label preprints">Preprints</div>
+        <div class="nexus-lane-label gateway">API Endpoint Server</div>
+
+        <div class="nexus-stage" id="nexus-stage">
+          <!-- Exact 1920x1080 Vector Filaments & Funnel Curves -->
+          <svg class="nexus-svg" id="nexus-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="nxGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#F8DF98" stop-opacity="0.55" />
+                <stop offset="50%" stop-color="#FFF5CC" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#F8DF98" stop-opacity="0.72" />
+              </linearGradient>
+              <linearGradient id="nxIceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.55" />
+                <stop offset="50%" stop-color="#BAE6FD" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.78" />
+              </linearGradient>
+              <linearGradient id="nxGoldApiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F8DF98" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#FB7185" stop-opacity="0.95" />
+              </linearGradient>
+              <linearGradient id="nxIceApiGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#FB7185" stop-opacity="0.95" />
+              </linearGradient>
+              <marker id="nxArrowGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#F8DF98" opacity="0.88" />
+              </marker>
+              <marker id="nxArrowIce" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#93C5FD" opacity="0.9" />
+              </marker>
+              <marker id="nxArrowRose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#FDA4AF" opacity="0.92" />
+              </marker>
+            </defs>
+
+            <!-- Soft orbital contour guides echoing Point Reyes Sound phase-space shorts -->
+            <ellipse cx="1665" cy="488" rx="460" ry="340" fill="none" stroke="rgba(244,63,94,0.08)" stroke-width="1" />
+            <ellipse cx="1665" cy="488" rx="760" ry="520" fill="none" stroke="rgba(147,197,253,0.055)" stroke-width="1" />
+            <ellipse cx="760" cy="465" rx="690" ry="355" fill="none" stroke="rgba(248,223,152,0.05)" stroke-width="1" stroke-dasharray="4 10" />
+
+            <!-- Dynamic edges injected from single coordinate table in JS for pixel-exact alignment -->
+            <g id="nexus-edges-layer"></g>
+          </svg>
+
+          <!-- Patent Chain Nodes: QBE -> Q-BECK -> k-QBE -> Q-KEDA -> RSN-TBDR -> P-Tok -->
+          <button type="button" class="nx-node patent" data-nx-id="pat-qbe" style="left:8.59%; top:27.31%;">
+            <span class="nx-orb"><span class="nx-index">P1</span></span>
+            <span class="nx-label">QBE</span>
+            <span class="nx-sub">US 64/033,274</span>
+          </button>
+
+          <button type="button" class="nx-node patent" data-nx-id="pat-qbeck" style="left:21.09%; top:20.56%;">
+            <span class="nx-orb"><span class="nx-index">P2</span></span>
+            <span class="nx-label">Q-BECK</span>
+            <span class="nx-sub">IN 202634135090</span>
+          </button>
+
+          <button type="button" class="nx-node patent" data-nx-id="pat-kqbe" style="left:34.11%; top:17.13%;">
+            <span class="nx-orb"><span class="nx-index">P3</span></span>
+            <span class="nx-label">k-QBE</span>
+            <span class="nx-sub">Patent Pending</span>
+          </button>
+
+          <button type="button" class="nx-node patent" data-nx-id="pat-qkeda" style="left:47.14%; top:18.33%;">
+            <span class="nx-orb"><span class="nx-index">P4</span></span>
+            <span class="nx-label">Q-KEDA</span>
+            <span class="nx-sub">IN 202634144016</span>
+          </button>
+
+          <button type="button" class="nx-node patent" data-nx-id="pat-tbdr" style="left:59.64%; top:23.61%;">
+            <span class="nx-orb"><span class="nx-index">P5</span></span>
+            <span class="nx-label">RSN-TBDR</span>
+            <span class="nx-sub">Patent Pending</span>
+          </button>
+
+          <button type="button" class="nx-node patent" data-nx-id="pat-ptok" style="left:70.57%; top:32.22%;">
+            <span class="nx-orb"><span class="nx-index">P6</span></span>
+            <span class="nx-label">P-Tok</span>
+            <span class="nx-sub">Patent Pending</span>
+          </button>
+
+          <!-- Preprint Chain Nodes: QBE-SCF -> Q-BECK -> k-QBE -> Q-KEDA -->
+          <button type="button" class="nx-node preprint" data-nx-id="pre-qbescf" style="left:13.28%; top:60.19%;">
+            <span class="nx-orb"><span class="nx-index">01</span></span>
+            <span class="nx-label">QBE-SCF</span>
+            <span class="nx-sub">J. Chem. Phys. · arXiv</span>
+          </button>
+
+          <button type="button" class="nx-node preprint" data-nx-id="pre-qbeck" style="left:28.13%; top:65.28%;">
+            <span class="nx-orb"><span class="nx-index">02</span></span>
+            <span class="nx-label">Q-BECK</span>
+            <span class="nx-sub">arXiv:2611.17245</span>
+          </button>
+
+          <button type="button" class="nx-node preprint" data-nx-id="pre-kqbe" style="left:43.49%; top:64.81%;">
+            <span class="nx-orb"><span class="nx-index">03</span></span>
+            <span class="nx-label">k-QBE</span>
+            <span class="nx-sub">arXiv:2612.03652</span>
+          </button>
+
+          <button type="button" class="nx-node preprint" data-nx-id="pre-qkeda" style="left:58.33%; top:59.44%;">
+            <span class="nx-orb"><span class="nx-index">04</span></span>
+            <span class="nx-label">Q-KEDA</span>
+            <span class="nx-sub">ChemRxiv v1</span>
+          </button>
+
+          <!-- Right Focal Terminal Hub: Live API Endpoint Server -->
+          <button type="button" class="nx-node api-hub" data-nx-id="api-hub" style="left:86.72%; top:45.19%;">
+            <span class="nx-orb-hub">
+              <span class="nx-hub-ring r1"></span>
+              <span class="nx-hub-ring r2"></span>
+              <span class="nx-hub-ring r3"></span>
+              <span class="nx-hub-phi">&#934;</span>
+              <span class="nx-hub-title">API Server</span>
+              <span class="nx-hub-live"><span class="nx-hub-live-dot"></span>OpenAPI 3.1</span>
+            </span>
+            <span class="nx-hub-routes">
+              <span class="nx-route-chip">POST /v1/q-beck</span>
+              <span class="nx-route-chip">POST /v1/q-besc</span>
+              <span class="nx-route-chip">GET /v1/health</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Subtle Interactive Reference Dock (Updates on Hover/Click) -->
+        <div class="nexus-dock" id="nexus-dock" aria-live="polite">
+          <div class="nexus-dock-meta">
+            <span class="nexus-dock-kicker" id="nx-dock-kicker">IP &middot; Publications &middot; Live Runtime &middot; Hover or click any node</span>
+            <span class="nexus-dock-title" id="nx-dock-title">US 64/033,274 &middot; IN 202634135090 &middot; IN 202634144016 &middot; IN 202634144024 &rarr; api.pointreyessound.com</span>
+          </div>
+          <div class="nexus-dock-actions" id="nx-dock-actions">
+            <a class="nx-dock-link primary" href="https://api.pointreyessound.com/docs" target="_blank" rel="noopener">OpenAPI Docs ↗</a>
+            <a class="nx-dock-link" href="https://www.pointreyessound.com/demo" target="_blank" rel="noopener">Live TCAD Demo ↗</a>
+            <a class="nx-dock-link" href="https://github.com/point-reyes-sound" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 06 / 07 — LEADERSHIP & SCIENTIFIC ADVISORY BOARD (PORTRAITS + INSTITUTIONS ONLY)
+           ================================================================= -->
+      <section class="slide" id="slide-6" data-slide="6">
         <header class="slide-header">
           <div class="brand-lockup">
             <img src="/PRS_logo_v2.jpeg?v=5" alt="Point Reyes Sound" />
@@ -1411,7 +2178,7 @@
             <span class="brand-sep">|</span>
             <span class="section-tag">Leadership &amp; Advisors</span>
           </div>
-          <span class="slide-num">05 / 06</span>
+          <span class="slide-num">06 / 07</span>
         </header>
 
         <div class="slide-headline-block centered" style="margin:1.6cqh 0 2.0cqh;">
@@ -1482,9 +2249,9 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 06 / 06 — PRE-SEED FINANCING & DESIGN PARTNERSHIP ASK
+           SLIDE 07 / 07 — PRE-SEED FINANCING & DESIGN PARTNERSHIP ASK
            ================================================================= -->
-      <section class="slide" id="slide-6" data-slide="6">
+      <section class="slide" id="slide-7" data-slide="7">
         <header class="slide-header">
           <div class="brand-lockup">
             <img src="/PRS_logo_v2.jpeg?v=5" alt="Point Reyes Sound" />
@@ -1492,7 +2259,7 @@
             <span class="brand-sep">|</span>
             <span class="section-tag">Pre-Seed Financing</span>
           </div>
-          <span class="slide-num">06 / 06</span>
+          <span class="slide-num">07 / 07</span>
         </header>
 
         <div class="slide-headline-block centered" style="margin:1.3cqh 0 1.3cqh;">
@@ -1596,7 +2363,7 @@
   <nav class="deck-controls" aria-label="Deck Navigation">
     <button class="ctrl-btn" id="btn-prev" type="button" aria-label="Previous Slide">← Prev</button>
     <div class="ctrl-dots" id="ctrl-dots"></div>
-    <span class="ctrl-counter" id="ctrl-counter">01 / 06</span>
+    <span class="ctrl-counter" id="ctrl-counter">01 / 07</span>
     <button class="ctrl-btn" id="btn-next" type="button" aria-label="Next Slide">Next →</button>
     <button class="ctrl-btn" id="btn-fullscreen" type="button" aria-label="Toggle Fullscreen" title="Toggle Fullscreen (F)">⛶ Fullscreen</button>
     <a class="ctrl-btn primary" href="/Point_Reyes_Sound_Deck.pdf" download="Point_Reyes_Sound_Deck.pdf">Download PDF ↓</a>
@@ -1659,6 +2426,9 @@
         slides.forEach((s, i) => s.classList.toggle("active", i === current));
         dots.forEach((d, i) => d.classList.toggle("active", i === current));
         counter.textContent = `${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+        if (current === 4 && typeof triggerNexusEntrance === "function") {
+          triggerNexusEntrance();
+        }
         wakeControls();
       }
 
@@ -2166,6 +2936,479 @@
             jumpToSeqStage(seqStageIdx + 1);
           }
         });
+      }
+
+      // =====================================================================
+      // SLIDE 05 — DYNAMIC PATENTS / PREPRINTS / API CONSTELLATION ENGINE
+      // =====================================================================
+      const NX_NODES = {
+        "pat-qbe": {
+          x: 165, y: 295, r: 46, tone: "patent",
+          kicker: "Patent Filing · Foundational Priority · U.S. Prov. No. 64/033,274",
+          title: "QBE — Phase-Space Quantum Boltzmann Self-Consistent Field",
+          links: [
+            { label: "Linked Preprint ↗", href: "https://arxiv.org/abs/2608.14979", primary: true },
+            { label: "Research Dossier ↗", href: "https://www.pointreyessound.com/research/qbe-scf" },
+            { label: "OpenAPI Docs ↗", href: "https://api.pointreyessound.com/docs" }
+          ]
+        },
+        "pat-qbeck": {
+          x: 405, y: 222, r: 46, tone: "patent",
+          kicker: "Patent Filing · Indian Convention App. No. 202634135090 (Priority: US 64/033,274)",
+          title: "Q-BECK — Zero-Temperature Cumulant-Kernel Static Correlation",
+          links: [
+            { label: "Linked Preprint ↗", href: "https://arxiv.org/abs/2611.17245", primary: true },
+            { label: "Research Dossier ↗", href: "https://www.pointreyessound.com/research/qbeck" },
+            { label: "OpenAPI Docs ↗", href: "https://api.pointreyessound.com/docs" }
+          ]
+        },
+        "pat-kqbe": {
+          x: 655, y: 185, r: 46, tone: "patent",
+          kicker: "Patent Pending · Periodic Bloch-Space Lineage (Priority: US 64/033,274)",
+          title: "k-QBE — Periodic Crystalline Solid-State Cumulant Transport",
+          links: [
+            { label: "Linked Preprint ↗", href: "https://arxiv.org/abs/2612.03652", primary: true },
+            { label: "Research Dossier ↗", href: "https://www.pointreyessound.com/research/kqbeck" },
+            { label: "OpenAPI Docs ↗", href: "https://api.pointreyessound.com/docs" }
+          ]
+        },
+        "pat-qkeda": {
+          x: 905, y: 198, r: 46, tone: "patent",
+          kicker: "Patent Filing · Indian Convention App. No. 202634144016 (Priority: US 64/033,274)",
+          title: "Q-KEDA — Quantum Kinetic Energy Decomposition Analysis",
+          links: [
+            { label: "ChemRxiv v1 ↗", href: "https://doi.org/10.26434/chemrxiv.15013526/v1", primary: true },
+            { label: "Zenodo Archive ↗", href: "https://doi.org/10.5281/zenodo.24849170" },
+            { label: "OpenAPI Docs ↗", href: "https://api.pointreyessound.com/docs" }
+          ]
+        },
+        "pat-tbdr": {
+          x: 1145, y: 255, r: 46, tone: "patent",
+          kicker: "Patent Pending · Execution Engine Layer · Sole Assignee: Point Reyes Sound, Inc.",
+          title: "RSN-TBDR — Hardware-Accelerated Contraction Architecture",
+          links: [
+            { label: "OpenAPI Docs ↗", href: "https://api.pointreyessound.com/docs", primary: true },
+            { label: "Live TCAD Demo ↗", href: "https://www.pointreyessound.com/demo" }
+          ]
+        },
+        "pat-ptok": {
+          x: 1355, y: 348, r: 46, tone: "patent",
+          kicker: "Patent Pending · Terminal Interface Layer · Sole Assignee: Point Reyes Sound, Inc.",
+          title: "P-Tok — Phase-Space Tokenization & Inference Interface",
+          links: [
+            { label: "OpenAPI Docs ↗", href: "https://api.pointreyessound.com/docs", primary: true },
+            { label: "Live TCAD Demo ↗", href: "https://www.pointreyessound.com/demo" }
+          ]
+        },
+        "pre-qbescf": {
+          x: 255, y: 650, r: 46, tone: "preprint",
+          primaryUrl: "https://arxiv.org/abs/2608.14979",
+          kicker: "Accepted · The Journal of Chemical Physics (2026) · arXiv:2608.14979",
+          title: "Quantum Boltzmann Equation Self-Consistent-Field for Entropic Regularization of Mean-Field Singularities",
+          links: [
+            { label: "arXiv ↗", href: "https://arxiv.org/abs/2608.14979", primary: true },
+            { label: "Dossier ↗", href: "https://www.pointreyessound.com/research/qbe-scf" },
+            { label: "Zenodo ↗", href: "https://doi.org/10.5281/zenodo.21940451" },
+            { label: "GitHub ↗", href: "https://github.com/point-reyes-sound/p1_qbescf" }
+          ]
+        },
+        "pre-qbeck": {
+          x: 540, y: 705, r: 46, tone: "preprint",
+          primaryUrl: "https://arxiv.org/abs/2611.17245",
+          kicker: "Preprint · arXiv:2611.17245 · Molecular Static Correlation O(N³)",
+          title: "Quantum Boltzmann Equation for Static Correlation with Cumulant Kernel Closure",
+          links: [
+            { label: "arXiv ↗", href: "https://arxiv.org/abs/2611.17245", primary: true },
+            { label: "Dossier ↗", href: "https://www.pointreyessound.com/research/qbeck" },
+            { label: "Zenodo ↗", href: "https://doi.org/10.5281/zenodo.24149207" },
+            { label: "GitHub ↗", href: "https://github.com/point-reyes-sound/qbeck-static-correlation-data" }
+          ]
+        },
+        "pre-kqbe": {
+          x: 835, y: 700, r: 46, tone: "preprint",
+          primaryUrl: "https://arxiv.org/abs/2612.03652",
+          kicker: "Preprint · arXiv:2612.03652 · Periodic Crystalline Solids O(Nₖ N³)",
+          title: "Quantum Boltzmann Equation for Static Correlation in Crystalline Solids",
+          links: [
+            { label: "arXiv ↗", href: "https://arxiv.org/abs/2612.03652", primary: true },
+            { label: "Dossier ↗", href: "https://www.pointreyessound.com/research/kqbeck" },
+            { label: "Zenodo ↗", href: "https://doi.org/10.5281/zenodo.24746910" },
+            { label: "GitHub ↗", href: "https://github.com/point-reyes-sound/kqbe-solid-state-data" }
+          ]
+        },
+        "pre-qkeda": {
+          x: 1120, y: 642, r: 46, tone: "preprint",
+          primaryUrl: "https://doi.org/10.26434/chemrxiv.15013526/v1",
+          kicker: "Preprint · ChemRxiv v1 · DOI: 10.26434/chemrxiv.15013526/v1 (Dec 2026)",
+          title: "Quantum Kinetic Energy Decomposition Analysis of Chemical Bonds",
+          links: [
+            { label: "ChemRxiv ↗", href: "https://doi.org/10.26434/chemrxiv.15013526/v1", primary: true },
+            { label: "Zenodo ↗", href: "https://doi.org/10.5281/zenodo.24849170" },
+            { label: "GitHub ↗", href: "https://github.com/point-reyes-sound/qkeda-chemical-bonds-data" }
+          ]
+        },
+        "api-hub": {
+          x: 1665, y: 488, r: 102, tone: "api",
+          primaryUrl: "https://api.pointreyessound.com/docs",
+          kicker: "Live Verification & Solver Gateway · OpenAPI 3.1 HTTPS",
+          title: "api.pointreyessound.com — /v1/health · /v1/q-beck · /v1/q-besc (Macroscopic Observables)",
+          links: [
+            { label: "OpenAPI Docs ↗", href: "https://api.pointreyessound.com/docs", primary: true },
+            { label: "Live TCAD Demo ↗", href: "https://www.pointreyessound.com/demo" },
+            { label: "Quantum Worlds ↗", href: "https://www.pointreyessound.com/worlds" }
+          ]
+        }
+      };
+
+      const NX_EDGES = [
+        // Patent progression chain: QBE -> Q-BECK -> k-QBE -> Q-KEDA -> RSN-TBDR -> P-Tok
+        { from: "pat-qbe",   to: "pat-qbeck", kind: "patent-chain", bend: -26, arrow: "nxArrowGold", color: "#F8DF98", speed: 0.42 },
+        { from: "pat-qbeck", to: "pat-kqbe",  kind: "patent-chain", bend: -20, arrow: "nxArrowGold", color: "#F8DF98", speed: 0.44 },
+        { from: "pat-kqbe",  to: "pat-qkeda", kind: "patent-chain", bend: -16, arrow: "nxArrowGold", color: "#F8DF98", speed: 0.44 },
+        { from: "pat-qkeda", to: "pat-tbdr",  kind: "patent-chain", bend: -18, arrow: "nxArrowGold", color: "#F8DF98", speed: 0.46 },
+        { from: "pat-tbdr",  to: "pat-ptok",  kind: "patent-chain", bend: -18, arrow: "nxArrowGold", color: "#F8DF98", speed: 0.48 },
+
+        // Preprint progression chain: QBE-SCF -> Q-BECK -> k-QBE -> Q-KEDA
+        { from: "pre-qbescf", to: "pre-qbeck", kind: "preprint-chain", bend: 24, arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.40 },
+        { from: "pre-qbeck",  to: "pre-kqbe",  kind: "preprint-chain", bend: 20, arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.42 },
+        { from: "pre-kqbe",   to: "pre-qkeda", kind: "preprint-chain", bend: 22, arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.44 },
+
+        // Cross-resonance bridges (Patent <-> Preprint)
+        { from: "pat-qbe",   to: "pre-qbescf", kind: "cross-link", bend: -28, color: "#FB7185", speed: 0.28 },
+        { from: "pat-qbeck", to: "pre-qbeck",  kind: "cross-link", bend: -22, color: "#FB7185", speed: 0.28 },
+        { from: "pat-kqbe",  to: "pre-kqbe",   kind: "cross-link", bend: -18, color: "#FB7185", speed: 0.28 },
+        { from: "pat-qkeda", to: "pre-qkeda",  kind: "cross-link", bend: -16, color: "#FB7185", speed: 0.28 },
+
+        // Main funnel trunks into API Endpoint Server
+        { from: "pat-ptok",  to: "api-hub", kind: "funnel-main-gold", bend: -14, arrow: "nxArrowRose", color: "#F8DF98", speed: 0.56 },
+        { from: "pre-qkeda", to: "api-hub", kind: "funnel-main-ice",  bend: 28,  arrow: "nxArrowRose", color: "#7DD3FC", speed: 0.54 },
+
+        // Harmonic funnel tributaries sweeping every patent & preprint into API server
+        { from: "pat-qbe",    to: "api-hub", kind: "funnel-trib-gold", cx1: 680,  cy1: 58,  cx2: 1410, cy2: 112, color: "rgba(248,223,152,0.75)", speed: 0.21 },
+        { from: "pat-qbeck",  to: "api-hub", kind: "funnel-trib-gold", cx1: 860,  cy1: 86,  cx2: 1450, cy2: 165, color: "rgba(248,223,152,0.75)", speed: 0.24 },
+        { from: "pat-kqbe",   to: "api-hub", kind: "funnel-trib-gold", cx1: 1050, cy1: 110, cx2: 1480, cy2: 225, color: "rgba(248,223,152,0.75)", speed: 0.27 },
+        { from: "pat-qkeda",  to: "api-hub", kind: "funnel-trib-gold", cx1: 1220, cy1: 145, cx2: 1500, cy2: 295, color: "rgba(248,223,152,0.75)", speed: 0.30 },
+        { from: "pat-tbdr",   to: "api-hub", kind: "funnel-trib-gold", cx1: 1350, cy1: 235, cx2: 1525, cy2: 355, color: "rgba(248,223,152,0.75)", speed: 0.34 },
+        { from: "pre-qbescf", to: "api-hub", kind: "funnel-trib-ice",  cx1: 790,  cy1: 860, cx2: 1445, cy2: 790, color: "rgba(125,211,252,0.75)", speed: 0.22 },
+        { from: "pre-qbeck",  to: "api-hub", kind: "funnel-trib-ice",  cx1: 980,  cy1: 830, cx2: 1485, cy2: 730, color: "rgba(125,211,252,0.75)", speed: 0.25 },
+        { from: "pre-kqbe",   to: "api-hub", kind: "funnel-trib-ice",  cx1: 1180, cy1: 790, cx2: 1515, cy2: 660, color: "rgba(125,211,252,0.75)", speed: 0.29 }
+      ];
+
+      function computeEdgeCurve(edge) {
+        const a = NX_NODES[edge.from];
+        const b = NX_NODES[edge.to];
+        let c1x, c1y, c2x, c2y;
+        if (typeof edge.cx1 === "number") {
+          c1x = edge.cx1; c1y = edge.cy1; c2x = edge.cx2; c2y = edge.cy2;
+        } else {
+          const mx = (a.x + b.x) / 2;
+          const my = (a.y + b.y) / 2;
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const nx = -dy / len;
+          const ny = dx / len;
+          const bend = edge.bend || 0;
+          c1x = a.x + dx * 0.34 + nx * bend;
+          c1y = a.y + dy * 0.34 + ny * bend;
+          c2x = a.x + dx * 0.66 + nx * bend;
+          c2y = a.y + dy * 0.66 + ny * bend;
+        }
+        const sa = Math.atan2(c1y - a.y, c1x - a.x);
+        const sb = Math.atan2(c2y - b.y, c2x - b.x);
+        const padA = a.r + 6;
+        const padB = b.r + (edge.arrow ? 12 : 6);
+        const sx = a.x + Math.cos(sa) * padA;
+        const sy = a.y + Math.sin(sa) * padA;
+        const ex = b.x + Math.cos(sb) * padB;
+        const ey = b.y + Math.sin(sb) * padB;
+        return { sx, sy, c1x, c1y, c2x, c2y, ex, ey };
+      }
+
+      function sampleCubic(c, t) {
+        const u = 1 - t;
+        const tt = t * t, uu = u * u;
+        const uuu = uu * u, ttt = tt * t;
+        return {
+          x: uuu * c.sx + 3 * uu * t * c.c1x + 3 * u * tt * c.c2x + ttt * c.ex,
+          y: uuu * c.sy + 3 * uu * t * c.c1y + 3 * u * tt * c.c2y + ttt * c.ey
+        };
+      }
+
+      const nexusSlide = document.getElementById("slide-5");
+      const nexusStage = document.getElementById("nexus-stage");
+      const nexusEdgesLayer = document.getElementById("nexus-edges-layer");
+      const nexusCanvas = document.getElementById("nexus-bg-canvas");
+      const nexusDock = document.getElementById("nexus-dock");
+      const nxDockKicker = document.getElementById("nx-dock-kicker");
+      const nxDockTitle = document.getElementById("nx-dock-title");
+      const nxDockActions = document.getElementById("nx-dock-actions");
+      const btnNexusPulse = document.getElementById("btn-nexus-pulse");
+      const nxNodeEls = Array.from(document.querySelectorAll("[data-nx-id]"));
+
+      const defaultDock = {
+        kicker: nxDockKicker ? nxDockKicker.textContent : "",
+        title: nxDockTitle ? nxDockTitle.textContent : "",
+        html: nxDockActions ? nxDockActions.innerHTML : ""
+      };
+
+      const computedEdges = NX_EDGES.map((edge) => {
+        const curve = computeEdgeCurve(edge);
+        let pathEl = null;
+        if (nexusEdgesLayer) {
+          pathEl = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          pathEl.setAttribute("class", `nexus-edge ${edge.kind}`);
+          pathEl.setAttribute("d", `M ${curve.sx.toFixed(1)} ${curve.sy.toFixed(1)} C ${curve.c1x.toFixed(1)} ${curve.c1y.toFixed(1)}, ${curve.c2x.toFixed(1)} ${curve.c2y.toFixed(1)}, ${curve.ex.toFixed(1)} ${curve.ey.toFixed(1)}`);
+          if (edge.arrow) pathEl.setAttribute("marker-end", `url(#${edge.arrow})`);
+          nexusEdgesLayer.appendChild(pathEl);
+        }
+        return { edge, curve, pathEl };
+      });
+
+      let pinnedNxId = null;
+      let hoveredNxId = null;
+
+      function setDock(id) {
+        if (!nexusDock || !nxDockKicker || !nxDockTitle || !nxDockActions) return;
+        nexusDock.classList.remove("tone-patent", "tone-preprint", "tone-api");
+        if (!id || !NX_NODES[id]) {
+          nxDockKicker.textContent = defaultDock.kicker;
+          nxDockTitle.textContent = defaultDock.title;
+          nxDockActions.innerHTML = defaultDock.html;
+          return;
+        }
+        const info = NX_NODES[id];
+        nexusDock.classList.add(`tone-${info.tone}`);
+        nxDockKicker.textContent = info.kicker;
+        nxDockTitle.textContent = info.title;
+        nxDockActions.innerHTML = info.links.map((lk) =>
+          `<a class="nx-dock-link${lk.primary ? " primary" : ""}" href="${lk.href}" target="_blank" rel="noopener">${lk.label}</a>`
+        ).join("");
+      }
+
+      function applyNexusFocus(id) {
+        if (!nexusStage) return;
+        if (!id) {
+          nexusStage.classList.remove("has-focus");
+          nxNodeEls.forEach((el) => el.classList.remove("is-lit", "is-active"));
+          computedEdges.forEach((ce) => ce.pathEl && ce.pathEl.classList.remove("is-lit"));
+          setDock(null);
+          return;
+        }
+        nexusStage.classList.add("has-focus");
+        const litNodes = new Set([id]);
+        computedEdges.forEach((ce) => {
+          const connected = ce.edge.from === id || ce.edge.to === id;
+          if (ce.pathEl) ce.pathEl.classList.toggle("is-lit", connected);
+          if (connected) {
+            litNodes.add(ce.edge.from);
+            litNodes.add(ce.edge.to);
+          }
+        });
+        nxNodeEls.forEach((el) => {
+          const nid = el.dataset.nxId;
+          el.classList.toggle("is-lit", litNodes.has(nid));
+          el.classList.toggle("is-active", nid === id);
+        });
+        setDock(id);
+      }
+
+      nxNodeEls.forEach((el) => {
+        const nid = el.dataset.nxId;
+        el.addEventListener("mouseenter", () => {
+          hoveredNxId = nid;
+          applyNexusFocus(nid);
+        });
+        el.addEventListener("mouseleave", () => {
+          hoveredNxId = null;
+          applyNexusFocus(pinnedNxId);
+        });
+        el.addEventListener("focus", () => applyNexusFocus(nid));
+        el.addEventListener("blur", () => applyNexusFocus(pinnedNxId));
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          pinnedNxId = pinnedNxId === nid ? null : nid;
+          applyNexusFocus(pinnedNxId || hoveredNxId);
+        });
+        el.addEventListener("dblclick", (e) => {
+          e.stopPropagation();
+          const url = NX_NODES[nid] && NX_NODES[nid].primaryUrl;
+          if (url) window.open(url, "_blank", "noopener");
+        });
+      });
+
+      if (nexusSlide) {
+        nexusSlide.addEventListener("click", (e) => {
+          if (e.target.closest("[data-nx-id]") || e.target.closest("#nexus-dock") || e.target.closest("#btn-nexus-pulse")) return;
+          pinnedNxId = null;
+          applyNexusFocus(null);
+        });
+      }
+
+      // Live 60fps Photon Packets, Shockwaves & Isometric Phase-Space Grid
+      const nxReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const nxPackets = [];
+      computedEdges.forEach((ce, ei) => {
+        const count = ce.edge.kind.startsWith("funnel-trib") ? 1 : (ce.edge.kind === "cross-link" ? 1 : 2);
+        for (let k = 0; k < count; k++) {
+          nxPackets.push({
+            ce,
+            t: (k / count + (ei * 0.17) % 1) % 1,
+            speed: ce.edge.speed,
+            size: ce.edge.kind.startsWith("funnel-main") ? 4.4 : (ce.edge.kind.includes("chain") ? 3.8 : 2.6)
+          });
+        }
+      });
+
+      const nxStars = Array.from({ length: 56 }, (_, i) => ({
+        x: ((i * 317) % 1920),
+        y: ((i * 193) % 1080),
+        r: 0.9 + (i % 4) * 0.45,
+        phase: i * 0.7,
+        speed: 0.6 + (i % 5) * 0.25,
+        color: i % 5 === 0 ? "251,113,133" : (i % 2 === 0 ? "248,223,152" : "147,197,253")
+      }));
+
+      let nxShockwaves = [];
+      let nxMouseX = 0, nxMouseY = 0;
+
+      if (nexusSlide) {
+        nexusSlide.addEventListener("pointermove", (e) => {
+          const r = nexusSlide.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          nxMouseX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          nxMouseY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        }, { passive: true });
+      }
+
+      function triggerNexusEntrance() {
+        const order = ["pat-qbe", "pre-qbescf", "pat-qbeck", "pre-qbeck", "pat-kqbe", "pre-kqbe", "pat-qkeda", "pre-qkeda", "pat-tbdr", "pat-ptok", "api-hub"];
+        order.forEach((nid, i) => {
+          setTimeout(() => {
+            const el = document.querySelector(`[data-nx-id="${nid}"]`);
+            if (!el) return;
+            el.classList.remove("is-pulse");
+            void el.offsetWidth;
+            el.classList.add("is-pulse");
+            if (nid === "api-hub") {
+              nxShockwaves.push({ r: 95, alpha: 0.85, color: "248,223,152" });
+              setTimeout(() => nxShockwaves.push({ r: 95, alpha: 0.72, color: "251,113,133" }), 180);
+            }
+          }, i * 110);
+        });
+      }
+
+      if (btnNexusPulse) btnNexusPulse.addEventListener("click", triggerNexusEntrance);
+
+      if (nexusCanvas) {
+        const ctx = nexusCanvas.getContext("2d");
+        let lastNxT = performance.now();
+
+        function drawNexusFrame(now) {
+          requestAnimationFrame(drawNexusFrame);
+          if (current !== 4 || !ctx) {
+            lastNxT = now;
+            return;
+          }
+          const dt = Math.min((now - lastNxT) / 1000, 0.1);
+          lastNxT = now;
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const cw = nexusCanvas.clientWidth || 1280;
+          const ch = nexusCanvas.clientHeight || 720;
+          const tw = Math.round(cw * dpr);
+          const th = Math.round(ch * dpr);
+          if (nexusCanvas.width !== tw || nexusCanvas.height !== th) {
+            nexusCanvas.width = tw;
+            nexusCanvas.height = th;
+          }
+
+          ctx.save();
+          ctx.scale(tw / 1920, th / 1080);
+          ctx.clearRect(0, 0, 1920, 1080);
+
+          // Perspective isometric phase-space grid (Point Reyes Sound short signature)
+          const px = nxMouseX * 14;
+          const py = nxMouseY * 10;
+          ctx.strokeStyle = "rgba(96, 165, 250, 0.055)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (let i = -8; i <= 16; i++) {
+            const x0 = i * 155 + px;
+            ctx.moveTo(x0 - 420, 1080);
+            ctx.lineTo(x0 + 540, 0);
+            ctx.moveTo(x0 + 420, 1080);
+            ctx.lineTo(x0 - 540, 0);
+          }
+          ctx.stroke();
+
+          // Subtle ambient Wigner-like concentric shimmer behind API nexus
+          const tSec = now * 0.001;
+          const hub = NX_NODES["api-hub"];
+          for (let k = 0; k < 3; k++) {
+            const rad = 145 + k * 78 + (nxReducedMotion ? 0 : Math.sin(tSec * 1.1 + k) * 9);
+            ctx.beginPath();
+            ctx.arc(hub.x + px * 0.25, hub.y + py * 0.25, rad, 0, Math.PI * 2);
+            ctx.strokeStyle = k === 0 ? "rgba(244,63,94,0.16)" : "rgba(248,223,152,0.08)";
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+
+          // Ambient phase-space particles
+          nxStars.forEach((st) => {
+            const a = 0.16 + 0.34 * (0.5 + 0.5 * Math.sin(tSec * st.speed + st.phase));
+            ctx.fillStyle = `rgba(${st.color},${a.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc((st.x + px * 0.4 + 1920) % 1920, (st.y + py * 0.4 + 1080) % 1080, st.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // Streaming luminous signal packets along Bezier edges
+          if (!nxReducedMotion) {
+            const activeId = hoveredNxId || pinnedNxId;
+            nxPackets.forEach((pk) => {
+              pk.t = (pk.t + dt * pk.speed) % 1;
+              const isFocus = !activeId || pk.ce.edge.from === activeId || pk.ce.edge.to === activeId;
+              const alpha = isFocus ? (activeId ? 1 : 0.85) : 0.12;
+              const p = sampleCubic(pk.ce.curve, pk.t);
+              const prev = sampleCubic(pk.ce.curve, Math.max(0, pk.t - 0.045));
+
+              ctx.save();
+              ctx.globalAlpha = alpha * 0.55;
+              ctx.strokeStyle = pk.ce.edge.color;
+              ctx.lineWidth = pk.size * 0.9;
+              ctx.lineCap = "round";
+              ctx.beginPath();
+              ctx.moveTo(prev.x, prev.y);
+              ctx.lineTo(p.x, p.y);
+              ctx.stroke();
+
+              ctx.globalAlpha = alpha;
+              ctx.shadowColor = pk.ce.edge.color;
+              ctx.shadowBlur = 14;
+              ctx.fillStyle = "#ffffff";
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, pk.size * 0.72, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            });
+
+            // Expanding arrival shockwaves at API hub
+            nxShockwaves = nxShockwaves.filter((sw) => sw.alpha > 0.015);
+            nxShockwaves.forEach((sw) => {
+              sw.r += dt * 210;
+              sw.alpha *= Math.pow(0.18, dt);
+              ctx.beginPath();
+              ctx.arc(hub.x, hub.y, sw.r, 0, Math.PI * 2);
+              ctx.strokeStyle = `rgba(${sw.color},${sw.alpha.toFixed(3)})`;
+              ctx.lineWidth = 2.2;
+              ctx.stroke();
+            });
+          }
+
+          ctx.restore();
+        }
+        requestAnimationFrame(drawNexusFrame);
       }
     })();
   </script>
