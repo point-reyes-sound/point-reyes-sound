@@ -774,12 +774,11 @@ export default function App() {
               <span className="pulse-dot"></span> Research
             </a>
             <a
-              href="https://api.pointreyessound.com/docs"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Point Reyes Sound REST API & OpenAPI 3.1 Specification"
+              href="/worlds"
+              onClick={() => stopAudioIfPlaying()}
+              title="Interactive Multimodal Quantum Material Worlds"
             >
-              API Docs
+              Worlds
             </a>
             <a 
               href="https://github.com/point-reyes-sound" 
@@ -796,9 +795,10 @@ export default function App() {
             <a 
               href="/film"
               className="nav-header-tab nav-tab-film"
-              title="Platform & Gate-Oxide TCAD Overview Film"
+              onClick={() => stopAudioIfPlaying()}
+              title="Platform & Gate-Oxide TCAD Film"
             >
-              Overview
+              Film
             </a>
           </nav>
         </div>
