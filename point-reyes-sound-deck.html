@@ -56,26 +56,28 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Centered 16:9 Stage Wrapper */
+    /* Full-Screen Edge-to-Edge 16:9 Stage Wrapper */
     .deck-viewport {
       width: 100vw;
       height: 100vh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px 20px 64px;
+      padding: 0;
       position: relative;
+      background: #061030;
     }
 
     .deck-stage {
       position: relative;
-      width: min(calc((100vh - 84px) * 16 / 9), calc(100vw - 40px));
+      width: min(calc(100dvh * 16 / 9), 100vw);
+      height: min(100dvh, calc(100vw * 9 / 16));
       aspect-ratio: 16 / 9;
       container-type: size;
-      border-radius: 14px;
+      border-radius: 0;
       overflow: hidden;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(79, 114, 198, 0.32);
       background: var(--bg-deep);
     }
 
@@ -458,6 +460,74 @@
       margin-top: 1.2cqh;
     }
 
+    .semi-hero-wrap {
+      flex: 1.85;
+      min-height: 0;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .semi-hero-card {
+      width: 52cqw;
+      height: 100%;
+      padding: 1.3cqh 1.6cqw 1.5cqh;
+      gap: 1.0cqh;
+      align-items: center;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .semi-hero-card:hover,
+    .semi-hero-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 34px rgba(248, 223, 152, 0.24);
+      outline: none;
+    }
+
+    .semi-hero-header {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .semi-hero-cta {
+      font-family: var(--font-mono);
+      font-size: 1.15cqh;
+      font-weight: 600;
+      color: var(--champagne);
+      letter-spacing: 0.10em;
+      transition: color 160ms ease;
+    }
+
+    .semi-hero-card:hover .semi-hero-cta,
+    .semi-hero-card:focus-visible .semi-hero-cta {
+      color: var(--gold);
+    }
+
+    .semi-hero-card img {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      display: block;
+      transition: border-color 180ms ease;
+    }
+
+    .semi-hero-card:hover img,
+    .semi-hero-card:focus-visible img {
+      border-color: rgba(248, 223, 152, 0.48);
+    }
+
     /* Revenue Tier Badge */
     .tier-badge {
       display: inline-block;
@@ -579,18 +649,26 @@
     /* Interactive Bottom Controls (Hidden in Print/PDF) */
     .deck-controls {
       position: fixed;
-      bottom: 14px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 14px;
+      gap: 8px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(7, 19, 56, 0.92);
-      border: 1px solid rgba(79, 114, 198, 0.45);
+      background: rgba(7, 19, 56, 0.86);
+      border: 1px solid rgba(79, 114, 198, 0.42);
       backdrop-filter: blur(12px);
       z-index: 100;
+      opacity: 0.24;
+      transition: opacity 240ms ease;
+    }
+
+    .deck-controls:hover,
+    .deck-controls:focus-within,
+    .deck-controls.is-awake {
+      opacity: 1;
     }
 
     .ctrl-btn {
@@ -757,7 +835,7 @@
           <div class="cover-plate">
             <img src="/vertical_semiconductors.jpg" alt="Sub-2nm Semiconductor Kinetic Relaxation" />
             <div class="cover-plate-cap">
-              <span>Sub-2nm GAAFET Kinetic Relaxation</span>
+              <span>Sub-2nm Kinetic Relaxation</span>
               <span style="color:var(--gold);">U.S. Prov. Patent 64/033,274</span>
             </div>
           </div>
@@ -890,42 +968,43 @@
         </div>
 
         <div class="slide-body" style="gap:1.8cqh; justify-content:space-between;">
-          <!-- 3 Tight Vertical Image Cards: One-Word Heading + Picture Directly Beneath (Zero Dead Whitespace) -->
-          <div class="grid-3">
-            <div class="card gold-rim" style="padding:1.3cqh 1.2cqw; gap:1.0cqh; align-items:center; text-align:center;">
-              <div class="card-title" style="font-size:2.75cqh; color:var(--gold);">Semiconductors</div>
-              <img src="/vertical_semiconductors.jpg" alt="Semiconductors" style="width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:8px; border:1px solid var(--rule); display:block;" />
-            </div>
-
-            <div class="card" style="padding:1.3cqh 1.2cqw; gap:1.0cqh; align-items:center; text-align:center;">
-              <div class="card-title" style="font-size:2.75cqh;">Batteries</div>
-              <img src="/vertical_batteries.jpg" alt="Batteries" style="width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:8px; border:1px solid var(--rule); display:block;" />
-            </div>
-
-            <div class="card" style="padding:1.3cqh 1.2cqw; gap:1.0cqh; align-items:center; text-align:center;">
-              <div class="card-title" style="font-size:2.75cqh;">Catalysis</div>
-              <img src="/vertical_catalysis.jpg" alt="Catalysis" style="width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:8px; border:1px solid var(--rule); display:block;" />
-            </div>
+          <!-- Centered Hero Semiconductors Centerpiece (Click -> Live Gate-Oxide Vacancy Demo) -->
+          <div class="semi-hero-wrap">
+            <a
+              class="card gold-rim semi-hero-card"
+              id="semi-demo-link"
+              href="https://www.pointreyessound.com/demo"
+              target="_blank"
+              rel="noopener"
+              title="Open interactive α-SiO₂ gate-oxide vacancy demo"
+              aria-label="Semiconductors — Open live SiO2 gate-oxide vacancy demo"
+            >
+              <div class="semi-hero-header">
+                <div class="card-title" style="font-size:3.0cqh; color:var(--gold);">Semiconductors</div>
+                <span class="semi-hero-cta">LIVE SiO₂ VACANCY DEMO ↗</span>
+              </div>
+              <img src="/vertical_semiconductors.jpg" alt="Semiconductors — Gate-Oxide Vacancy Demo" />
+            </a>
           </div>
 
-          <!-- Large, Commanding Revenue & Market-Share Number Tiles Right Underneath Pictures -->
-          <div class="grid-4" style="flex:1;">
-            <div class="card gold-rim" style="padding:2.2cqh 1.2cqw; text-align:center; gap:0.8cqh; align-items:center; justify-content:center;">
+          <!-- Large, Commanding Revenue & Market-Share Number Tiles Right Underneath Picture -->
+          <div class="grid-4" style="flex:0.68;">
+            <div class="card gold-rim" style="padding:1.6cqh 1.2cqw; text-align:center; gap:0.6cqh; align-items:center; justify-content:center;">
               <div style="font-family:var(--font-serif); font-size:4.4cqh; font-weight:700; color:var(--gold); line-height:1.02;">$250K–$500K</div>
               <div class="metric-label" style="font-size:1.25cqh; margin-top:0.2cqh;">Paid Chipmaker JDA (Mo 1–12)</div>
             </div>
 
-            <div class="card" style="padding:2.2cqh 1.2cqw; text-align:center; gap:0.8cqh; align-items:center; justify-content:center;">
+            <div class="card" style="padding:1.6cqh 1.2cqw; text-align:center; gap:0.6cqh; align-items:center; justify-content:center;">
               <div style="font-family:var(--font-serif); font-size:4.4cqh; font-weight:700; color:var(--champagne); line-height:1.02;">$1.5M ARR</div>
               <div class="metric-label" style="font-size:1.25cqh; margin-top:0.2cqh;">Foundry Pilots (Mo 24)</div>
             </div>
 
-            <div class="card gold-rim" style="padding:2.2cqh 1.2cqw; text-align:center; gap:0.8cqh; align-items:center; justify-content:center;">
+            <div class="card gold-rim" style="padding:1.6cqh 1.2cqw; text-align:center; gap:0.6cqh; align-items:center; justify-content:center;">
               <div style="font-family:var(--font-serif); font-size:4.4cqh; font-weight:700; color:var(--gold); line-height:1.02;">0.04% · $15M</div>
               <div class="metric-label" style="font-size:1.25cqh; margin-top:0.2cqh;">of $35B EDA Market by 2028</div>
             </div>
 
-            <div class="card" style="padding:2.2cqh 1.2cqw; text-align:center; gap:0.8cqh; align-items:center; justify-content:center;">
+            <div class="card" style="padding:1.6cqh 1.2cqw; text-align:center; gap:0.6cqh; align-items:center; justify-content:center;">
               <div style="font-family:var(--font-serif); font-size:4.4cqh; font-weight:700; color:var(--ice); line-height:1.02;">85%+</div>
               <div class="metric-label" style="font-size:1.25cqh; margin-top:0.2cqh;">Software Margin · 1–3% → $350M+</div>
             </div>
@@ -1145,6 +1224,7 @@
     <div class="ctrl-dots" id="ctrl-dots"></div>
     <span class="ctrl-counter" id="ctrl-counter">01 / 06</span>
     <button class="ctrl-btn" id="btn-next" type="button" aria-label="Next Slide">Next →</button>
+    <button class="ctrl-btn" id="btn-fullscreen" type="button" aria-label="Toggle Fullscreen" title="Toggle Fullscreen (F)">⛶ Fullscreen</button>
     <a class="ctrl-btn primary" href="/Point_Reyes_Sound_Deck.pdf" download="Point_Reyes_Sound_Deck.pdf">Download PDF ↓</a>
   </nav>
 
@@ -1155,7 +1235,34 @@
       const counter = document.getElementById("ctrl-counter");
       const btnPrev = document.getElementById("btn-prev");
       const btnNext = document.getElementById("btn-next");
+      const btnFs = document.getElementById("btn-fullscreen");
+      const controls = document.querySelector(".deck-controls");
       let current = 0;
+      let wakeTimer = null;
+
+      function wakeControls() {
+        if (!controls) return;
+        controls.classList.add("is-awake");
+        clearTimeout(wakeTimer);
+        wakeTimer = setTimeout(() => controls.classList.remove("is-awake"), 2400);
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      function syncFullscreenBtn() {
+        if (!btnFs) return;
+        btnFs.textContent = document.fullscreenElement ? "✕ Exit Fullscreen" : "⛶ Fullscreen";
+      }
+
+      document.addEventListener("fullscreenchange", syncFullscreenBtn);
+      window.addEventListener("mousemove", wakeControls, { passive: true });
+      wakeControls();
 
       slides.forEach((_, idx) => {
         const dot = document.createElement("button");
@@ -1175,10 +1282,12 @@
         slides.forEach((s, i) => s.classList.toggle("active", i === current));
         dots.forEach((d, i) => d.classList.toggle("active", i === current));
         counter.textContent = `${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+        wakeControls();
       }
 
       btnPrev.addEventListener("click", () => goTo(current - 1));
       btnNext.addEventListener("click", () => goTo(current + 1));
+      if (btnFs) btnFs.addEventListener("click", toggleFullscreen);
 
       window.addEventListener("keydown", (e) => {
         if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
@@ -1191,6 +1300,11 @@
           goTo(0);
         } else if (e.key === "End") {
           goTo(slides.length - 1);
+        } else if (e.key === "f" || e.key === "F") {
+          if (!e.metaKey && !e.ctrlKey && !e.altKey) {
+            e.preventDefault();
+            toggleFullscreen();
+          }
         }
       });
     })();

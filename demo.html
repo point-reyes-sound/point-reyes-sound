@@ -121,6 +121,7 @@
 
     body {
       min-height: 100vh;
+      min-height: 100dvh;
       background:
         radial-gradient(ellipse 85% 45% at 18% 8%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 68%),
         radial-gradient(ellipse 70% 42% at 84% 12%, rgba(186, 226, 255, 0.42) 0%, rgba(186, 226, 255, 0) 70%),
@@ -131,10 +132,8 @@
       -moz-osx-font-smoothing: grayscale;
       display: flex;
       flex-direction: column;
-      padding: 14px 28px 14px;
+      padding: 12px clamp(16px, 2vw, 32px) 10px;
       gap: 10px;
-      max-width: 1360px;
-      margin: 0 auto;
       width: 100%;
     }
 
@@ -208,6 +207,30 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
+      gap: 8px;
+    }
+
+    .btn-fs {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--cloud-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--ink-mid);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 140ms ease;
+    }
+
+    .btn-fs:hover {
+      border-color: var(--border-strong);
+      color: var(--sky-deep);
+      background: #ffffff;
     }
 
     .status-pill {
@@ -400,9 +423,102 @@
     }
 
     /* =====================================================================
+       FULL-VIEWPORT ASYMMETRIC SPLIT WORKSPACE (9:16 FILM + LIVE WORKSTATION)
+       ===================================================================== */
+    .demo-workspace {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: clamp(290px, calc((100dvh - 196px) * 9 / 16), 34vw) minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .viz-panel {
+      background: var(--cloud);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px 12px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .viz-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .viz-toggle-btn {
+      background: rgba(224, 242, 254, 0.55);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 500;
+      color: var(--sky-deep);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 140ms ease;
+    }
+
+    .viz-toggle-btn:hover {
+      background: var(--sky);
+      border-color: var(--sky);
+      color: #ffffff;
+    }
+
+    .viz-frame {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #050b18;
+      border: 1px solid rgba(14, 116, 200, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .viz-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .viz-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .workstation-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    /* =====================================================================
        FLOATING CLOUD CHART CARDS (VIEWPORT-ADAPTIVE, ZERO OVERLAP)
        ===================================================================== */
     .charts-stage {
+      flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       gap: 11px;
@@ -416,6 +532,15 @@
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
+      min-height: 0;
+    }
+
+    .chart-card.pes-card {
+      flex: 1.55;
+    }
+
+    .chart-card.diag-card {
+      flex: 1;
     }
 
     .chart-caption {
@@ -423,6 +548,7 @@
       justify-content: space-between;
       align-items: baseline;
       margin-bottom: 6px;
+      flex-shrink: 0;
     }
 
     .chart-title {
@@ -440,13 +566,15 @@
 
     .canvas-box-pes {
       position: relative;
-      height: clamp(195px, 31vh, 275px);
+      flex: 1;
+      min-height: 220px;
       width: 100%;
     }
 
     .canvas-box-diag {
       position: relative;
-      height: clamp(120px, 18vh, 170px);
+      flex: 1;
+      min-height: 145px;
       width: 100%;
     }
 
@@ -593,6 +721,32 @@
       letter-spacing: 0.01em;
     }
 
+    @media (max-width: 1080px) {
+      .demo-workspace {
+        grid-template-columns: 1fr;
+      }
+      .viz-panel {
+        order: 2;
+        max-width: 420px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .viz-frame {
+        aspect-ratio: 9 / 16;
+      }
+      .workstation-col {
+        order: 1;
+      }
+      .canvas-box-pes {
+        height: clamp(210px, 32vh, 285px);
+        flex: none;
+      }
+      .canvas-box-diag {
+        height: clamp(135px, 20vh, 180px);
+        flex: none;
+      }
+    }
+
     @media (max-width: 720px) {
       body {
         padding: 12px 14px 14px;
@@ -633,106 +787,136 @@
         <span class="status-dot"></span>
         <span id="headerTelemetryText">All 7/7 Points Converged</span>
       </span>
+      <button type="button" class="btn-fs" id="btnDemoFullscreen" title="Toggle Fullscreen (F)" aria-label="Toggle Fullscreen">&#x26F6; Fullscreen</button>
     </div>
   </header>
 
-  <!-- CUSTOMER-FIRST KPI STRIP -->
-  <section class="kpi-strip" aria-label="Key Results">
-    <div class="kpi-card">
-      <span class="kpi-val crimson" id="kpiBarrierErr">-- eV</span>
-      <span class="kpi-lbl">Standard DFT Barrier Error Avoided</span>
-    </div>
-    <div class="kpi-card">
-      <span class="kpi-val sky" id="kpiSpeedup">--&times;</span>
-      <span class="kpi-lbl">Faster than Reference CASPT2</span>
-    </div>
-    <div class="kpi-card">
-      <span class="kpi-val" id="kpiLatency">-- ms</span>
-      <span class="kpi-lbl">Average Solve Time</span>
-    </div>
-  </section>
-
-  <!-- EFFORTLESS CONTROL BAR -->
-  <section class="control-ribbon" aria-label="Simulation Controls">
-    <div class="control-group">
-      <div class="seg-group" role="group" aria-label="Benchmark">
-        <button type="button" class="seg-btn active" data-preset="sio2_oxygen_vacancy">
-          Gate-Oxide Vacancy
-        </button>
-        <button type="button" class="seg-btn" data-preset="stretched_bond_stress_test">
-          Bond-Breaking Stress Test
-        </button>
+  <!-- FULL-SCREEN ASYMMETRIC SPLIT: SILENT 9:16 VISUALIZATION (LEFT) + LIVE WORKSTATION (RIGHT) -->
+  <div class="demo-workspace">
+    <aside class="viz-panel" aria-label="Phase-Space Visualization">
+      <div class="viz-head">
+        <span class="chart-title" id="vizTitle">Phase-Space Dynamics</span>
+        <button type="button" class="viz-toggle-btn" id="btnVizToggle" aria-label="Pause visualization">Pause</button>
       </div>
-
-      <div class="seg-group" role="group" aria-label="Mode">
-        <button type="button" class="seg-btn active" data-live="false">
-          Instant Preview
-        </button>
-        <button type="button" class="seg-btn" data-live="true">
-          Live Compute
-        </button>
+      <div class="viz-frame">
+        <video
+          id="vizVideo"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="/preview-films/sio2_vacancy_poster.png"
+        >
+          <source id="vizSource" src="/preview-films/sio2_vacancy_satie.mp4" type="video/mp4" />
+        </video>
       </div>
+      <div class="viz-foot">
+        <span id="vizCaption">&alpha;-SiO&#8322; Oxygen Vacancy</span>
+        <span>Silent 15s Loop</span>
+      </div>
+    </aside>
 
-      <button type="button" class="btn-run" id="btnRun">Run Simulation</button>
+    <div class="workstation-col">
+      <!-- CUSTOMER-FIRST KPI STRIP -->
+      <section class="kpi-strip" aria-label="Key Results">
+        <div class="kpi-card">
+          <span class="kpi-val crimson" id="kpiBarrierErr">-- eV</span>
+          <span class="kpi-lbl">Standard DFT Barrier Error Avoided</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val sky" id="kpiSpeedup">--&times;</span>
+          <span class="kpi-lbl">Faster than Reference CASPT2</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val" id="kpiLatency">-- ms</span>
+          <span class="kpi-lbl">Average Solve Time</span>
+        </div>
+      </section>
+
+      <!-- EFFORTLESS CONTROL BAR -->
+      <section class="control-ribbon" aria-label="Simulation Controls">
+        <div class="control-group">
+          <div class="seg-group" role="group" aria-label="Benchmark">
+            <button type="button" class="seg-btn active" data-preset="sio2_oxygen_vacancy">
+              Gate-Oxide Vacancy
+            </button>
+            <button type="button" class="seg-btn" data-preset="stretched_bond_stress_test">
+              Bond-Breaking Stress Test
+            </button>
+          </div>
+
+          <div class="seg-group" role="group" aria-label="Mode">
+            <button type="button" class="seg-btn active" data-live="false">
+              Instant Preview
+            </button>
+            <button type="button" class="seg-btn" data-live="true">
+              Live Compute
+            </button>
+          </div>
+
+          <button type="button" class="btn-run" id="btnRun">Run Simulation</button>
+        </div>
+
+        <div class="legend-minimal">
+          <span class="leg"><span class="leg-sky"></span>Point Reyes Sound</span>
+          <span class="leg"><span class="leg-dft"></span>Standard DFT</span>
+          <span class="leg"><span class="leg-crimson"></span>DFT Failure Zone</span>
+        </div>
+      </section>
+
+      <!-- FLOATING CLOUD CHART CARDS -->
+      <main class="charts-stage">
+        <section class="chart-card pes-card">
+          <div class="chart-caption">
+            <span class="chart-title">Potential Energy Surface</span>
+            <span class="chart-caption-right" id="pesUnitLabel">Total Energy (Hartree)</span>
+          </div>
+          <div class="canvas-box-pes">
+            <canvas id="pesChart"></canvas>
+          </div>
+        </section>
+
+        <section class="chart-card diag-card">
+          <div class="chart-caption">
+            <span class="chart-title">Electronic Correlation Intensity</span>
+            <span class="chart-caption-right" id="diagOnsetLabel">Strong-Correlation Onset</span>
+          </div>
+          <div class="canvas-box-diag">
+            <canvas id="diagChart"></canvas>
+          </div>
+        </section>
+      </main>
+
+      <!-- COLLAPSIBLE API / RAW OBSERVABLES DRAWER -->
+      <section class="api-drawer" id="apiDrawer" aria-label="Developer API Example">
+        <div class="drawer-head">
+          <div class="drawer-tabs">
+            <button type="button" class="drawer-tab active" data-tab="curl">cURL</button>
+            <button type="button" class="drawer-tab" data-tab="json">JSON Output</button>
+          </div>
+          <button type="button" class="btn-ghost" id="btnCopyWire">Copy</button>
+        </div>
+        <pre class="wire-code" id="wireCode"></pre>
+      </section>
+
+      <!-- CLEAN BOTTOM EXPORT BAR -->
+      <footer class="bottom-bar">
+        <div class="bottom-left">
+          <button type="button" class="btn-ghost" id="btnToggleApi">Developer API / cURL</button>
+          <span class="toast-quiet" id="toastQuiet"></span>
+        </div>
+        <div class="export-actions">
+          <button type="button" class="btn-export lut" id="btnExportLut">
+            Export Sentaurus .LUT
+          </button>
+          <button type="button" class="btn-export" id="btnExportCsv">
+            Export .CSV
+          </button>
+        </div>
+      </footer>
     </div>
-
-    <div class="legend-minimal">
-      <span class="leg"><span class="leg-sky"></span>Point Reyes Sound</span>
-      <span class="leg"><span class="leg-dft"></span>Standard DFT</span>
-      <span class="leg"><span class="leg-crimson"></span>DFT Failure Zone</span>
-    </div>
-  </section>
-
-  <!-- FLOATING CLOUD CHART CARDS -->
-  <main class="charts-stage">
-    <section class="chart-card">
-      <div class="chart-caption">
-        <span class="chart-title">Potential Energy Surface</span>
-        <span class="chart-caption-right" id="pesUnitLabel">Total Energy (Hartree)</span>
-      </div>
-      <div class="canvas-box-pes">
-        <canvas id="pesChart"></canvas>
-      </div>
-    </section>
-
-    <section class="chart-card">
-      <div class="chart-caption">
-        <span class="chart-title">Electronic Correlation Intensity</span>
-        <span class="chart-caption-right" id="diagOnsetLabel">Strong-Correlation Onset</span>
-      </div>
-      <div class="canvas-box-diag">
-        <canvas id="diagChart"></canvas>
-      </div>
-    </section>
-  </main>
-
-  <!-- COLLAPSIBLE API / RAW OBSERVABLES DRAWER -->
-  <section class="api-drawer" id="apiDrawer" aria-label="Developer API Example">
-    <div class="drawer-head">
-      <div class="drawer-tabs">
-        <button type="button" class="drawer-tab active" data-tab="curl">cURL</button>
-        <button type="button" class="drawer-tab" data-tab="json">JSON Output</button>
-      </div>
-      <button type="button" class="btn-ghost" id="btnCopyWire">Copy</button>
-    </div>
-    <pre class="wire-code" id="wireCode"></pre>
-  </section>
-
-  <!-- CLEAN BOTTOM EXPORT BAR -->
-  <footer class="bottom-bar">
-    <div class="bottom-left">
-      <button type="button" class="btn-ghost" id="btnToggleApi">Developer API / cURL</button>
-      <span class="toast-quiet" id="toastQuiet"></span>
-    </div>
-    <div class="export-actions">
-      <button type="button" class="btn-export lut" id="btnExportLut">
-        Export Sentaurus .LUT
-      </button>
-      <button type="button" class="btn-export" id="btnExportCsv">
-        Export .CSV
-      </button>
-    </div>
-  </footer>
+  </div>
 
   <!-- STATUTORY PATENT NOTICE -->
   <div class="ip-notice">
@@ -1274,12 +1458,108 @@
         } catch (_) {}
       }
 
+      const PRESET_VIDEOS = {
+        sio2_oxygen_vacancy: {
+          src: "/preview-films/sio2_vacancy_satie.mp4",
+          poster: "/preview-films/sio2_vacancy_poster.png",
+          caption: "\u03b1-SiO\u2082 Oxygen Vacancy",
+        },
+        stretched_bond_stress_test: {
+          src: "/preview-films/n2_beethoven.mp4",
+          poster: "/preview-films/n2_poster.png",
+          caption: "Stretched N\u2082 Triple Bond",
+        },
+      };
+
+      const vizVideo = document.getElementById("vizVideo");
+      const vizSource = document.getElementById("vizSource");
+      const vizCaption = document.getElementById("vizCaption");
+      const btnVizToggle = document.getElementById("btnVizToggle");
+      const btnDemoFs = document.getElementById("btnDemoFullscreen");
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let vizUserPaused = prefersReducedMotion;
+
+      function syncVizButton() {
+        if (!btnVizToggle || !vizVideo) return;
+        const paused = vizVideo.paused;
+        btnVizToggle.textContent = paused ? "Play" : "Pause";
+        btnVizToggle.setAttribute("aria-label", paused ? "Play visualization" : "Pause visualization");
+      }
+
+      function syncPresetVideo() {
+        if (!vizVideo || !vizSource) return;
+        const meta = PRESET_VIDEOS[activePreset] || PRESET_VIDEOS.sio2_oxygen_vacancy;
+        vizVideo.muted = true;
+        if (vizCaption) vizCaption.textContent = meta.caption;
+        if (vizSource.getAttribute("src") !== meta.src) {
+          vizVideo.poster = meta.poster;
+          vizSource.setAttribute("src", meta.src);
+          vizVideo.load();
+        }
+        if (vizUserPaused) {
+          vizVideo.pause();
+          syncVizButton();
+        } else {
+          vizVideo.play().then(syncVizButton).catch(syncVizButton);
+        }
+      }
+
+      if (vizVideo) {
+        vizVideo.muted = true;
+        vizVideo.defaultMuted = true;
+        vizVideo.addEventListener("play", syncVizButton);
+        vizVideo.addEventListener("pause", syncVizButton);
+        vizVideo.addEventListener("volumechange", () => {
+          if (!vizVideo.muted) vizVideo.muted = true;
+        });
+      }
+
+      if (btnVizToggle && vizVideo) {
+        btnVizToggle.addEventListener("click", () => {
+          if (vizVideo.paused) {
+            vizUserPaused = false;
+            vizVideo.muted = true;
+            vizVideo.play().catch(() => {});
+          } else {
+            vizUserPaused = true;
+            vizVideo.pause();
+          }
+          syncVizButton();
+        });
+      }
+
+      function toggleDemoFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      if (btnDemoFs) {
+        btnDemoFs.addEventListener("click", toggleDemoFullscreen);
+        document.addEventListener("fullscreenchange", () => {
+          btnDemoFs.textContent = document.fullscreenElement ? "\u2715 Exit" : "\u26F6 Fullscreen";
+        });
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if ((e.key === "f" || e.key === "F") && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          const tag = (e.target && e.target.tagName || "").toLowerCase();
+          if (tag !== "input" && tag !== "textarea") {
+            e.preventDefault();
+            toggleDemoFullscreen();
+          }
+        }
+      });
+
       presetBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           presetBtns.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           activePreset = btn.dataset.preset;
           syncDemoUrl();
+          syncPresetVideo();
           window.prsTrack("demo_run_solver", { preset: activePreset, live: String(isLive), trigger: "preset" });
           renderDrawer();
           runSweep();
@@ -1352,6 +1632,7 @@
         }
       } catch (_) {}
 
+      syncPresetVideo();
       renderDrawer();
       runSweep();
     })();
