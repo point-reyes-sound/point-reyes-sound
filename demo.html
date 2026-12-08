@@ -423,54 +423,52 @@
     }
 
     /* =====================================================================
-       FULL-VIEWPORT ASYMMETRIC SPLIT WORKSPACE (9:16 FILM + LIVE WORKSTATION)
+       FULL-VIEWPORT ASYMMETRIC SPLIT WORKSPACE (WIDER 9:16 FILM + DEMO)
        ===================================================================== */
     .demo-workspace {
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: clamp(290px, calc((100dvh - 196px) * 9 / 16), 34vw) minmax(0, 1fr);
+      grid-template-columns: clamp(380px, min(40vw, calc((100dvh - 88px) * 0.66)), 680px) minmax(0, 1fr);
       gap: 16px;
       align-items: stretch;
     }
 
     .viz-panel {
-      background: var(--cloud);
+      position: relative;
+      background: #050b18;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 12px 12px;
+      padding: 0;
+      overflow: hidden;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      gap: 8px;
       min-height: 0;
     }
 
-    .viz-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
     .viz-toggle-btn {
-      background: rgba(224, 242, 254, 0.55);
-      border: 1px solid var(--border-strong);
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      background: rgba(5, 11, 24, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
-      padding: 3px 10px;
+      padding: 4px 12px;
       font-family: var(--mono);
-      font-size: 0.67rem;
+      font-size: 0.68rem;
       font-weight: 500;
-      color: var(--sky-deep);
+      color: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
       cursor: pointer;
       white-space: nowrap;
       transition: all 140ms ease;
     }
 
     .viz-toggle-btn:hover {
-      background: var(--sky);
-      border-color: var(--sky);
+      background: rgba(14, 116, 200, 0.85);
+      border-color: rgba(255, 255, 255, 0.48);
       color: #ffffff;
     }
 
@@ -478,10 +476,10 @@
       position: relative;
       flex: 1;
       min-height: 0;
-      border-radius: 10px;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
       background: #050b18;
-      border: 1px solid rgba(14, 116, 200, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -491,18 +489,25 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 50% 42%;
       display: block;
     }
 
     .viz-foot {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      z-index: 3;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-family: var(--mono);
-      font-size: 0.66rem;
-      color: var(--ink-soft);
-      letter-spacing: 0.02em;
-      flex-shrink: 0;
+      font-size: 0.64rem;
+      color: rgba(226, 232, 240, 0.72);
+      letter-spacing: 0.03em;
+      pointer-events: none;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
     }
 
     .workstation-col {
@@ -779,14 +784,9 @@
 
     <div class="title-center">
       <h1 class="title-main" id="titleMain">Gate-Oxide Vacancy</h1>
-      <div class="title-sub" id="titleSub">Neutral Oxygen Vacancy in SiO&#8322; &middot; Point Reyes Sound vs. Standard DFT</div>
     </div>
 
     <div class="header-right">
-      <span class="status-pill" id="headerTelemetry">
-        <span class="status-dot"></span>
-        <span id="headerTelemetryText">All 7/7 Points Converged</span>
-      </span>
       <button type="button" class="btn-fs" id="btnDemoFullscreen" title="Toggle Fullscreen (F)" aria-label="Toggle Fullscreen">&#x26F6; Fullscreen</button>
     </div>
   </header>
@@ -794,10 +794,7 @@
   <!-- FULL-SCREEN ASYMMETRIC SPLIT: SILENT 9:16 VISUALIZATION (LEFT) + LIVE WORKSTATION (RIGHT) -->
   <div class="demo-workspace">
     <aside class="viz-panel" aria-label="Phase-Space Visualization">
-      <div class="viz-head">
-        <span class="chart-title" id="vizTitle">Phase-Space Dynamics</span>
-        <button type="button" class="viz-toggle-btn" id="btnVizToggle" aria-label="Pause visualization">Pause</button>
-      </div>
+      <button type="button" class="viz-toggle-btn" id="btnVizToggle" aria-label="Pause visualization">Pause</button>
       <div class="viz-frame">
         <video
           id="vizVideo"
@@ -1336,12 +1333,12 @@
             sub: "Point Reyes Sound vs. Standard DFT",
           };
           titleMain.textContent = copy.title;
-          titleSub.textContent = copy.sub;
+          if (titleSub) titleSub.textContent = copy.sub;
 
           kpiBarrierErr.textContent = `+${maxErr.toFixed(2)} eV`;
           kpiSpeedup.textContent = `${Math.round(meanSpeedup).toLocaleString()}\u00d7`;
           kpiLatency.textContent = `${meanWall.toFixed(1)} ms`;
-          headerTelemetryText.textContent = `Resolved ${failCount}/${failCount} DFT Failures`;
+          if (headerTelemetryText) headerTelemetryText.textContent = `Resolved ${failCount}/${failCount} DFT Failures`;
 
           const firstFail = statuses.findIndex(isFailure);
           if (firstFail !== -1 && data.coordinate_angstrom?.[firstFail] != null) {
