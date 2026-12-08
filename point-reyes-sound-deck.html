@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <style>
     :root {
@@ -386,7 +387,16 @@
       color: var(--mist);
     }
 
+    .cover-right-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5cqh;
+      min-width: 0;
+    }
+
     .cover-plate {
+      width: 100%;
       background: var(--bg-card-strong);
       border: 1px solid var(--rule-gold);
       border-radius: 14px;
@@ -397,12 +407,218 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
-    .cover-plate img {
+    .cover-media-box {
+      position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      object-fit: cover;
       border-radius: 9px;
+      overflow: hidden;
       border: 1px solid var(--rule);
+      background: radial-gradient(circle at 50% 50%, #071330 0%, #020612 78%);
+    }
+
+    .cover-plate-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.42s ease, transform 0.5s ease;
+    }
+
+    .cover-plate.seq-active .cover-plate-img {
+      opacity: 0;
+      transform: scale(0.97);
+      pointer-events: none;
+    }
+
+    /* In-Inset 3D p-Orbital -> O(N^6) -> River -> O(N^3) Q-BECK Sequence */
+    .cover-seq-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 50%, rgba(12, 34, 88, 0.55) 0%, #020510 78%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.42s ease;
+      padding: 1.4cqh;
+    }
+
+    .cover-plate.seq-active .cover-seq-stage {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #qboltz-3d-container {
+      height: 100%;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 50%, rgba(53, 255, 130, 0.09) 0%, rgba(3, 7, 16, 0.92) 72%);
+      border: 1px solid rgba(53, 255, 130, 0.28);
+      box-shadow: 0 0 32px rgba(53, 255, 130, 0.16), inset 0 0 22px rgba(53, 255, 130, 0.08);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    #qboltz-3d-container.state-motion {
+      border-color: rgba(53, 255, 130, 0.62);
+      box-shadow: 0 0 42px rgba(53, 255, 130, 0.32), inset 0 0 28px rgba(53, 255, 130, 0.15);
+    }
+
+    #qboltz-3d-container.state-on6 {
+      border-color: rgba(65, 105, 225, 0.78);
+      box-shadow: 0 0 44px rgba(65, 105, 225, 0.45), inset 0 0 28px rgba(65, 105, 225, 0.22);
+    }
+
+    #qboltz-3d-container.state-river {
+      border-color: rgba(59, 130, 246, 0.85);
+      box-shadow: 0 0 48px rgba(59, 130, 246, 0.5), inset 0 0 32px rgba(59, 130, 246, 0.26);
+    }
+
+    #qboltz-3d-container.state-on3 {
+      border-color: rgba(53, 255, 130, 0.88);
+      box-shadow: 0 0 52px rgba(53, 255, 130, 0.52), inset 0 0 32px rgba(53, 255, 130, 0.28);
+    }
+
+    #qboltz-3d-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    #qboltz-3d-container.state-on6 #qboltz-3d-canvas,
+    #qboltz-3d-container.state-river #qboltz-3d-canvas,
+    #qboltz-3d-container.state-on3 #qboltz-3d-canvas {
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+    }
+
+    #river-electrons-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 4;
+    }
+
+    #qboltz-3d-container.state-river #river-electrons-video {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-latex-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      opacity: 0;
+      transform: scale(0.88);
+      pointer-events: none;
+      transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 6;
+      background: radial-gradient(circle at 50% 50%, rgba(3, 8, 22, 0.72) 0%, rgba(2, 5, 16, 0.96) 85%);
+      padding: 8%;
+      text-align: center;
+    }
+
+    #qboltz-3d-container.state-on6 #hero-latex-on6,
+    #qboltz-3d-container.state-on3 #hero-latex-on3 {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-formula-math {
+      font-family: var(--font-serif);
+      font-size: 9.2cqh;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .hero-formula-math em {
+      font-style: italic;
+    }
+
+    .hero-formula-math sup {
+      font-size: 0.56em;
+      vertical-align: super;
+      line-height: 0;
+      margin-left: 0.03em;
+    }
+
+    .hero-formula-math.on6-math {
+      color: #6088ff;
+      text-shadow: 0 0 38px rgba(65, 105, 225, 0.65), 0 0 18px rgba(65, 105, 225, 0.45);
+    }
+
+    .hero-formula-math.on3-math {
+      color: #35ff82;
+      text-shadow: 0 0 42px rgba(53, 255, 130, 0.72), 0 0 20px rgba(100, 200, 255, 0.42);
+    }
+
+    .hero-latex-tag {
+      margin-top: 1.5cqh;
+      font-family: var(--font-mono);
+      font-size: 1.15cqh;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .hero-latex-tag.on6-tag {
+      color: #93c5fd;
+      text-shadow: 0 0 10px rgba(147, 197, 253, 0.4);
+    }
+
+    .hero-latex-tag.on3-tag {
+      color: #35ff82;
+      text-shadow: 0 0 12px rgba(53, 255, 130, 0.45);
+    }
+
+    .seq-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(167, 189, 242, 0.14);
+      z-index: 8;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .cover-plate.seq-active .seq-progress-track {
+      opacity: 1;
+    }
+
+    .seq-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6088ff 0%, var(--gold) 55%, #35ff82 100%);
+      transition: width 120ms linear;
     }
 
     .cover-plate-cap {
@@ -412,6 +628,115 @@
       font-family: var(--font-mono);
       font-size: 1.12cqh;
       color: var(--mist);
+    }
+
+    /* Play Button Bar Underneath Stacked Transistor Image */
+    .cover-seq-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9cqw;
+      padding: 0.65cqh 1.25cqw 0.65cqh 0.7cqw;
+      border-radius: 999px;
+      background: rgba(10, 26, 76, 0.84);
+      border: 1px solid var(--rule-gold);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .cover-seq-controls:hover {
+      border-color: var(--gold);
+      box-shadow: 0 10px 30px rgba(248, 223, 152, 0.16);
+    }
+
+    .seq-play-btn {
+      width: 3.9cqh;
+      height: 3.9cqh;
+      border-radius: 50%;
+      border: 1px solid rgba(248, 223, 152, 0.68);
+      background: linear-gradient(145deg, rgba(248, 223, 152, 0.24), rgba(248, 223, 152, 0.08));
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+    }
+
+    .seq-play-btn:hover {
+      transform: scale(1.06);
+      background: var(--gold);
+      color: #061030;
+    }
+
+    .seq-play-btn svg {
+      width: 1.75cqh;
+      height: 1.75cqh;
+      fill: currentColor;
+    }
+
+    .seq-play-label {
+      font-family: var(--font-mono);
+      font-size: 1.08cqh;
+      font-weight: 500;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .seq-step-dots {
+      display: none;
+      align-items: center;
+      gap: 0.38cqw;
+      margin-left: 0.15cqw;
+    }
+
+    .cover-seq-controls.is-open .seq-step-dots {
+      display: flex;
+    }
+
+    .seq-step-dot {
+      width: 0.68cqh;
+      height: 0.68cqh;
+      border-radius: 50%;
+      border: none;
+      background: rgba(167, 189, 242, 0.34);
+      cursor: pointer;
+      padding: 0;
+      transition: all 180ms ease;
+    }
+
+    .seq-step-dot.active {
+      width: 1.8cqh;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+
+    .seq-mini-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(167, 189, 242, 0.28);
+      border-radius: 999px;
+      padding: 0.32cqh 0.62cqw;
+      font-family: var(--font-mono);
+      font-size: 0.95cqh;
+      color: var(--mist);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .cover-seq-controls.is-open .seq-mini-btn {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .seq-mini-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     /* Comparison Table */
@@ -756,8 +1081,16 @@
         background: #061030 !important;
       }
 
-      .deck-controls {
+      .deck-controls,
+      .cover-seq-controls,
+      .cover-seq-stage,
+      .seq-progress-track {
         display: none !important;
+      }
+
+      .cover-plate.seq-active .cover-plate-img {
+        opacity: 1 !important;
+        transform: none !important;
       }
 
       .deck-viewport {
@@ -831,11 +1164,58 @@
             </div>
           </div>
 
-          <div class="cover-plate">
-            <img src="/vertical_semiconductors.jpg" alt="Sub-2nm Semiconductor Kinetic Relaxation" />
-            <div class="cover-plate-cap">
-              <span>Sub-2nm Kinetic Relaxation</span>
-              <span style="color:var(--gold);">U.S. Prov. Patent 64/033,274</span>
+          <div class="cover-right-col">
+            <div class="cover-plate" id="cover-plate">
+              <div class="cover-media-box">
+                <img class="cover-plate-img" src="/vertical_semiconductors.jpg" alt="Sub-2nm Semiconductor Kinetic Relaxation" />
+
+                <!-- Silent 5-Stage Visual Inset Sequence: Static p-Orbital -> Motion -> O(N^6) -> River -> O(N^3) Q-BECK -->
+                <div class="cover-seq-stage" id="cover-seq-stage" aria-hidden="true">
+                  <div id="qboltz-3d-container" class="state-orbital" tabindex="0" role="button" title="Click to advance stage · Move cursor to perturb orbital" aria-label="Interactive 3D p-orbital and Q-BECK scaling sequence">
+                    <canvas id="qboltz-3d-canvas"></canvas>
+
+                    <div id="hero-latex-on6" class="hero-latex-overlay">
+                      <div class="hero-formula-math on6-math"><em>O</em>(<em>N</em><sup>6</sup>)</div>
+                      <div class="hero-latex-tag on6-tag">CONVENTIONAL SCALING</div>
+                    </div>
+
+                    <video id="river-electrons-video" muted playsinline loop preload="metadata">
+                      <source src="/river_of_electrons.mp4" type="video/mp4" />
+                    </video>
+
+                    <div id="hero-latex-on3" class="hero-latex-overlay">
+                      <div class="hero-formula-math on3-math"><em>O</em>(<em>N</em><sup>3</sup>)</div>
+                      <div class="hero-latex-tag on3-tag">POINT REYES SOUND · Q-BECK</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="seq-progress-track" aria-hidden="true">
+                  <div class="seq-progress-fill" id="seq-progress-fill"></div>
+                </div>
+              </div>
+
+              <div class="cover-plate-cap">
+                <span id="cover-plate-caption">Sub-2nm Kinetic Relaxation</span>
+                <span style="color:var(--gold);">U.S. Prov. Patent 64/033,274</span>
+              </div>
+            </div>
+
+            <div class="cover-seq-controls" id="cover-seq-controls">
+              <button class="seq-play-btn" id="btn-play-seq" type="button" aria-label="Play orbital scaling sequence" title="Play visual sequence (Space)">
+                <svg id="seq-play-icon" viewBox="0 0 24 24" style="margin-left:2px;">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
+              <span class="seq-play-label" id="seq-play-label">Play Visual Sequence</span>
+              <div class="seq-step-dots" id="seq-step-dots" role="group" aria-label="Sequence stages">
+                <button type="button" class="seq-step-dot active" data-seq-step="0" title="1. Static p-Orbital" aria-label="Stage 1: Static p-Orbital"></button>
+                <button type="button" class="seq-step-dot" data-seq-step="1" title="2. Phase-Space Motion" aria-label="Stage 2: Phase-Space Motion"></button>
+                <button type="button" class="seq-step-dot" data-seq-step="2" title="3. O(N⁶) Conventional" aria-label="Stage 3: O(N^6) Conventional Scaling"></button>
+                <button type="button" class="seq-step-dot" data-seq-step="3" title="4. River of Electrons" aria-label="Stage 4: River of Electrons"></button>
+                <button type="button" class="seq-step-dot" data-seq-step="4" title="5. O(N³) Q-BECK" aria-label="Stage 5: O(N^3) Q-BECK Scaling"></button>
+              </div>
+              <button class="seq-mini-btn" id="btn-reset-seq" type="button" title="Stop and restore cover image" aria-label="Close sequence">✕</button>
             </div>
           </div>
         </div>
@@ -1272,6 +1652,9 @@
       function goTo(idx) {
         const filmEl = document.getElementById("deck-film");
         if (filmEl && idx !== 1 && !filmEl.paused) filmEl.pause();
+        if (idx !== 0 && typeof stopOrbitalSequence === "function") {
+          stopOrbitalSequence(true);
+        }
         current = Math.max(0, Math.min(slides.length - 1, idx));
         slides.forEach((s, i) => s.classList.toggle("active", i === current));
         dots.forEach((d, i) => d.classList.toggle("active", i === current));
@@ -1284,6 +1667,16 @@
       if (btnFs) btnFs.addEventListener("click", toggleFullscreen);
 
       window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && current === 0 && seqOpen) {
+          e.preventDefault();
+          stopOrbitalSequence(true);
+          return;
+        }
+        if (e.key === " " && current === 0 && seqOpen) {
+          e.preventDefault();
+          toggleOrbitalSequence();
+          return;
+        }
         if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
           e.preventDefault();
           goTo(current + 1);
@@ -1301,6 +1694,479 @@
           }
         }
       });
+
+      // =====================================================================
+      // SLIDE 1 SILENT 5-STAGE VISUAL INSET SEQUENCE (FROM a16z DECK, Q-BECK)
+      // 0: Static p-Orbital  (0.0s - 3.5s)
+      // 1: Moving p-Orbital  (3.5s - 9.0s)
+      // 2: O(N^6) Scaling    (9.0s - 13.0s)
+      // 3: River of Electrons (13.0s - 18.0s)
+      // 4: O(N^3) Q-BECK     (18.0s - 22.5s) -> auto-advance to Slide 02 / 06
+      // =====================================================================
+      const SEQ_STAGES = [
+        { start: 0.0,  end: 3.5,  cls: "state-orbital", label: "1 / 5 · Static p-Orbital",       seeking: false },
+        { start: 3.5,  end: 9.0,  cls: "state-motion",  label: "2 / 5 · Phase-Space Motion",     seeking: true  },
+        { start: 9.0,  end: 13.0, cls: "state-on6",     label: "3 / 5 · Conventional O(N⁶)",     seeking: false },
+        { start: 13.0, end: 18.0, cls: "state-river",   label: "4 / 5 · Fluid in Motion",        seeking: false },
+        { start: 18.0, end: 22.5, cls: "state-on3",     label: "5 / 5 · Q-BECK O(N³) Scaling",   seeking: false }
+      ];
+      const SEQ_TOTAL = 22.5;
+      const DEFAULT_CAPTION = "Sub-2nm Kinetic Relaxation";
+
+      const coverPlate = document.getElementById("cover-plate");
+      const seqStageEl = document.getElementById("cover-seq-stage");
+      const seqControls = document.getElementById("cover-seq-controls");
+      const btnPlaySeq = document.getElementById("btn-play-seq");
+      const seqPlayIcon = document.getElementById("seq-play-icon");
+      const seqPlayLabel = document.getElementById("seq-play-label");
+      const btnResetSeq = document.getElementById("btn-reset-seq");
+      const seqStepDots = Array.from(document.querySelectorAll("[data-seq-step]"));
+      const seqProgressFill = document.getElementById("seq-progress-fill");
+      const coverCaption = document.getElementById("cover-plate-caption");
+      const circleContainer = document.getElementById("qboltz-3d-container");
+      const riverVideo = document.getElementById("river-electrons-video");
+
+      let seqOpen = false;
+      let seqPlaying = false;
+      let seqElapsed = 0;
+      let seqStageIdx = -1;
+      let seqLastTick = 0;
+      let seqRafId = null;
+      let seqSeeking = false;
+      let orbital3D = null;
+
+      if (riverVideo) {
+        riverVideo.muted = true;
+        riverVideo.defaultMuted = true;
+        riverVideo.volume = 0;
+        riverVideo.addEventListener("volumechange", () => {
+          if (!riverVideo.muted || riverVideo.volume !== 0) {
+            riverVideo.muted = true;
+            riverVideo.volume = 0;
+          }
+        });
+      }
+
+      function syncPlayIcon() {
+        if (!seqPlayIcon || !btnPlaySeq) return;
+        if (seqPlaying) {
+          seqPlayIcon.style.marginLeft = "0";
+          seqPlayIcon.innerHTML = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+          btnPlaySeq.setAttribute("aria-label", "Pause visual sequence");
+        } else {
+          seqPlayIcon.style.marginLeft = "2px";
+          seqPlayIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+          btnPlaySeq.setAttribute("aria-label", seqOpen ? "Resume visual sequence" : "Play orbital scaling sequence");
+        }
+      }
+
+      function applySeqStage(idx) {
+        if (!circleContainer) return;
+        const clamped = Math.max(0, Math.min(SEQ_STAGES.length - 1, idx));
+        const st = SEQ_STAGES[clamped];
+        seqStageIdx = clamped;
+        seqSeeking = st.seeking;
+
+        circleContainer.classList.remove("state-orbital", "state-motion", "state-on6", "state-river", "state-on3");
+        circleContainer.classList.add(st.cls);
+
+        seqStepDots.forEach((d, i) => d.classList.toggle("active", i === clamped));
+        if (coverCaption) coverCaption.textContent = st.label;
+        if (seqPlayLabel) seqPlayLabel.textContent = seqPlaying ? st.label : `Paused · ${st.label}`;
+
+        if (riverVideo) {
+          if (clamped === 3) {
+            riverVideo.muted = true;
+            riverVideo.volume = 0;
+            riverVideo.currentTime = Math.max(0, seqElapsed - st.start);
+            if (seqPlaying) riverVideo.play().catch(() => {});
+          } else if (!riverVideo.paused) {
+            riverVideo.pause();
+          }
+        }
+      }
+
+      function tickSequence(now) {
+        if (!seqPlaying) return;
+        const dt = Math.min((now - seqLastTick) / 1000, 0.1);
+        seqLastTick = now;
+        seqElapsed += dt;
+
+        if (seqProgressFill) {
+          seqProgressFill.style.width = `${Math.min(100, (seqElapsed / SEQ_TOTAL) * 100)}%`;
+        }
+
+        if (seqElapsed >= SEQ_TOTAL) {
+          stopOrbitalSequence(true);
+          goTo(1);
+          return;
+        }
+
+        const nextIdx = SEQ_STAGES.findIndex((s) => seqElapsed >= s.start && seqElapsed < s.end);
+        if (nextIdx !== -1 && nextIdx !== seqStageIdx) {
+          applySeqStage(nextIdx);
+        }
+
+        seqRafId = requestAnimationFrame(tickSequence);
+      }
+
+      function ensureOrbital3D() {
+        if (orbital3D) {
+          orbital3D.resize();
+          return;
+        }
+        const canvas = document.getElementById("qboltz-3d-canvas");
+        if (!canvas || !circleContainer || typeof THREE === "undefined") return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+        } catch (_) {
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 1000);
+        camera.position.set(0, 0.1, 8.2);
+
+        const resize = () => {
+          const size = Math.max(circleContainer.clientWidth || 320, 180);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(size, size, false);
+          camera.aspect = 1;
+          camera.updateProjectionMatrix();
+        };
+        resize();
+
+        // Physically-Based Scene Lighting (matching a16z deck)
+        scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+        keyLight.position.set(5, 8, 6);
+        scene.add(keyLight);
+        const blueFill = new THREE.PointLight(0x3b82f6, 1.6, 20);
+        blueFill.position.set(-4, 5, 4);
+        scene.add(blueFill);
+        const redRim = new THREE.PointLight(0xef4444, 1.6, 20);
+        redRim.position.set(4, -5, 3);
+        scene.add(redRim);
+
+        const pWaveGroup = new THREE.Group();
+        scene.add(pWaveGroup);
+
+        function createPWaveLobe(sign) {
+          const uSeg = 54, vSeg = 54;
+          const positions = [], uvs = [], indices = [];
+          for (let i = 0; i <= uSeg; i++) {
+            const u = (i / uSeg) * (Math.PI / 2);
+            const cosU = Math.cos(u), sinU = Math.sin(u);
+            for (let j = 0; j <= vSeg; j++) {
+              const v = (j / vSeg) * Math.PI * 2;
+              const y = sign * (2.45 * Math.pow(cosU, 1.35) + 0.04);
+              const rT = 1.32 * sinU * Math.pow(cosU, 0.62);
+              positions.push(rT * Math.cos(v), y, rT * Math.sin(v));
+              uvs.push(i / uSeg, j / vSeg);
+            }
+          }
+          for (let i = 0; i < uSeg; i++) {
+            for (let j = 0; j < vSeg; j++) {
+              const a = i * (vSeg + 1) + j;
+              const b = (i + 1) * (vSeg + 1) + j;
+              const c = (i + 1) * (vSeg + 1) + (j + 1);
+              const d = i * (vSeg + 1) + (j + 1);
+              indices.push(a, b, d, b, c, d);
+            }
+          }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+          geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+          geo.setIndex(indices);
+          geo.computeVertexNormals();
+          return geo;
+        }
+
+        // Top Lobe (+ Phase: Luminous Blue)
+        const topGeo = createPWaveLobe(1);
+        pWaveGroup.add(new THREE.Mesh(topGeo, new THREE.MeshStandardMaterial({
+          color: 0x2563eb, emissive: 0x1e40af, emissiveIntensity: 0.35,
+          roughness: 0.18, metalness: 0.15, transparent: true, opacity: 0.88, side: THREE.DoubleSide
+        })));
+        pWaveGroup.add(new THREE.Mesh(topGeo, new THREE.MeshBasicMaterial({
+          color: 0x93c5fd, wireframe: true, transparent: true, opacity: 0.35
+        })));
+
+        // Bottom Lobe (- Phase: Luminous Red)
+        const botGeo = createPWaveLobe(-1);
+        pWaveGroup.add(new THREE.Mesh(botGeo, new THREE.MeshStandardMaterial({
+          color: 0xdc2626, emissive: 0x991b1b, emissiveIntensity: 0.35,
+          roughness: 0.18, metalness: 0.15, transparent: true, opacity: 0.88, side: THREE.DoubleSide
+        })));
+        pWaveGroup.add(new THREE.Mesh(botGeo, new THREE.MeshBasicMaterial({
+          color: 0xfca5a5, wireframe: true, transparent: true, opacity: 0.35
+        })));
+
+        // Metallic Gold Nodal Plane Ring
+        const nodalRing = new THREE.Mesh(
+          new THREE.TorusGeometry(1.05, 0.028, 16, 80),
+          new THREE.MeshStandardMaterial({
+            color: 0xf59e0b, emissive: 0xb45309, emissiveIntensity: 0.4, roughness: 0.2, metalness: 0.85
+          })
+        );
+        nodalRing.rotation.x = Math.PI / 2;
+        pWaveGroup.add(nodalRing);
+
+        // Phase-Space Coherences & Wigner Ripples
+        const coherenceGroup = new THREE.Group();
+        pWaveGroup.add(coherenceGroup);
+
+        const wignerDisk = new THREE.Mesh(
+          new THREE.RingGeometry(0.3, 2.1, 48, 6),
+          new THREE.MeshBasicMaterial({
+            color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.35, side: THREE.DoubleSide
+          })
+        );
+        wignerDisk.rotation.x = Math.PI / 2;
+        coherenceGroup.add(wignerDisk);
+
+        const rippleRings = [];
+        for (let r = 0.6; r <= 1.9; r += 0.32) {
+          const ringMesh = new THREE.Mesh(
+            new THREE.TorusGeometry(r, 0.012, 8, 64),
+            new THREE.MeshBasicMaterial({
+              color: rippleRings.length % 2 === 0 ? 0x35ff82 : 0x64c8ff,
+              transparent: true, opacity: 0.5
+            })
+          );
+          ringMesh.rotation.x = Math.PI / 2;
+          coherenceGroup.add(ringMesh);
+          rippleRings.push(ringMesh);
+        }
+
+        // Off-Diagonal Double Helical Bridge
+        const pts1 = [], pts2 = [];
+        for (let i = 0; i <= 60; i++) {
+          const t = (i / 60) * 2 - 1;
+          const yPos = t * 2.2;
+          const rad = Math.cos(t * Math.PI * 0.45) * 0.95;
+          const ang = t * Math.PI * 4;
+          pts1.push(new THREE.Vector3(rad * Math.cos(ang), yPos, rad * Math.sin(ang)));
+          pts2.push(new THREE.Vector3(rad * Math.cos(ang + Math.PI), yPos, rad * Math.sin(ang + Math.PI)));
+        }
+        const strandMat = new THREE.LineBasicMaterial({ color: 0x35ff82, transparent: true, opacity: 0.48 });
+        const strand1 = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts1), strandMat);
+        const strand2 = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts2), strandMat);
+        coherenceGroup.add(strand1, strand2);
+
+        // Phase-Space Interference Particle Cloud
+        const wPos = new Float32Array(40 * 3);
+        for (let i = 0; i < wPos.length; i += 3) {
+          const rv = 0.5 + Math.random() * 1.5;
+          const tv = Math.random() * Math.PI * 2;
+          wPos[i] = rv * Math.cos(tv);
+          wPos[i + 1] = (Math.random() - 0.5) * 0.25;
+          wPos[i + 2] = rv * Math.sin(tv);
+        }
+        const wGeo = new THREE.BufferGeometry();
+        wGeo.setAttribute("position", new THREE.BufferAttribute(wPos, 3));
+        const wignerParticles = new THREE.Points(wGeo, new THREE.PointsMaterial({
+          color: 0x38bdf8, size: 0.08, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending
+        }));
+        coherenceGroup.add(wignerParticles);
+
+        const REST_X = 0.22, REST_Y = 0.38, REST_Z = 0.22;
+        pWaveGroup.rotation.set(REST_X, REST_Y, REST_Z);
+
+        let isHovered = false, hoverProgress = 0, animTime = 0, currentRotY = REST_Y;
+        let mouseX = 0, mouseY = 0, smoothX = 0, smoothY = 0;
+
+        circleContainer.addEventListener("pointermove", (e) => {
+          const rect = circleContainer.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+          isHovered = (nx * nx + ny * ny) <= 1.0;
+          mouseX = Math.max(-1, Math.min(1, nx));
+          mouseY = Math.max(-1, Math.min(1, ny));
+        });
+        circleContainer.addEventListener("pointerleave", () => { isHovered = false; });
+
+        window.addEventListener("resize", resize);
+        if (typeof ResizeObserver !== "undefined") {
+          new ResizeObserver(resize).observe(circleContainer);
+        }
+
+        let lastT = performance.now();
+        function renderLoop(now) {
+          requestAnimationFrame(renderLoop);
+          if (!seqOpen || current !== 0) {
+            lastT = now;
+            return;
+          }
+          const delta = Math.min((now - lastT) / 1000, 0.1);
+          lastT = now;
+
+          const active = isHovered || (seqPlaying && seqSeeking);
+          hoverProgress = active
+            ? Math.min(1, hoverProgress + delta * 5.2)
+            : Math.max(0, hoverProgress - delta * 2.8);
+
+          const targetZ = 8.2 - hoverProgress * 1.45;
+          camera.position.z += (targetZ - camera.position.z) * Math.min(1, delta * 4.5);
+          camera.position.x += (smoothX * 0.4 * hoverProgress - camera.position.x) * Math.min(1, delta * 4.0);
+          camera.position.y += (0.1 - smoothY * 0.3 * hoverProgress - camera.position.y) * Math.min(1, delta * 4.0);
+
+          if (hoverProgress > 0.001) {
+            animTime += delta * hoverProgress;
+            const tMx = (seqSeeking && !isHovered) ? Math.sin(animTime * 1.8) * 0.65 : mouseX;
+            const tMy = (seqSeeking && !isHovered) ? Math.cos(animTime * 2.2) * 0.45 : mouseY;
+            smoothX += (tMx - smoothX) * Math.min(1, delta * 6.5);
+            smoothY += (tMy - smoothY) * Math.min(1, delta * 6.5);
+
+            currentRotY += 2.2 * hoverProgress * delta;
+            pWaveGroup.rotation.x = REST_X + Math.sin(animTime * 2.8) * 0.28 * hoverProgress - smoothY * 0.75 * hoverProgress;
+            pWaveGroup.rotation.y = currentRotY + smoothX * 1.25 * hoverProgress;
+            pWaveGroup.rotation.z = REST_Z + Math.cos(animTime * 2.1) * 0.24 * hoverProgress + smoothX * 0.55 * hoverProgress;
+
+            const dist = Math.min(1, Math.hypot(smoothX, smoothY));
+            pWaveGroup.position.set(
+              (smoothX * 1.45 + Math.sin(animTime * 2.6) * 0.40) * hoverProgress,
+              (-smoothY * 1.25 + Math.cos(animTime * 2.9) * 0.34) * hoverProgress,
+              (Math.sin(animTime * 1.8) * 0.42 + (1 - dist) * 0.35) * hoverProgress
+            );
+
+            const pulse = 1 + Math.sin(animTime * 4.2) * 0.16 * hoverProgress;
+            wignerDisk.scale.set(pulse, pulse, pulse);
+            rippleRings.forEach((rm, i) => {
+              const s = 1 + Math.sin(animTime * 4.5 + i * 0.85) * 0.18 * hoverProgress;
+              rm.scale.set(s, s, s);
+            });
+            strand1.rotation.y = -animTime * 2.4;
+            strand2.rotation.y = -animTime * 2.4;
+            wignerParticles.rotation.y = animTime * 1.6;
+          } else {
+            smoothX = 0; smoothY = 0;
+            const nearY = Math.round((currentRotY - REST_Y) / (Math.PI * 2)) * (Math.PI * 2) + REST_Y;
+            currentRotY += (nearY - currentRotY) * Math.min(1, delta * 4.0);
+            pWaveGroup.rotation.x += (REST_X - pWaveGroup.rotation.x) * Math.min(1, delta * 4.0);
+            pWaveGroup.rotation.y = currentRotY;
+            pWaveGroup.rotation.z += (REST_Z - pWaveGroup.rotation.z) * Math.min(1, delta * 4.0);
+            pWaveGroup.position.multiplyScalar(Math.max(0, 1 - delta * 4.0));
+            wignerDisk.scale.set(1, 1, 1);
+            rippleRings.forEach((rm) => rm.scale.set(1, 1, 1));
+          }
+
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(renderLoop);
+        orbital3D = {
+          resize,
+          resetPose() {
+            hoverProgress = 0;
+            animTime = 0;
+            currentRotY = REST_Y;
+            pWaveGroup.rotation.set(REST_X, REST_Y, REST_Z);
+            pWaveGroup.position.set(0, 0, 0);
+            camera.position.set(0, 0.1, 8.2);
+            wignerDisk.scale.set(1, 1, 1);
+            rippleRings.forEach((rm) => rm.scale.set(1, 1, 1));
+            renderer.render(scene, camera);
+          }
+        };
+      }
+
+      function startOrbitalSequence(fromElapsed) {
+        if (!coverPlate || !seqControls) return;
+        seqOpen = true;
+        seqPlaying = true;
+        if (typeof fromElapsed === "number") seqElapsed = fromElapsed;
+        coverPlate.classList.add("seq-active");
+        if (seqStageEl) seqStageEl.setAttribute("aria-hidden", "false");
+        seqControls.classList.add("is-open");
+        ensureOrbital3D();
+        if (seqElapsed === 0 && orbital3D) orbital3D.resetPose();
+        const idx = SEQ_STAGES.findIndex((s) => seqElapsed >= s.start && seqElapsed < s.end);
+        applySeqStage(idx === -1 ? 0 : idx);
+        syncPlayIcon();
+        seqLastTick = performance.now();
+        cancelAnimationFrame(seqRafId);
+        seqRafId = requestAnimationFrame(tickSequence);
+      }
+
+      function pauseOrbitalSequence() {
+        seqPlaying = false;
+        cancelAnimationFrame(seqRafId);
+        if (riverVideo && !riverVideo.paused) riverVideo.pause();
+        if (seqStageIdx >= 0 && seqPlayLabel) {
+          seqPlayLabel.textContent = `Paused · ${SEQ_STAGES[seqStageIdx].label}`;
+        }
+        syncPlayIcon();
+      }
+
+      function stopOrbitalSequence(restoreCover) {
+        seqPlaying = false;
+        seqSeeking = false;
+        cancelAnimationFrame(seqRafId);
+        if (riverVideo) {
+          riverVideo.pause();
+          riverVideo.currentTime = 0;
+        }
+        if (restoreCover) {
+          seqOpen = false;
+          seqElapsed = 0;
+          seqStageIdx = -1;
+          if (coverPlate) coverPlate.classList.remove("seq-active");
+          if (seqStageEl) seqStageEl.setAttribute("aria-hidden", "true");
+          if (seqControls) seqControls.classList.remove("is-open");
+          if (seqProgressFill) seqProgressFill.style.width = "0%";
+          if (coverCaption) coverCaption.textContent = DEFAULT_CAPTION;
+          if (seqPlayLabel) seqPlayLabel.textContent = "Play Visual Sequence";
+          if (orbital3D) orbital3D.resetPose();
+        }
+        syncPlayIcon();
+      }
+
+      function toggleOrbitalSequence() {
+        if (!seqOpen) {
+          startOrbitalSequence(0);
+        } else if (seqPlaying) {
+          pauseOrbitalSequence();
+        } else {
+          startOrbitalSequence(seqElapsed >= SEQ_TOTAL ? 0 : seqElapsed);
+        }
+      }
+
+      function jumpToSeqStage(stepIdx) {
+        const clamped = Math.max(0, Math.min(SEQ_STAGES.length - 1, stepIdx));
+        seqElapsed = SEQ_STAGES[clamped].start;
+        if (seqProgressFill) seqProgressFill.style.width = `${(seqElapsed / SEQ_TOTAL) * 100}%`;
+        if (!seqOpen) {
+          startOrbitalSequence(seqElapsed);
+        } else {
+          applySeqStage(clamped);
+          if (seqPlaying) {
+            seqLastTick = performance.now();
+            cancelAnimationFrame(seqRafId);
+            seqRafId = requestAnimationFrame(tickSequence);
+          }
+        }
+      }
+
+      if (btnPlaySeq) btnPlaySeq.addEventListener("click", toggleOrbitalSequence);
+      if (seqPlayLabel) seqPlayLabel.addEventListener("click", toggleOrbitalSequence);
+      if (btnResetSeq) btnResetSeq.addEventListener("click", () => stopOrbitalSequence(true));
+      seqStepDots.forEach((dot) => {
+        dot.addEventListener("click", () => jumpToSeqStage(Number(dot.dataset.seqStep)));
+      });
+      if (circleContainer) {
+        circleContainer.addEventListener("click", () => {
+          if (!seqOpen) return;
+          if (seqStageIdx + 1 >= SEQ_STAGES.length) {
+            stopOrbitalSequence(true);
+            goTo(1);
+          } else {
+            jumpToSeqStage(seqStageIdx + 1);
+          }
+        });
+      }
     })();
   </script>
 </body>
