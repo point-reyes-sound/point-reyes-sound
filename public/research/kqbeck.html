@@ -8,8 +8,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/prs_favicon_192.png?v=6" />
     <link rel="apple-touch-icon" sizes="180x180" href="/prs_favicon_180.png?v=6" />
     <link rel="shortcut icon" href="/favicon.ico?v=6" />
-    <title>k-Q-BECK: Quantum Boltzmann Equation for Crystalline Solids | Point Reyes Sound</title>
-    <meta name="description" content="k-Q-BECK (arXiv:2612.03652) extends deterministic Quantum Boltzmann cumulant-kernel transport to periodic crystalline solids in O(N_k N^3) time and <6 GB memory across silicon, graphene Dirac cones, diamond spin defects, and antiferromagnetic NiO (zero Hubbard U)." />
+    <title>k-Q-BECK: Correlated Solids at Cubic Cost | Point Reyes Sound</title>
+    <meta name="description" content="k-Q-BECK (arXiv:2612.03652) solves periodic static correlation deterministically in O(N_k N^3) time and under 6 GB memory—no Hubbard U, no manual active spaces—feeding semiconductor TCAD and accelerator-scale simulation stacks." />
     <meta name="keywords" content="k-Q-BECK, crystalline solids, static correlation, Quantum Boltzmann Equation, Bloch space, antiferromagnetic NiO, zero Hubbard U, diamond neutral vacancy VC0, graphene Dirac cone, semiconductor TCAD, Sentaurus trap table, Romit Chakraborty, Point Reyes Sound" />
     <link rel="canonical" href="https://www.pointreyessound.com/research/kqbeck" />
     <meta name="citation_title" content="Quantum Boltzmann Equation for Static Correlation in Crystalline Solids" />
@@ -22,16 +22,16 @@
     <meta name="citation_public_url" content="https://www.pointreyessound.com/research/kqbeck" />
     <link rel="alternate" type="application/rss+xml" href="https://www.pointreyessound.com/feed.xml" title="Point Reyes Sound Research &amp; Technical Notes (RSS)" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="k-Q-BECK: Correlated Solids at Scale (arXiv:2612.03652)" />
-    <meta property="og:description" content="Parameter-free Bloch-space static correlation in O(N_k N^3) time across semiconductor crystals, spin defects, 2D Dirac matter, and Mott/charge-transfer oxides." />
+    <meta property="og:title" content="k-Q-BECK: Correlated Solids at Cubic Cost (arXiv:2612.03652)" />
+    <meta property="og:description" content="Deterministic periodic static correlation in O(N_k N^3) time and under 6 GB memory—no Hubbard U, no four-index integral wall." />
     <meta property="og:image" content="https://www.pointreyessound.com/assets/preprint/og_kqbeck_1600x840.png" />
     <meta property="og:image:width" content="1600" />
     <meta property="og:image:height" content="840" />
     <meta property="og:url" content="https://www.pointreyessound.com/research/kqbeck" />
     <meta property="og:site_name" content="Point Reyes Sound, Inc." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="k-Q-BECK: Correlated Solids at Scale (arXiv:2612.03652)" />
-    <meta name="twitter:description" content="Parameter-free Bloch-space static correlation in O(N_k N^3) time across semiconductor crystals, spin defects, 2D Dirac matter, and Mott/charge-transfer oxides." />
+    <meta name="twitter:title" content="k-Q-BECK: Correlated Solids at Cubic Cost (arXiv:2612.03652)" />
+    <meta name="twitter:description" content="Deterministic periodic static correlation in O(N_k N^3) time and under 6 GB memory—no Hubbard U, no four-index integral wall." />
     <meta name="twitter:image" content="https://www.pointreyessound.com/assets/preprint/og_kqbeck_1600x840.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,6 +52,7 @@
         if (!a) return;
         var href = a.getAttribute('href') || '';
         if (href.indexOf('/demo') !== -1) window.prsTrack('cta_demo_click', { from: 'research_kqbeck' });
+        else if (href.indexOf('mailto:') === 0) window.prsTrack('hardware_eval_click', { from: 'research_kqbeck' });
         else if (href.indexOf('arxiv.org/') !== -1 || href.indexOf('zenodo.org/') !== -1) window.prsTrack('paper_outbound_click', { href: href, from: 'research_kqbeck' });
       }, { passive: true });
     </script>
@@ -94,11 +95,10 @@
           {
             "@type": "Dataset",
             "name": "kqbe-solid-state-data: Benchmark Observables and Verification Suite for Quantum Boltzmann Equation Static Correlation in Crystalline Solids",
-            "description": "Cryptographically verified macroscopic benchmark observables across 140 periodic solid-state runs covering silicon, diamond, graphene Dirac cones, diamond neutral vacancies (VC⁰), and Type-II antiferromagnetic NiO.",
+            "description": "Cryptographically verified macroscopic benchmark observables covering silicon, diamond, graphene Dirac cones, diamond neutral vacancies (VC⁰), and Type-II antiferromagnetic NiO.",
             "identifier": "https://doi.org/10.5281/zenodo.24746910",
             "url": "https://doi.org/10.5281/zenodo.24746910",
             "sameAs": "https://github.com/point-reyes-sound/kqbe-solid-state-data",
-            "license": "https://creativecommons.org/licenses/by/4.0/",
             "creator": {
               "@type": "Person",
               "name": "Romit Chakraborty",
@@ -129,18 +129,18 @@
         background: #040814;
         color: #f8fafc;
         font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-        line-height: 1.7;
+        line-height: 1.65;
       }
       .wrap {
         max-width: 820px;
         margin: 0 auto;
-        padding: 56px 24px 80px;
+        padding: 52px 24px 72px;
       }
       .nav {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 44px;
+        margin-bottom: 40px;
         font-size: 0.9rem;
       }
       .nav a {
@@ -154,34 +154,36 @@
         letter-spacing: 0.12em;
         color: #f8df98;
         text-transform: uppercase;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
       }
       h1 {
         font-family: "EB Garamond", Georgia, serif;
         font-size: clamp(2rem, 4.2vw, 3rem);
         font-weight: 600;
-        line-height: 1.15;
-        margin: 0 0 14px;
+        line-height: 1.14;
+        margin: 0 0 12px;
       }
       .meta {
-        color: #cbd5e1;
-        font-size: 0.98rem;
-        margin-bottom: 28px;
+        color: #94a3b8;
+        font-size: 0.94rem;
+        margin-bottom: 24px;
       }
       .cta-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
-        margin-bottom: 36px;
+        gap: 10px;
+        margin-bottom: 32px;
       }
       .btn {
         display: inline-block;
-        padding: 11px 22px;
+        padding: 10px 20px;
         border-radius: 999px;
         text-decoration: none;
         font-weight: 600;
-        font-size: 0.92rem;
+        font-size: 0.9rem;
+        transition: border-color 0.18s ease, transform 0.18s ease;
       }
+      .btn:hover { transform: translateY(-1px); }
       .btn-primary {
         background: linear-gradient(135deg, #1d4ed8 0%, #991b1b 100%);
         color: #ffffff;
@@ -192,40 +194,51 @@
         color: #e2e8f0;
         border: 1px solid rgba(148, 163, 184, 0.35);
       }
+      .btn-secondary:hover { border-color: rgba(248, 223, 152, 0.55); }
       .metrics {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
         gap: 16px;
-        margin: 24px 0;
+        margin: 20px 0;
       }
       .metric-card {
         background: rgba(9, 25, 74, 0.45);
         border: 1px solid rgba(59, 130, 246, 0.3);
         border-radius: 12px;
-        padding: 18px 20px;
+        padding: 16px 18px;
       }
       .metric-val {
         font-family: "EB Garamond", Georgia, serif;
         font-size: 2rem;
         font-weight: 600;
         color: #f8df98;
+        line-height: 1.15;
+        margin-bottom: 4px;
       }
       .metric-label {
-        font-size: 0.85rem;
+        font-size: 0.84rem;
         color: #cbd5e1;
+        line-height: 1.45;
       }
       section {
-        margin-top: 32px;
-        padding-top: 24px;
+        margin-top: 30px;
+        padding-top: 22px;
         border-top: 1px solid rgba(148, 163, 184, 0.18);
       }
       h2 {
         font-family: "EB Garamond", Georgia, serif;
-        font-size: 1.55rem;
-        margin: 0 0 12px;
+        font-size: 1.5rem;
+        margin: 0 0 10px;
         color: #f8df98;
       }
       p, li { color: #cbd5e1; }
+      ul { padding-left: 1.2rem; margin: 0; }
+      li + li { margin-top: 8px; }
+      .note-link {
+        color: #93c5fd;
+        text-decoration: none;
+      }
+      .note-link:hover { text-decoration: underline; }
       pre {
         background: #02050d;
         border: 1px solid rgba(148, 163, 184, 0.22);
@@ -235,17 +248,18 @@
         font-family: "JetBrains Mono", monospace;
         font-size: 0.82rem;
         color: #e2e8f0;
+        margin: 0;
       }
       .fig-grid {
         display: grid;
         grid-template-columns: 1fr;
         gap: 22px;
-        margin: 20px 0 8px;
+        margin: 18px 0 6px;
       }
       .fig-card {
         margin: 0;
         background: #070d1f;
-        border: 1px solid rgba(148, 163, 184, 0.24);
+        border: 1px solid rgba(148, 163, 184, 0.22);
         border-radius: 14px;
         padding: 16px;
         overflow: hidden;
@@ -259,106 +273,108 @@
         width: 100%;
         height: auto;
         border-radius: 8px;
-        background: #ffffff;
-      }
-      .fig-card.dark-img img {
-        background: #040814;
+        background: #070d1f;
       }
       .fig-card figcaption {
         margin-top: 12px;
         font-size: 0.84rem;
-        line-height: 1.55;
+        line-height: 1.5;
         color: #94a3b8;
+      }
+      .fig-card figcaption strong { color: #e2e8f0; }
+      .ip-foot {
+        margin-top: 36px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.74rem;
+        color: #64748b;
       }
     </style>
   </head>
   <body>
     <main class="wrap">
       <nav class="nav">
-        <a href="https://www.pointreyessound.com/#research">&larr; Point Reyes Sound Research</a>
-        <a href="https://www.pointreyessound.com/demo">Launch Gate-Oxide TCAD Demo &rarr;</a>
+        <a href="https://www.pointreyessound.com/#research">&larr; Research</a>
+        <a href="https://www.pointreyessound.com/demo">Live TCAD Demo &rarr;</a>
       </nav>
 
-      <div class="kicker">arXiv:2612.03652 &middot; Correlated Solids at Scale</div>
-      <h1>Quantum Boltzmann Equation for Static Correlation in Crystalline Solids (k-Q-BECK)</h1>
-      <div class="meta">
-        Romit Chakraborty &mdash; Point Reyes Sound, Inc. &middot; December 2026 &middot; [cond-mat.str-el, cond-mat.mtrl-sci, physics.chem-ph]
-      </div>
+      <div class="kicker">k-Q-BECK &middot; arXiv:2612.03652</div>
+      <h1>Quantum Boltzmann Equation for Static Correlation in Crystalline Solids</h1>
+      <div class="meta">Romit Chakraborty &middot; Point Reyes Sound, Inc. &middot; December 2026</div>
 
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://arxiv.org/abs/2612.03652" target="_blank" rel="noopener noreferrer">Read Paper on arXiv</a>
-        <a class="btn btn-secondary" href="https://arxiv.org/pdf/2612.03652" target="_blank" rel="noopener noreferrer">Download PDF</a>
-        <a class="btn btn-secondary" href="https://doi.org/10.5281/zenodo.24746910" target="_blank" rel="noopener noreferrer">Zenodo Benchmark Archive</a>
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2612.03652" target="_blank" rel="noopener noreferrer">Read Paper</a>
+        <a class="btn btn-secondary" href="https://doi.org/10.5281/zenodo.24746910" target="_blank" rel="noopener noreferrer">Benchmark Data</a>
+        <a class="btn btn-secondary" href="https://www.pointreyessound.com/demo">Live TCAD Demo</a>
+        <a class="btn btn-secondary" href="mailto:romit@pointreyessound.com?subject=k-Q-BECK%20Hardware%20Evaluation">Hardware Evaluation</a>
       </div>
 
       <div class="metrics">
         <div class="metric-card">
           <div class="metric-val">O(N<sub>k</sub>N&sup3;)</div>
-          <div class="metric-label">Bloch-space cumulant-kernel scaling with out-of-core RSGDF streaming</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">1.87 &mu;<sub>B</sub></div>
-          <div class="metric-label">AFM-II NiO local magnetic moment (exp. 1.90 &mu;<sub>B</sub>) with zero Hubbard U</div>
+          <div class="metric-label">Cubic periodic scaling. Zero active-space tuning.</div>
         </div>
         <div class="metric-card">
           <div class="metric-val">&lt; 6 GB</div>
-          <div class="metric-label">Peak working memory across 140 periodic solid-state runs</div>
+          <div class="metric-label">Peak memory. No four-index integral wall.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">1.87 &mu;<sub>B</sub></div>
+          <div class="metric-label">NiO moment (exp. 1.90). Zero Hubbard <em>U</em>.</div>
         </div>
       </div>
 
       <section>
-        <h2>Abstract</h2>
-        <p>
-          <em>k</em>-Q-BECK generalizes the Quantum Boltzmann Equation with Cumulant Kernel Closure to three-dimensional periodic crystalline solids in crystal-momentum Bloch space, paired with out-of-core range-separated Gaussian density fitting (RSGDF) to eliminate explicit four-index integral bottlenecks.
-        </p>
-        <p>
-          Without empirical Hubbard-<em>U</em> parameters or manual active-space selection, <em>k</em>-Q-BECK isolates static correlation selectively at electronic near-degeneracies while leaving gapped covalent semiconductors unperturbed, providing a deterministic first-principles bridge from periodic electronic structure to device-level semiconductor TCAD trap tables.
+        <h2>Overview</h2>
+        <p style="margin: 0;">
+          <em>k</em>-Q-BECK computes static correlation in periodic crystals in <em>O</em>(<em>N</em><sub><em>k</em></sub><em>N</em><sup>3</sup>) time and under 6 GB memory&mdash;no Hubbard <em>U</em>, no active spaces, no four-index integral bottlenecks. It delivers deterministic defect, oxide, and band physics directly to semiconductor TCAD and accelerator-scale simulation stacks.
         </p>
       </section>
 
       <section>
-        <h2>Validated Solid-State Benchmarks (140 Periodic Runs)</h2>
+        <h2>Benchmarks</h2>
         <ul>
-          <li><strong>Antiferromagnetic Mott/Charge-Transfer Oxide (AFM-II NiO):</strong> Recovers 1.87 &mu;<sub>B</sub> Ni sublattice magnetization (vs. 1.90 &mu;<sub>B</sub> experiment and 1.39 &mu;<sub>B</sub> KPBE) with zero fitted Hubbard <em>U</em>.</li>
-          <li><strong>Neutral Vacancy Spin Defect in Diamond (<em>T<sub>d</sub></em> <em>V</em><sub>C</sub><sup>0</sup>):</strong> Preserves exact threefold <em>t</em><sub>2</sub> orbital degeneracy (2/3 occupation per spatial channel) and smooth Jahn&ndash;Teller <em>D</em><sub>2<em>d</em></sub> relaxation.</li>
-          <li><strong>Graphene 2D Brillouin-Zone Atlas:</strong> Automatically localizes cumulant activity sharply onto the massless Dirac <em>K</em> and <em>K&prime;</em> valleys while remaining dormant at &Gamma;.</li>
-          <li><strong>Crystalline Silicon &amp; Periodic Hydrogen Chains:</strong> Preserves exact single-reference covalent band structures and Peierls dimerization parity.</li>
+          <li><strong>AFM-II NiO:</strong> 1.87 &mu;<sub>B</sub> local moment (exp. 1.90; KPBE 1.39) with zero Hubbard <em>U</em>.</li>
+          <li><strong>Diamond <em>V</em><sub>C</sub><sup>0</sup>:</strong> Exact <em>t</em><sub>2</sub> degeneracy (2/3 per channel) and smooth Jahn&ndash;Teller relaxation.</li>
+          <li><strong>Graphene:</strong> Cumulant locks onto <em>K</em>/<em>K&prime;</em> Dirac points; converges where KPBE stalls.</li>
+          <li><strong>Silicon &amp; Diamond:</strong> Exact covalent equations of state and [111] bond phase space.</li>
         </ul>
       </section>
 
       <section>
-        <h2>Figures &amp; Phase-Space Visualizations</h2>
+        <h2>Figures</h2>
         <div class="fig-grid">
-          <figure class="fig-card slide-card dark-img">
-            <img src="/figures/point-reyes-sound-k-q-beck-slide-3.png" alt="Point Reyes Sound — k-Q-BECK Correlated Crystalline Solids at Scale (Slide 03/03, arXiv:2612.03652)" width="1280" height="1600" loading="eager" />
-            <figcaption><strong>Point Reyes Sound &mdash; k-Q-BECK Summary Card (03 / 03):</strong> Parameter-free 1.87 &mu;<sub>B</sub> AFM-II NiO magnetic moment (zero Hubbard <em>U</em>), symmetric 2/3 <em>t</em><sub>2</sub> occupation in <em>T<sub>d</sub></em> diamond neutral vacancies, and Wigner superexchange phase-space interference.</figcaption>
+          <figure class="fig-card slide-card">
+            <img src="/figures/point-reyes-sound-k-q-beck-slide-3.png" alt="k-Q-BECK summary card: NiO moment, diamond VC0 degeneracy, and Wigner superexchange" width="1280" height="1600" loading="eager" />
+            <figcaption><strong>Summary:</strong> NiO local moment (zero <em>U</em>), diamond <em>V</em><sub>C</sub><sup>0</sup> <em>t</em><sub>2</sub> degeneracy, and NiO superexchange Wigner phase space.</figcaption>
           </figure>
           <figure class="fig-card">
-            <img src="/figures/point-reyes-sound-bloch-wigner-phase-space-solids.png" alt="Point Reyes Sound — Bloch-Space Quantum Boltzmann Transport in Graphene Brillouin Zone and Antiferromagnetic NiO Wigner Phase Space" width="1950" height="1050" loading="lazy" />
-            <figcaption><strong>Point Reyes Sound &mdash; Bloch-Space Quantum Boltzmann Transport:</strong> (Left) Hexagonal Brillouin-zone cumulant trace Tr[&Delta;&#771;<sub>2</sub>(<strong>k</strong>)] localizing at graphene&rsquo;s <em>K</em>/<em>K&prime;</em> Dirac valleys; (Right) Wigner phase-space superexchange <em>W</em>(<em>x</em>, <em>p<sub>x</sub></em>) across Ni<sub>2</sub>(&darr;)&ndash;O<sub>1</sub>&ndash;Ni<sub>1</sub>(&uarr;).</figcaption>
+            <img src="/figures/point-reyes-sound-bloch-wigner-phase-space-solids.png?v=2" alt="Bloch-space Quantum Boltzmann transport in graphene Brillouin zone and NiO Wigner phase space (dark mode)" width="1950" height="1050" loading="lazy" />
+            <figcaption><strong>Bloch-Space Transport:</strong> Graphene Brillouin-zone cumulant Tr[&Delta;&#771;<sub>2</sub>(<strong>k</strong>)] (left) and NiO superexchange <em>W</em>(<em>x</em>, <em>p<sub>x</sub></em>) (right).</figcaption>
           </figure>
           <figure class="fig-card">
-            <img src="/figures/point-reyes-sound-graphene-dirac-cone-brillouin-zone.png" alt="Point Reyes Sound — Graphene 3D Dirac Cone Dispersion and Brillouin-Zone Static Correlation Heatmap" width="2000" height="1563" loading="lazy" />
-            <figcaption><strong>Point Reyes Sound &mdash; 2D Graphene Dirac-Cone Atlas:</strong> (a) 3D massless Dirac dispersion around <em>K</em>, (b) 2D Brillouin-zone cumulant heatmap, (c) smooth natural-orbital occupation crossover across &Gamma;&ndash;<em>M</em>&ndash;<em>K</em>&ndash;&Gamma;, and (d) exponential commutator convergence.</figcaption>
+            <img src="/figures/point-reyes-sound-graphene-dirac-cone-brillouin-zone.png?v=2" alt="Graphene 3D Dirac cone, Brillouin-zone correlation map, band occupations, and convergence vs KPBE (dark mode)" width="2000" height="1563" loading="lazy" />
+            <figcaption><strong>Graphene Dirac Atlas:</strong> 3D Dirac cone, Brillouin-zone correlation map, band occupations, and monotonic convergence vs. KPBE.</figcaption>
           </figure>
           <figure class="fig-card">
-            <img src="/figures/point-reyes-sound-diamond-silicon-wigner-covalent-solids.png" alt="Point Reyes Sound — Diamond and Crystalline Silicon Equations of State and [111] Wigner Phase-Space Distributions" width="2000" height="1541" loading="lazy" />
-            <figcaption><strong>Point Reyes Sound &mdash; Covalent Semiconductor Crystals:</strong> Equilibrium lattice equations of state and [111] bond-axis Wigner phase-space distributions <em>W</em>(<em>r</em>, <em>p</em>) for diamond (C) and crystalline silicon (Si).</figcaption>
+            <img src="/figures/point-reyes-sound-diamond-silicon-wigner-covalent-solids.png?v=2" alt="Diamond and silicon equations of state and [111] Wigner phase-space distributions (dark mode)" width="2000" height="1541" loading="lazy" />
+            <figcaption><strong>Diamond &amp; Silicon:</strong> Equations of state and [111] bond-axis Wigner distributions <em>W</em>(<em>r</em>, <em>p</em>).</figcaption>
           </figure>
         </div>
       </section>
 
       <section>
-        <h2>Related Engineering Application Notes</h2>
+        <h2>Application Notes</h2>
         <ul>
-          <li><a href="/notes/sio2-oxygen-vacancy-sentaurus-lut" style="color: #93c5fd;">&alpha;-SiO<sub>2</sub> Gate-Oxide Oxygen Vacancy Trap Tables (.LUT) for Synopsys Sentaurus</a></li>
-          <li><a href="/notes/nio-antiferromagnetic-gap-zero-hubbard-u" style="color: #93c5fd;">Parameter-Free Antiferromagnetic Electronic Structure in Rock-Salt NiO (Zero Hubbard U)</a></li>
-          <li><a href="/notes/diamond-neutral-vacancy-spin-defect" style="color: #93c5fd;">Preserving T<sub>d</sub> Open-Shell Degeneracy in Diamond Spin Defects (V<sub>C</sub><sup>0</sup>)</a></li>
+          <li><a class="note-link" href="/notes/sio2-oxygen-vacancy-sentaurus-lut">&alpha;-SiO<sub>2</sub> Gate-Oxide Vacancy Tables (.LUT) for Synopsys Sentaurus</a></li>
+          <li><a class="note-link" href="/notes/nio-antiferromagnetic-gap-zero-hubbard-u">AFM-II NiO Electronic Structure (Zero Hubbard <em>U</em>)</a></li>
+          <li><a class="note-link" href="/notes/diamond-neutral-vacancy-spin-defect">Diamond Neutral Vacancy Spin Defect (<em>V</em><sub>C</sub><sup>0</sup>)</a></li>
         </ul>
       </section>
 
       <section>
-        <h2>BibTeX Citation</h2>
+        <h2>Citation</h2>
         <pre>@article{chakraborty2026kqbeck,
   title   = {Quantum Boltzmann Equation for Static Correlation in Crystalline Solids},
   author  = {Chakraborty, Romit},
@@ -366,9 +382,13 @@
   year    = {2026},
   doi     = {10.48550/arXiv.2612.03652},
   url     = {https://arxiv.org/abs/2612.03652},
-  note    = {Benchmark archive: Zenodo DOI 10.5281/zenodo.24746910}
+  note    = {Zenodo: 10.5281/zenodo.24746910}
 }</pre>
       </section>
+
+      <footer class="ip-foot">
+        Point Reyes Sound, Inc. &middot; Patent Pending (US 64/033,274 &middot; IN 202634135090 &middot; IN 202634144024)
+      </footer>
     </main>
   </body>
 </html>
