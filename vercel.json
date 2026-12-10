@@ -317,6 +317,15 @@
           "value": "noindex, nofollow, noarchive"
         }
       ]
+    },
+    {
+      "source": "/cv.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.rchakraborty.dev/cv.pdf>; rel=\"canonical\""
+        }
+      ]
     }
   ]
 }

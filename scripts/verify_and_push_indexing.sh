@@ -2,7 +2,7 @@
 # ==============================================================================
 # verify_and_push_indexing.sh
 # Automates validation of routing, sitemaps, JSON-LD schemas, and GSC indexing
-# Domains: https://pointreyessound.com & https://rchakraborty.dev
+# Domains: https://pointreyessound.com & https://www.rchakraborty.dev
 # ==============================================================================
 
 set -e
@@ -82,7 +82,7 @@ echo "1. Deploy changes to Vercel (or merge PR to trigger continuous deployment)
 echo "   git push origin <branch>"
 echo ""
 echo "2. Submit Sitemaps inside Google Search Console:"
-echo "   - For https://rchakraborty.dev: Submit 'https://rchakraborty.dev/sitemap.xml'"
+echo "   - For https://www.rchakraborty.dev: Submit 'https://www.rchakraborty.dev/sitemap.xml'"
 echo "   - For https://pointreyessound.com: Submit 'https://pointreyessound.com/sitemap.xml'"
 echo ""
 echo "3. Clear 404 Crawl Errors in GSC:"

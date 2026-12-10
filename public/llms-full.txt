@@ -58,7 +58,7 @@
 
 ## 5. Leadership & Contact
 - **Founder & CEO**: Dr. Romit Chakraborty (Ph.D., University of Chicago; Postdoctoral Fellow, UC Berkeley & Lawrence Berkeley National Laboratory; Senior Computational Scientist, PsiQuantum; co-author of Q-Chem 5).
-  - Academic Dossier & CV: https://rchakraborty.dev | https://rchakraborty.dev/cv.pdf
+  - Academic Dossier & CV: https://www.rchakraborty.dev | https://www.rchakraborty.dev/cv.pdf
   - Google Scholar: https://scholar.google.com/citations?user=m4HlFRIAAAAJ&hl=en
   - ORCID: https://orcid.org/0000-0002-4638-6346
 - **Enterprise Pilots, API Access & Licensing**: romit@pointreyessound.com | directors@pointreyessound.com

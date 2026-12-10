@@ -886,7 +886,7 @@ export default function App() {
               <a href="mailto:romit@pointreyessound.com?subject=Point%20Reyes%20Sound%20Enterprise%20%26%20Licensing%20Inquiry">
                 Enterprise &amp; Academic Licensing &rarr;
               </a>
-              <a href="https://rchakraborty.dev" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.rchakraborty.dev" target="_blank" rel="noopener noreferrer">
                 Leadership — Dr. Romit Chakraborty ↗
               </a>
               <a href="https://www.linkedin.com/company/point-reyes-sound/" target="_blank" rel="noopener noreferrer">
