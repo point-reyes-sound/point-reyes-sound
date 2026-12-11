@@ -4,7 +4,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.pointreyessound.com/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -52,7 +52,7 @@
   </url>
   <url>
     <loc>https://www.pointreyessound.com/research/kqbeck</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://www.pointreyessound.com/research/qbeck</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -85,7 +85,7 @@
   </url>
   <url>
     <loc>https://www.pointreyessound.com/research/qbe-scf</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -97,7 +97,7 @@
   </url>
   <url>
     <loc>https://www.pointreyessound.com/notes/sio2-oxygen-vacancy-sentaurus-lut</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://www.pointreyessound.com/notes/nio-antiferromagnetic-gap-zero-hubbard-u</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -118,7 +118,7 @@
   </url>
   <url>
     <loc>https://www.pointreyessound.com/notes/diamond-neutral-vacancy-spin-defect</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -154,7 +154,7 @@
   </url>
   <url>
     <loc>https://www.pointreyessound.com/film</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
     <video:video>

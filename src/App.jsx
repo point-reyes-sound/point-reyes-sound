@@ -894,7 +894,7 @@ export default function App() {
               </a>
             </div>
             <p className="footer-notice-text">
-              U.S. Provisional Patent App. No. 64/033,274; Indian Convention Patent Apps. 202634135090 &amp; 202634144024. &copy; 2026 Point Reyes Sound, Inc. All rights reserved.
+              U.S. Provisional Patent App. No. 64/033,274; Indian Convention Patent Apps. 202634135090 &amp; 202634144024. &copy; 2026 Point Reyes Sound, Inc. All rights reserved. Proprietary graphics, software, and site materials require prior written permission for reuse except where expressly licensed or permitted by law.
             </p>
           </div>
         </div>

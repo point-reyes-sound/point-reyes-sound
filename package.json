@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "check:ip": "node scripts/check_ip_licensing.mjs",
+    "build": "node scripts/check_ip_licensing.mjs && vite build && node scripts/check_ip_licensing.mjs --dist",
     "lint": "eslint .",
     "preview": "vite preview"
   },

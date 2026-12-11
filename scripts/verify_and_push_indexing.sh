@@ -65,10 +65,10 @@ for vfile in ['$REPO_ROOT/vercel.json', '$REPO_ROOT/rchakraborty.dev/vercel.json
     print(f'   ✓ {vfile} correctly implements cleanUrls, redirect maps, and SPA fallback to eliminate 404s.')
 "
 
-# 5. Build Verification
-echo "🔍 [5/5] Building production bundles to verify no syntax/compilation issues..."
-(cd "$REPO_ROOT" && npm run build > /dev/null 2>&1)
-echo "   ✓ point-reyes-sound built successfully."
+# 5. IP Licensing Regression Check & Build Verification
+echo "🔍 [5/5] Running IP licensing guard and building production bundles..."
+(cd "$REPO_ROOT" && node scripts/check_ip_licensing.mjs && npm run build > /dev/null 2>&1)
+echo "   ✓ point-reyes-sound passed IP licensing guard and built successfully."
 (cd "$REPO_ROOT/rchakraborty.dev" && npm run build > /dev/null 2>&1)
 echo "   ✓ rchakraborty.dev built successfully."
 
