@@ -43,6 +43,9 @@ export default defineConfig({
           if (req.url === '/point-reyes-sound-deck' || req.url === '/point-reyes-sound-deck/' || req.url === '/deck' || req.url === '/deck/') {
             req.url = '/point-reyes-sound-deck.html';
           }
+          if (req.url === '/substance' || req.url === '/substance/' || req.url === '/substance-deck' || req.url === '/substance-deck/') {
+            req.url = '/substance-deck.html';
+          }
           if (
             req.url === '/preview' || req.url === '/preview/' ||
             req.url === '/q-boltz' || req.url === '/q-boltz/' ||
@@ -82,6 +85,7 @@ export default defineConfig({
         lynam: resolve(__dirname, 'lynam-deck.html'),
         preseed: resolve(__dirname, 'pre-seed-deck.html'),
         prs_deck: resolve(__dirname, 'point-reyes-sound-deck.html'),
+        substance_deck: resolve(__dirname, 'substance-deck.html'),
         mighty_capital: resolve(__dirname, 'mighty-capital-deck.html'),
         speciale_deck: resolve(__dirname, 'speciale-deck.html'),
         news_alchemist: resolve(__dirname, 'news/alchemist-chicago-2026/index.html'),

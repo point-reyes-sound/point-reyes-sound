@@ -1,0 +1,2865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Point Reyes Sound × Substance — Investor Deck</title>
+  <link rel="icon" type="image/svg+xml" href="/prs_favicon.svg?v=5" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/prs_favicon_32.png?v=5" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/prs_favicon_180.png?v=5" />
+  <link rel="shortcut icon" href="/favicon.ico?v=5" />
+
+  <meta name="description" content="Point Reyes Sound, Inc. — Electronic Design Automation at Scale. Deterministic O(N³) Q-BOLTZ phase-space kinetics for sub-2nm semiconductor design." />
+  <meta property="og:title" content="Point Reyes Sound × Substance — Investor Deck" />
+  <meta property="og:description" content="Deterministic O(N³) Q-BOLTZ EDA solver capturing the $35B Electronic Design Automation market through Tier-1 chipmaker design partnerships." />
+  <meta property="og:image" content="https://www.pointreyessound.com/PRS_logo_v2.jpeg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg-void: #020510;
+      --bg-night: #071338;
+      --bg-deep: #09194A;
+      --bg-card: rgba(13, 33, 94, 0.78);
+      --bg-card-strong: rgba(10, 26, 76, 0.92);
+
+      --gold: #F8DF98;
+      --champagne: #FFF5CC;
+      --crimson: #B81838;
+      --crimson-soft: rgba(184, 24, 56, 0.16);
+      --ice: #A7BDF2;
+      --mist: #C7D8FF;
+      --text-main: #FFFFFF;
+      --text-body: #DCE7FF;
+      --text-muted: #9BB2EA;
+      --rule: rgba(79, 114, 198, 0.36);
+      --rule-gold: rgba(248, 223, 152, 0.38);
+
+      --font-serif: "EB Garamond", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full-Screen Edge-to-Edge 16:9 Stage Wrapper */
+    .deck-viewport {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      position: relative;
+      background: #061030;
+    }
+
+    .deck-stage {
+      position: relative;
+      width: min(calc(100dvh * 16 / 9), 100vw);
+      height: min(100dvh, calc(100vw * 9 / 16));
+      aspect-ratio: 16 / 9;
+      container-type: size;
+      border-radius: 0;
+      overflow: hidden;
+      background: var(--bg-deep);
+    }
+
+    /* Slide Base */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      padding: 3.4cqh 4.0cqw 2.8cqh;
+      background:
+        radial-gradient(ellipse 85% 65% at 50% -12%, rgba(28, 66, 176, 0.48), transparent 68%),
+        radial-gradient(circle 42% at 96% 96%, rgba(168, 16, 56, 0.22), transparent 72%),
+        linear-gradient(165deg, #0B1E58 0%, #09194A 52%, #061030 100%);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    /* Top Header Bar */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1.5cqh;
+      border-bottom: 1px solid var(--rule);
+      flex-shrink: 0;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.9cqw;
+    }
+
+    .brand-lockup img {
+      width: 2.3cqw;
+      height: 2.3cqw;
+      border-radius: 4px;
+      border: 1px solid rgba(248, 223, 152, 0.35);
+      object-fit: cover;
+    }
+
+    .brand-name {
+      font-family: var(--font-mono);
+      font-size: 1.25cqh;
+      font-weight: 600;
+      letter-spacing: 0.20em;
+      color: var(--mist);
+      text-transform: uppercase;
+    }
+
+    .brand-sep {
+      color: rgba(167, 189, 242, 0.38);
+      font-size: 1.4cqh;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 1.15cqh;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .slide-num {
+      font-family: var(--font-mono);
+      font-size: 1.25cqh;
+      letter-spacing: 0.12em;
+      color: #E9C7D1;
+    }
+
+    /* Slide Titles */
+    .slide-headline-block {
+      margin: 2.0cqh 0 1.8cqh;
+      flex-shrink: 0;
+    }
+
+    .slide-headline-block.centered {
+      text-align: center;
+    }
+
+    .slide-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 4.6cqh;
+      line-height: 1.06;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .slide-sub {
+      font-family: var(--font-serif);
+      font-size: 2.15cqh;
+      color: var(--gold);
+      margin-top: 0.55cqh;
+      line-height: 1.25;
+    }
+
+    .slide-kicker {
+      font-family: var(--font-mono);
+      font-size: 1.2cqh;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ice);
+      margin-top: 0.55cqh;
+    }
+
+    /* Main Content Body */
+    .slide-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.8cqh;
+    }
+
+    /* Footer */
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.2cqh;
+      margin-top: 1.4cqh;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 1.1cqh;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .slide-footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .slide-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Reusable Editorial Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.0cqw; min-height: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8cqw; min-height: 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4cqw; min-height: 0; }
+
+    .card {
+      background: linear-gradient(155deg, rgba(16, 40, 112, 0.78), rgba(9, 25, 74, 0.90));
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 2.2cqh 1.8cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 1.8cqh;
+      min-height: 0;
+    }
+
+    .card.gold-rim {
+      border-color: var(--rule-gold);
+      background: linear-gradient(155deg, rgba(24, 52, 130, 0.84), rgba(9, 25, 74, 0.94));
+    }
+
+    .card-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 1.1cqh;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.7cqh;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 2.5cqh;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .card-text {
+      font-family: var(--font-sans);
+      font-size: 1.55cqh;
+      line-height: 1.48;
+      color: var(--text-body);
+    }
+
+    .metric-big {
+      font-family: var(--font-serif);
+      font-size: 4.8cqh;
+      font-weight: 700;
+      line-height: 1.02;
+      color: var(--gold);
+    }
+
+    .metric-big.champagne { color: var(--champagne); }
+    .metric-big.ice { color: var(--ice); }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 1.12cqh;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mist);
+      margin-top: 0.55cqh;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.05cqh;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 1.4cqw;
+      font-size: 1.55cqh;
+      line-height: 1.44;
+      color: var(--text-body);
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.82cqh;
+      width: 0.52cqw;
+      height: 0.52cqw;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .bullet-list strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Cover Slide Specifics */
+    .cover-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 0.86fr 1.18fr;
+      gap: 2.2cqw;
+      align-items: center;
+      min-height: 0;
+      padding: 1.0cqh 0;
+    }
+
+    .cover-hero-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 7.0cqh;
+      line-height: 1.02;
+      color: #FFFFFF;
+      letter-spacing: -0.015em;
+    }
+
+    .cover-hero-sub {
+      font-family: var(--font-serif);
+      font-size: 3.1cqh;
+      color: var(--gold);
+      margin-top: 1.4cqh;
+      line-height: 1.22;
+    }
+
+    .cover-hero-desc {
+      font-family: var(--font-sans);
+      font-size: 1.65cqh;
+      line-height: 1.55;
+      color: var(--text-body);
+      margin-top: 2.0cqh;
+      max-width: 94%;
+    }
+
+    .cover-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9cqw;
+      margin-top: 2.4cqh;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45cqw;
+      padding: 0.85cqh 1.25cqw;
+      border-radius: 999px;
+      border: 1px solid var(--rule-gold);
+      background: rgba(248, 223, 152, 0.10);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 1.18cqh;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+    }
+
+    .pill-link.secondary {
+      border-color: var(--rule);
+      background: rgba(167, 189, 242, 0.08);
+      color: var(--mist);
+    }
+
+    .cover-right-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5cqh;
+      min-width: 0;
+    }
+
+    .cover-plate {
+      width: 100%;
+      background: var(--bg-card-strong);
+      border: 1px solid var(--rule-gold);
+      border-radius: 14px;
+      padding: 1.5cqh 1.3cqw 1.3cqh;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1cqh;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .cover-media-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: radial-gradient(circle at 50% 50%, #071330 0%, #020612 78%);
+    }
+
+    .cover-plate-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.42s ease, transform 0.5s ease;
+    }
+
+    .cover-plate.seq-active .cover-plate-img {
+      opacity: 0;
+      transform: scale(0.97);
+      pointer-events: none;
+    }
+
+    /* In-Inset 3D p-Orbital -> O(N^6) -> River -> O(N^3) Q-BECK Sequence */
+    .cover-seq-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 50%, rgba(12, 34, 88, 0.55) 0%, #020510 78%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.42s ease;
+      padding: 1.4cqh;
+    }
+
+    .cover-plate.seq-active .cover-seq-stage {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #qboltz-3d-container {
+      height: 100%;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 50%, rgba(53, 255, 130, 0.09) 0%, rgba(3, 7, 16, 0.92) 72%);
+      border: 1px solid rgba(53, 255, 130, 0.28);
+      box-shadow: 0 0 32px rgba(53, 255, 130, 0.16), inset 0 0 22px rgba(53, 255, 130, 0.08);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    #qboltz-3d-container.state-motion {
+      border-color: rgba(53, 255, 130, 0.62);
+      box-shadow: 0 0 42px rgba(53, 255, 130, 0.32), inset 0 0 28px rgba(53, 255, 130, 0.15);
+    }
+
+    #qboltz-3d-container.state-on6 {
+      border-color: rgba(65, 105, 225, 0.78);
+      box-shadow: 0 0 44px rgba(65, 105, 225, 0.45), inset 0 0 28px rgba(65, 105, 225, 0.22);
+    }
+
+    #qboltz-3d-container.state-river {
+      border-color: rgba(59, 130, 246, 0.85);
+      box-shadow: 0 0 48px rgba(59, 130, 246, 0.5), inset 0 0 32px rgba(59, 130, 246, 0.26);
+    }
+
+    #qboltz-3d-container.state-on3 {
+      border-color: rgba(53, 255, 130, 0.88);
+      box-shadow: 0 0 52px rgba(53, 255, 130, 0.52), inset 0 0 32px rgba(53, 255, 130, 0.28);
+    }
+
+    #qboltz-3d-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    #qboltz-3d-container.state-on6 #qboltz-3d-canvas,
+    #qboltz-3d-container.state-river #qboltz-3d-canvas,
+    #qboltz-3d-container.state-on3 #qboltz-3d-canvas {
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+    }
+
+    #river-electrons-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 4;
+    }
+
+    #qboltz-3d-container.state-river #river-electrons-video {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-latex-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      opacity: 0;
+      transform: scale(0.88);
+      pointer-events: none;
+      transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 6;
+      background: radial-gradient(circle at 50% 50%, rgba(3, 8, 22, 0.72) 0%, rgba(2, 5, 16, 0.96) 85%);
+      padding: 8%;
+      text-align: center;
+    }
+
+    #qboltz-3d-container.state-on6 #hero-latex-on6,
+    #qboltz-3d-container.state-on3 #hero-latex-on3 {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-formula-math {
+      font-family: var(--font-serif);
+      font-size: 11.4cqh;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .hero-formula-math em {
+      font-style: italic;
+    }
+
+    .hero-formula-math sup {
+      font-size: 0.56em;
+      vertical-align: super;
+      line-height: 0;
+      margin-left: 0.03em;
+    }
+
+    .hero-formula-math.on6-math {
+      color: #6088ff;
+      text-shadow: 0 0 38px rgba(65, 105, 225, 0.65), 0 0 18px rgba(65, 105, 225, 0.45);
+    }
+
+    .hero-formula-math.on3-math {
+      color: #35ff82;
+      text-shadow: 0 0 42px rgba(53, 255, 130, 0.72), 0 0 20px rgba(100, 200, 255, 0.42);
+    }
+
+    .hero-latex-tag {
+      margin-top: 1.5cqh;
+      font-family: var(--font-mono);
+      font-size: 1.15cqh;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .hero-latex-tag.on6-tag {
+      color: #93c5fd;
+      text-shadow: 0 0 10px rgba(147, 197, 253, 0.4);
+    }
+
+    .hero-latex-tag.on3-tag {
+      color: #35ff82;
+      text-shadow: 0 0 12px rgba(53, 255, 130, 0.45);
+    }
+
+    .seq-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(167, 189, 242, 0.14);
+      z-index: 8;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .cover-plate.seq-active .seq-progress-track {
+      opacity: 1;
+    }
+
+    .seq-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6088ff 0%, var(--gold) 55%, #35ff82 100%);
+      transition: width 120ms linear;
+    }
+
+    .cover-plate-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 1.12cqh;
+      color: var(--mist);
+    }
+
+    /* Minimal Circular White & Red Play Button Underneath Stacked Transistor Image */
+    .cover-seq-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85cqw;
+      padding: 0;
+      background: transparent;
+      border: none;
+    }
+
+    .seq-play-btn {
+      width: 6.0cqh;
+      height: 6.0cqh;
+      border-radius: 50%;
+      border: 2px solid #c42038;
+      background: #ffffff;
+      color: #b81838;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(196, 32, 56, 0.34);
+      transition: transform 170ms cubic-bezier(0.16, 1, 0.3, 1), background 170ms ease, color 170ms ease, box-shadow 170ms ease, border-color 170ms ease;
+    }
+
+    .seq-play-btn:hover,
+    .seq-play-btn:focus-visible {
+      transform: scale(1.08);
+      background: #c42038;
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: 0 12px 34px rgba(196, 32, 56, 0.56), 0 0 28px rgba(255, 255, 255, 0.22);
+      outline: none;
+    }
+
+    .seq-play-btn svg {
+      width: 2.55cqh;
+      height: 2.55cqh;
+      fill: currentColor;
+    }
+
+    .seq-play-label {
+      font-family: var(--font-mono);
+      font-size: 1.08cqh;
+      font-weight: 500;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .seq-step-dots {
+      display: none;
+      align-items: center;
+      gap: 0.38cqw;
+      margin-left: 0.15cqw;
+    }
+
+    .cover-seq-controls.is-open .seq-step-dots {
+      display: flex;
+    }
+
+    .seq-step-dot {
+      width: 0.68cqh;
+      height: 0.68cqh;
+      border-radius: 50%;
+      border: none;
+      background: rgba(167, 189, 242, 0.34);
+      cursor: pointer;
+      padding: 0;
+      transition: all 180ms ease;
+    }
+
+    .seq-step-dot.active {
+      width: 1.8cqh;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+
+    .seq-mini-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(167, 189, 242, 0.28);
+      border-radius: 999px;
+      padding: 0.32cqh 0.62cqw;
+      font-family: var(--font-mono);
+      font-size: 0.95cqh;
+      color: var(--mist);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .cover-seq-controls.is-open .seq-mini-btn {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .seq-mini-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Comparison Table */
+    .eda-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.48cqh;
+    }
+
+    .eda-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 1.12cqh;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 1.1cqh 1.1cqw;
+      border-bottom: 1px solid var(--rule-gold);
+    }
+
+    .eda-table td {
+      padding: 1.25cqh 1.1cqw;
+      border-bottom: 1px solid rgba(79, 114, 198, 0.22);
+      color: var(--text-body);
+      vertical-align: top;
+    }
+
+    .eda-table tr.highlight td {
+      background: rgba(248, 223, 152, 0.09);
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .eda-table tr.highlight td:first-child {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Vertical Image Cards (Slide 4) */
+    .vertical-card-img {
+      width: 100%;
+      height: 28cqh;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      margin-top: 1.2cqh;
+    }
+
+    .semi-hero-wrap {
+      flex: 1.85;
+      min-height: 0;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .semi-hero-card {
+      width: 52cqw;
+      height: 100%;
+      padding: 1.3cqh 1.6cqw 1.5cqh;
+      gap: 1.0cqh;
+      align-items: center;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .semi-hero-card:hover,
+    .semi-hero-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 34px rgba(248, 223, 152, 0.24);
+      outline: none;
+    }
+
+    .semi-hero-header {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .semi-hero-cta {
+      font-family: var(--font-mono);
+      font-size: 1.15cqh;
+      font-weight: 600;
+      color: var(--champagne);
+      letter-spacing: 0.10em;
+      transition: color 160ms ease;
+    }
+
+    .semi-hero-card:hover .semi-hero-cta,
+    .semi-hero-card:focus-visible .semi-hero-cta {
+      color: var(--gold);
+    }
+
+    .semi-hero-card img {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      display: block;
+      transition: border-color 180ms ease;
+    }
+
+    .semi-hero-card:hover img,
+    .semi-hero-card:focus-visible img {
+      border-color: rgba(248, 223, 152, 0.48);
+    }
+
+    /* Revenue Tier Badge */
+    .tier-badge {
+      display: inline-block;
+      padding: 0.45cqh 0.85cqw;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 1.05cqh;
+      font-weight: 600;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      background: rgba(248, 223, 152, 0.14);
+      color: var(--gold);
+      border: 1px solid var(--rule-gold);
+      margin-bottom: 0.9cqh;
+      align-self: flex-start;
+    }
+
+    /* Team Portraits */
+    .portrait-ring {
+      width: 11.5cqh;
+      height: 11.5cqh;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .portrait-ring.advisor {
+      width: 9.8cqh;
+      height: 9.8cqh;
+      border-color: var(--ice);
+    }
+
+    /* Slide 2: Executive Film (Interactive Video on Screen -> Clickable Cinema Poster in PDF) */
+    .film-stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--rule-gold);
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .film-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .film-print-cover {
+      display: none;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-decoration: none;
+    }
+
+    .film-print-poster {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.62);
+    }
+
+    .film-print-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.8cqh;
+      background: radial-gradient(circle at center, rgba(6, 16, 48, 0.25), rgba(2, 5, 16, 0.72));
+      text-align: center;
+      padding: 4cqh 6cqw;
+    }
+
+    .film-play-badge {
+      width: 10.5cqh;
+      height: 10.5cqh;
+      border-radius: 50%;
+      background: rgba(248, 223, 152, 0.94);
+      box-shadow: 0 0 42px rgba(248, 223, 152, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .film-print-title {
+      font-family: var(--font-mono);
+      font-size: 2.1cqh;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+    }
+
+    .film-print-sub {
+      font-family: var(--font-serif);
+      font-size: 3.4cqh;
+      color: #FFFFFF;
+    }
+
+    .film-print-url {
+      font-family: var(--font-mono);
+      font-size: 1.4cqh;
+      color: var(--mist);
+      padding: 0.85cqh 1.6cqw;
+      border-radius: 999px;
+      border: 1px solid var(--rule-gold);
+      background: rgba(9, 25, 74, 0.85);
+    }
+
+    /* Interactive Bottom Controls (Hidden in Print/PDF) */
+    .deck-controls {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(7, 19, 56, 0.86);
+      border: 1px solid rgba(79, 114, 198, 0.42);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      opacity: 0.24;
+      transition: opacity 240ms ease;
+    }
+
+    .deck-controls:hover,
+    .deck-controls:focus-within,
+    .deck-controls.is-awake {
+      opacity: 1;
+    }
+
+    .ctrl-btn {
+      background: rgba(167, 189, 242, 0.10);
+      border: 1px solid rgba(167, 189, 242, 0.28);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(248, 223, 152, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .ctrl-btn.primary {
+      background: rgba(184, 24, 56, 0.20);
+      border-color: #C42038;
+      color: #FFD6DE;
+    }
+
+    .ctrl-btn.primary:hover {
+      background: #C42038;
+      color: #FFFFFF;
+    }
+
+    .ctrl-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 6px;
+    }
+
+    .ctrl-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(167, 189, 242, 0.35);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-dot.active {
+      width: 22px;
+      background: var(--gold);
+    }
+
+    .ctrl-counter {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--mist);
+      min-width: 48px;
+      text-align: center;
+    }
+
+    /* =====================================================================
+       SLIDE 05 — CRYSTALLINE HEXAGONAL LATTICE CENTERED ON RED PHI BUTTON
+       (Zero header, zero clutter — voiceover carries narrative)
+       ===================================================================== */
+    .slide.slide-nexus {
+      padding: 0;
+      background:
+        radial-gradient(circle 34% at 50% 48%, rgba(184, 24, 56, 0.24), transparent 65%),
+        radial-gradient(ellipse 76% 68% at 50% 48%, rgba(24, 58, 148, 0.24), transparent 72%),
+        radial-gradient(ellipse 96% 96% at 50% 50%, #07153b 0%, #03091f 58%, #01030a 100%);
+    }
+
+    #nexus-bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .nexus-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+    }
+
+    .nexus-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .nexus-edge {
+      fill: none;
+      stroke-linecap: round;
+      transition: opacity 260ms ease, stroke-width 260ms ease, filter 260ms ease;
+    }
+
+    .nexus-edge.patent-chain {
+      stroke: url(#nxGoldGrad);
+      stroke-width: 2.6;
+      opacity: 0.84;
+    }
+
+    .nexus-edge.patent-closure {
+      stroke: rgba(248, 223, 152, 0.22);
+      stroke-width: 1.3;
+      stroke-dasharray: 6 9;
+      opacity: 0.72;
+    }
+
+    .nexus-edge.preprint-chain {
+      stroke: url(#nxIceGrad);
+      stroke-width: 2.5;
+      opacity: 0.86;
+    }
+
+    .nexus-edge.radial-cross {
+      stroke: rgba(251, 113, 133, 0.48);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 6;
+      opacity: 0.74;
+    }
+
+    .nexus-edge.radial-gold {
+      stroke: rgba(248, 223, 152, 0.56);
+      stroke-width: 2.0;
+      opacity: 0.80;
+    }
+
+    .nexus-edge.radial-ice {
+      stroke: rgba(125, 211, 252, 0.62);
+      stroke-width: 2.1;
+      opacity: 0.84;
+    }
+
+    .nexus-stage.has-focus .nexus-edge {
+      opacity: 0.12;
+    }
+
+    .nexus-stage.has-focus .nexus-edge.is-lit {
+      opacity: 1;
+      stroke-width: 3.3;
+      filter: drop-shadow(0 0 8px rgba(248, 223, 152, 0.58));
+    }
+
+    .nexus-stage.has-focus .nexus-edge.preprint-chain.is-lit,
+    .nexus-stage.has-focus .nexus-edge.radial-ice.is-lit {
+      filter: drop-shadow(0 0 9px rgba(125, 211, 252, 0.72));
+    }
+
+    .nexus-stage.has-focus .nexus-edge.radial-cross.is-lit {
+      stroke: rgba(251, 113, 133, 0.96);
+      filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.75));
+    }
+
+    .nexus-corner-num {
+      position: absolute;
+      top: 3.0cqh;
+      right: 2.8cqw;
+      z-index: 6;
+      font-family: var(--font-mono);
+      font-size: 1.15cqh;
+      letter-spacing: 0.14em;
+      color: rgba(233, 199, 209, 0.52);
+      pointer-events: none;
+    }
+
+    /* Crystalline Lattice Nodes — Center-locked precisely to SVG vertices */
+    .nx-node {
+      position: absolute;
+      transform: translate(-50%, 0);
+      margin-top: -3.5cqh;
+      transform-origin: 50% 3.5cqh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.58cqh;
+      background: none;
+      border: none;
+      padding: 0;
+      text-decoration: none;
+      cursor: pointer;
+      color: #ffffff;
+      z-index: 4;
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease;
+      outline: none;
+    }
+
+    .nx-node:hover,
+    .nx-node:focus-visible {
+      transform: translate(-50%, 0) scale(1.1);
+      z-index: 9;
+    }
+
+    .nexus-stage.has-focus .nx-node {
+      opacity: 0.34;
+    }
+
+    .nexus-stage.has-focus .nx-node.is-lit,
+    .nexus-stage.has-focus .nx-node:hover,
+    .nexus-stage.has-focus .nx-node:focus-visible {
+      opacity: 1;
+    }
+
+    .nx-orb {
+      width: 7.0cqh;
+      height: 7.0cqh;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      transition: box-shadow 260ms ease, border-color 260ms ease;
+    }
+
+    .nx-orb::before {
+      content: "";
+      position: absolute;
+      inset: -0.68cqh;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      opacity: 0.42;
+      transition: transform 280ms ease, opacity 240ms ease;
+    }
+
+    .nx-node.patent .nx-orb {
+      background: radial-gradient(circle at 35% 30%, rgba(255, 245, 204, 0.32) 0%, rgba(196, 152, 54, 0.16) 46%, rgba(6, 17, 48, 0.94) 100%);
+      border: 1.6px solid rgba(248, 223, 152, 0.80);
+      box-shadow: 0 0 24px rgba(248, 223, 152, 0.24), inset 0 0 12px rgba(248, 223, 152, 0.18);
+    }
+
+    .nx-node.patent .nx-orb::before {
+      border-color: rgba(248, 223, 152, 0.28);
+    }
+
+    .nx-node.patent:hover .nx-orb,
+    .nx-node.patent:focus-visible .nx-orb {
+      border-color: #FFF5CC;
+      box-shadow: 0 0 38px rgba(248, 223, 152, 0.62), inset 0 0 18px rgba(248, 223, 152, 0.34);
+    }
+
+    .nx-node.preprint .nx-orb {
+      width: 6.4cqh;
+      height: 6.4cqh;
+      background: radial-gradient(circle at 35% 30%, rgba(224, 242, 254, 0.34) 0%, rgba(56, 189, 248, 0.19) 48%, rgba(6, 18, 52, 0.94) 100%);
+      border: 1.6px solid rgba(125, 211, 252, 0.84);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.28), inset 0 0 12px rgba(125, 211, 252, 0.20);
+    }
+
+    .nx-node.preprint {
+      margin-top: -3.2cqh;
+      transform-origin: 50% 3.2cqh;
+    }
+
+    .nx-node.preprint .nx-orb::before {
+      border-color: rgba(125, 211, 252, 0.30);
+    }
+
+    .nx-node.preprint:hover .nx-orb,
+    .nx-node.preprint:focus-visible .nx-orb {
+      border-color: #E0F2FE;
+      box-shadow: 0 0 38px rgba(56, 189, 248, 0.66), inset 0 0 18px rgba(186, 230, 253, 0.36);
+    }
+
+    .nx-node:hover .nx-orb::before,
+    .nx-node:focus-visible .nx-orb::before {
+      transform: scale(1.18);
+      opacity: 0.92;
+    }
+
+    .nx-node.is-pulse .nx-orb,
+    .nx-node.is-pulse .nx-phi-core {
+      animation: nxBurst 680ms ease-out;
+    }
+
+    @keyframes nxBurst {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    .nx-index {
+      font-family: var(--font-mono);
+      font-size: 0.94cqh;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .nx-node.patent .nx-index { color: var(--champagne); }
+    .nx-node.preprint .nx-index { color: #e0f2fe; }
+
+    .nx-label {
+      font-family: var(--font-serif);
+      font-size: 2.3cqh;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.04;
+      white-space: nowrap;
+      text-shadow: 0 2px 14px rgba(1, 3, 11, 0.96);
+    }
+
+    .nx-sub {
+      font-family: var(--font-mono);
+      font-size: 0.88cqh;
+      letter-spacing: 0.05em;
+      padding: 0.2cqh 0.52cqw;
+      border-radius: 999px;
+      background: rgba(3, 9, 28, 0.86);
+      border: 1px solid rgba(167, 189, 242, 0.22);
+      white-space: nowrap;
+    }
+
+    .nx-node.patent .nx-sub {
+      color: rgba(248, 223, 152, 0.94);
+      border-color: rgba(248, 223, 152, 0.30);
+    }
+
+    .nx-node.preprint .nx-sub {
+      color: rgba(186, 230, 253, 0.95);
+      border-color: rgba(125, 211, 252, 0.32);
+    }
+
+    /* Single Red Circular Phi Button — Exact Dead Center of Crystal */
+    .nx-node.phi-center {
+      margin-top: -7.4cqh;
+      transform-origin: 50% 7.4cqh;
+      z-index: 7;
+    }
+
+    .nx-phi-core {
+      width: 14.8cqh;
+      height: 14.8cqh;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 34% 28%, #e12647 0%, #b81838 54%, #7c0c22 100%);
+      border: 2px solid rgba(255, 228, 233, 0.42);
+      box-shadow:
+        0 0 60px rgba(196, 32, 56, 0.68),
+        0 0 115px rgba(196, 32, 56, 0.26),
+        inset 0 2px 18px rgba(255, 228, 233, 0.28),
+        inset 0 -8px 22px rgba(58, 4, 15, 0.45);
+      transition: transform 240ms ease, box-shadow 260ms ease, border-color 260ms ease;
+    }
+
+    .nx-node.phi-center:hover .nx-phi-core,
+    .nx-node.phi-center:focus-visible .nx-phi-core {
+      border-color: rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 0 82px rgba(225, 38, 71, 0.85),
+        0 0 145px rgba(248, 223, 152, 0.24),
+        inset 0 2px 20px rgba(255, 255, 255, 0.38);
+    }
+
+    .nx-phi-glyph {
+      font-family: var(--font-serif);
+      font-size: 7.4cqh;
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1;
+      user-select: none;
+      text-shadow: 0 2px 18px rgba(58, 4, 15, 0.48);
+    }
+
+    .nx-hub-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .nx-hub-ring.r1 {
+      inset: -1.7cqh;
+      border: 1px dashed rgba(248, 223, 152, 0.36);
+      animation: nxSpin 34s linear infinite;
+    }
+
+    .nx-hub-ring.r2 {
+      inset: -3.2cqh;
+      border: 1px solid rgba(251, 113, 133, 0.24);
+      animation: nxBreathe 3.8s ease-in-out infinite;
+    }
+
+    @keyframes nxSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes nxBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.26; }
+      50% { transform: scale(1.06); opacity: 0.72; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nx-hub-ring {
+        animation: none !important;
+      }
+    }
+
+    /* =====================================================================
+       EXACT 16:9 STANDALONE PDF PRINT MODE (1920px x 1080px per slide)
+       ===================================================================== */
+    @page {
+      size: 1920px 1080px;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        width: 1920px !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #061030 !important;
+      }
+
+      .deck-controls,
+      .cover-seq-controls,
+      .cover-seq-stage,
+      .seq-progress-track,
+      #nexus-bg-canvas {
+        display: none !important;
+      }
+
+      .nx-hub-ring,
+      .nx-hub-live-dot {
+        animation: none !important;
+      }
+
+      .cover-plate.seq-active .cover-plate-img {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .deck-viewport {
+        display: block !important;
+        width: 1920px !important;
+        height: auto !important;
+        padding: 0 !important;
+      }
+
+      .deck-stage {
+        width: 1920px !important;
+        height: auto !important;
+        aspect-ratio: auto !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        container-type: normal !important;
+      }
+
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        width: 1920px !important;
+        height: 1080px !important;
+        container-type: size !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        overflow: hidden !important;
+      }
+
+      .slide:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+
+      .film-video {
+        display: none !important;
+      }
+
+      .film-print-cover {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <main class="deck-stage" id="deck-stage">
+
+      <!-- =================================================================
+           SLIDE 01 / 08 — COVER & COMMERCIAL THESIS
+           ================================================================= -->
+      <section class="slide active" id="slide-1" data-slide="1">
+        <header class="slide-header">
+          <div class="brand-lockup">
+            <img src="/PRS_logo_v2.jpeg?v=5" alt="Point Reyes Sound" />
+            <span class="brand-name">Point Reyes Sound, Inc.</span>
+            <span class="brand-sep">|</span>
+            <span class="section-tag">Investor Deck</span>
+          </div>
+          <span class="slide-num">01 / 06</span>
+        </header>
+
+        <div class="cover-grid">
+          <div>
+            <h1 class="cover-hero-title">Point Reyes Sound</h1>
+            <div class="cover-hero-sub">Electronic Design Automation at Scale</div>
+            <div class="cover-pill-row" style="margin-top:3.0cqh;">
+              <a class="pill-link" href="https://www.pointreyessound.com/preview" target="_blank" rel="noopener">Interactive Preview ↗</a>
+              <a class="pill-link secondary" href="https://www.pointreyessound.com/film" target="_blank" rel="noopener">Executive Film (0:58) ↗</a>
+            </div>
+          </div>
+
+          <div class="cover-right-col">
+            <div class="cover-plate" id="cover-plate">
+              <div class="cover-media-box">
+                <img class="cover-plate-img" src="/vertical_semiconductors.jpg" alt="Sub-2nm Semiconductor Kinetic Relaxation" />
+
+                <!-- Silent 5-Stage Visual Inset Sequence: Static p-Orbital -> Motion -> O(N^6) -> River -> O(N^3) Q-BECK -->
+                <div class="cover-seq-stage" id="cover-seq-stage" aria-hidden="true">
+                  <div id="qboltz-3d-container" class="state-orbital" tabindex="0" role="button" title="Click to advance stage · Move cursor to perturb orbital" aria-label="Interactive 3D p-orbital and Q-BECK scaling sequence">
+                    <canvas id="qboltz-3d-canvas"></canvas>
+
+                    <div id="hero-latex-on6" class="hero-latex-overlay">
+                      <div class="hero-formula-math on6-math"><em>O</em>(<em>N</em><sup>6</sup>)</div>
+                      <div class="hero-latex-tag on6-tag">CONVENTIONAL SCALING</div>
+                    </div>
+
+                    <video id="river-electrons-video" muted playsinline loop preload="metadata">
+                      <source src="/river_of_electrons.mp4" type="video/mp4" />
+                    </video>
+
+                    <div id="hero-latex-on3" class="hero-latex-overlay">
+                      <div class="hero-formula-math on3-math"><em>O</em>(<em>N</em><sup>3</sup>)</div>
+                      <div class="hero-latex-tag on3-tag">POINT REYES SOUND · Q-BECK</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="seq-progress-track" aria-hidden="true">
+                  <div class="seq-progress-fill" id="seq-progress-fill"></div>
+                </div>
+              </div>
+
+              <div class="cover-plate-cap">
+                <span id="cover-plate-caption">Sub-2nm Kinetic Relaxation</span>
+                <span style="color:var(--gold);">U.S. Prov. Patent 64/033,274</span>
+              </div>
+            </div>
+
+            <div class="cover-seq-controls" id="cover-seq-controls">
+              <button class="seq-play-btn" id="btn-play-seq" type="button" aria-label="Play orbital scaling sequence" title="Play visual sequence (Space)">
+                <svg id="seq-play-icon" viewBox="0 0 24 24" style="margin-left:2px;">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
+              <div class="seq-step-dots" id="seq-step-dots" role="group" aria-label="Sequence stages">
+                <button type="button" class="seq-step-dot active" data-seq-step="0" title="1. Static p-Orbital" aria-label="Stage 1: Static p-Orbital"></button>
+                <button type="button" class="seq-step-dot" data-seq-step="1" title="2. Phase-Space Motion" aria-label="Stage 2: Phase-Space Motion"></button>
+                <button type="button" class="seq-step-dot" data-seq-step="2" title="3. O(N⁶) Conventional" aria-label="Stage 3: O(N^6) Conventional Scaling"></button>
+                <button type="button" class="seq-step-dot" data-seq-step="3" title="4. River of Electrons" aria-label="Stage 4: River of Electrons"></button>
+                <button type="button" class="seq-step-dot" data-seq-step="4" title="5. O(N³) Q-BECK" aria-label="Stage 5: O(N^3) Q-BECK Scaling"></button>
+              </div>
+              <button class="seq-mini-btn" id="btn-reset-seq" type="button" title="Stop and restore cover image" aria-label="Close sequence">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Point Reyes Sound, Inc. · 2261 Market St, Suite 72927, San Francisco, CA 94114</span>
+          <span>Confidential — Pre-Seed Financing · <a href="https://www.pointreyessound.com" target="_blank" rel="noopener">pointreyessound.com</a></span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 02 / 09 — EXECUTIVE FILM (Interactive Video -> Clickable PDF Poster)
+           ================================================================= -->
+      <section class="slide" id="slide-2" data-slide="2">
+        <header class="slide-header">
+          <div class="brand-lockup">
+            <img src="/PRS_logo_v2.jpeg?v=5" alt="Point Reyes Sound" />
+            <span class="brand-name">Point Reyes Sound, Inc.</span>
+            <span class="brand-sep">|</span>
+            <span class="section-tag">Executive Film</span>
+          </div>
+          <span class="slide-num">02 / 06</span>
+        </header>
+
+        <div class="slide-body" style="padding-top:1.4cqh;">
+          <div class="film-stage">
+            <video class="film-video" id="deck-film" controls playsinline preload="metadata" poster="/film_watch_poster.jpg">
+              <source src="/point_reyes_sound_complete_film.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+            <a class="film-print-cover" href="https://www.pointreyessound.com/film?autoplay=1" target="_blank" rel="noopener">
+              <img class="film-print-poster" src="/film_watch_poster.jpg" alt="Point Reyes Sound Executive Film" />
+              <div class="film-print-overlay">
+                <div class="film-play-badge">
+                  <svg viewBox="0 0 24 24" width="44" height="44" fill="#09194A" style="margin-left:5px;">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+                <div class="film-print-title">EXECUTIVE FILM · 0:58</div>
+                <div class="film-print-sub">Electronic Design Automation at Scale</div>
+                <div class="film-print-url">▶ Watch Online · https://www.pointreyessound.com/film ↗</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Point Reyes Sound, Inc. © 2026</span>
+          <span>Executive Film · <a href="https://www.pointreyessound.com/film" target="_blank" rel="noopener">pointreyessound.com/film ↗</a></span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 03 / 06 — THE $35B EDA MARKET & REVENUE NUMBERS
+           ================================================================= -->
+      <section class="slide" id="slide-3" data-slide="3">
+        <header class="slide-header">
+          <div class="brand-lockup">
+            <img src="/PRS_logo_v2.jpeg?v=5" alt="Point Reyes Sound" />
+            <span class="brand-name">Point Reyes Sound, Inc.</span>
+            <span class="brand-sep">|</span>
+            <span class="section-tag">Market &amp; EDA Revenue</span>
+          </div>
+          <span class="slide-num">03 / 06</span>
+        </header>
+
+        <div class="slide-headline-block centered" style="margin:1.4cqh 0 1.6cqh;">
+          <h2 class="slide-title">The $35B EDA Market</h2>
+        </div>
+
+        <div class="slide-body" style="gap:1.8cqh; justify-content:space-between;">
+          <!-- Centered Hero Semiconductors Centerpiece (Click -> Live Gate-Oxide Vacancy Demo) -->
+          <div class="semi-hero-wrap">
+            <a
+              class="card gold-rim semi-hero-card"
+              id="semi-demo-link"
+              href="https://www.pointreyessound.com/demo"
+              target="_blank"
+              rel="noopener"
+              title="Open interactive α-SiO₂ gate-oxide vacancy demo"
+              aria-label="Semiconductors — Open live SiO2 gate-oxide vacancy demo"
+            >
+              <div class="semi-hero-header">
+                <div class="card-title" style="font-size:3.0cqh; color:var(--gold);">Semiconductors</div>
+                <span class="semi-hero-cta">LIVE SiO₂ VACANCY DEMO ↗</span>
+              </div>
+              <img src="/vertical_semiconductors.jpg" alt="Semiconductors — Gate-Oxide Vacancy Demo" />
+            </a>
+          </div>
+
+          <!-- Large, Commanding Revenue & Market-Share Number Tiles Right Underneath Picture -->
+          <div class="grid-4" style="flex:0.68;">
+            <div class="card gold-rim" style="padding:1.6cqh 1.2cqw; text-align:center; gap:0.6cqh; align-items:center; justify-content:center;">
+              <div style="font-family:var(--font-serif); font-size:4.4cqh; font-weight:700; color:var(--gold); line-height:1.02;">$250K–$500K</div>
+              <div class="metric-label" style="font-size:1.25cqh; margin-top:0.2cqh;">Paid Chipmaker JDA (Mo 1–12)</div>
+            </div>
+
+            <div class="card" style="padding:1.6cqh 1.2cqw; text-align:center; gap:0.6cqh; align-items:center; justify-content:center;">
+              <div style="font-family:var(--font-serif); font-size:4.4cqh; font-weight:700; color:var(--champagne); line-height:1.02;">$1.5M ARR</div>
+              <div class="metric-label" style="font-size:1.25cqh; margin-top:0.2cqh;">Foundry Pilots (Mo 24)</div>
+            </div>
+
+            <div class="card gold-rim" style="padding:1.6cqh 1.2cqw; text-align:center; gap:0.6cqh; align-items:center; justify-content:center;">
+              <div style="font-family:var(--font-serif); font-size:4.4cqh; font-weight:700; color:var(--gold); line-height:1.02;">0.04% · $15M</div>
+              <div class="metric-label" style="font-size:1.25cqh; margin-top:0.2cqh;">of $35B EDA Market by 2028</div>
+            </div>
+
+            <div class="card" style="padding:1.6cqh 1.2cqw; text-align:center; gap:0.6cqh; align-items:center; justify-content:center;">
+              <div style="font-family:var(--font-serif); font-size:4.4cqh; font-weight:700; color:var(--ice); line-height:1.02;">85%+</div>
+              <div class="metric-label" style="font-size:1.25cqh; margin-top:0.2cqh;">Software Margin · 1–3% → $350M+</div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:1.05cqh 1.8cqw; flex-direction:row; justify-content:space-between; align-items:center;">
+            <span style="font-family:var(--font-mono); font-size:1.15cqh; color:var(--mist);">
+              COMPS: <strong style="color:#fff;">Synopsys · Cadence · Ansys ($35B) · Siemens EDA · Schrödinger</strong>
+            </span>
+            <span style="font-family:var(--font-mono); font-size:1.15cqh; color:var(--gold);">
+              $150K–$300K SEAT-CLUSTER · $2M–$5M FAB SITE LICENSE
+            </span>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Point Reyes Sound, Inc. © 2026</span>
+          <span>Electronic Design Automation · Pure-Software Economics</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 04 / 06 — CRYSTALLINE HEXAGONAL LATTICE (CENTERED ON RED PHI)
+           ================================================================= -->
+      <section class="slide slide-nexus" id="slide-4" data-slide="4" aria-label="Crystal Lattice">
+        <canvas id="nexus-bg-canvas" aria-hidden="true"></canvas>
+        <span class="nexus-corner-num">04 / 06</span>
+
+        <div class="nexus-stage" id="nexus-stage">
+          <svg class="nexus-svg" id="nexus-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="nxGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#F8DF98" stop-opacity="0.62" />
+                <stop offset="50%" stop-color="#FFF5CC" stop-opacity="0.96" />
+                <stop offset="100%" stop-color="#F8DF98" stop-opacity="0.78" />
+              </linearGradient>
+              <linearGradient id="nxIceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.62" />
+                <stop offset="50%" stop-color="#E0F2FE" stop-opacity="0.96" />
+                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.80" />
+              </linearGradient>
+              <marker id="nxArrowGold" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#F8DF98" opacity="0.92" />
+              </marker>
+              <marker id="nxArrowIce" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#93C5FD" opacity="0.94" />
+              </marker>
+              <marker id="nxArrowRose" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#FDA4AF" opacity="0.94" />
+              </marker>
+            </defs>
+
+            <polygon points="150,515 555,95 1365,95 1770,515 1365,935 555,935" fill="none" stroke="rgba(248,223,152,0.055)" stroke-width="1" />
+            <polygon points="600,515 772,330 1148,330 1320,515 1148,700 772,700" fill="none" stroke="rgba(125,211,252,0.095)" stroke-width="1" stroke-dasharray="5 9" />
+            <circle cx="960" cy="515" r="264" fill="none" stroke="rgba(251,113,133,0.065)" stroke-width="1" />
+
+            <g id="nexus-edges-layer"></g>
+          </svg>
+
+          <a class="nx-node patent" data-nx-id="pat-qbe" href="https://arxiv.org/abs/2608.14979" target="_blank" rel="noopener" style="left:13.54%; top:47.69%;" title="QBE · US 64/033,274">
+            <span class="nx-orb"><span class="nx-index">P1</span></span>
+            <span class="nx-label">QBE</span>
+            <span class="nx-sub">US 64/033,274</span>
+          </a>
+
+          <a class="nx-node patent" data-nx-id="pat-qbeck" href="https://arxiv.org/abs/2611.17245" target="_blank" rel="noopener" style="left:30.47%; top:13.43%;" title="Q-BECK · IN 202634135090">
+            <span class="nx-orb"><span class="nx-index">P2</span></span>
+            <span class="nx-label">Q-BECK</span>
+            <span class="nx-sub">IN 202634135090</span>
+          </a>
+
+          <a class="nx-node patent" data-nx-id="pat-kqbe" href="https://arxiv.org/abs/2612.03652" target="_blank" rel="noopener" style="left:69.53%; top:13.43%;" title="k-QBE · IN 202634144024">
+            <span class="nx-orb"><span class="nx-index">P3</span></span>
+            <span class="nx-label">k-QBE</span>
+            <span class="nx-sub">IN 202634144024</span>
+          </a>
+
+          <a class="nx-node patent" data-nx-id="pat-qkeda" href="https://doi.org/10.26434/chemrxiv.15013526/v1" target="_blank" rel="noopener" style="left:86.46%; top:47.69%;" title="Q-KEDA · IN 202634144016">
+            <span class="nx-orb"><span class="nx-index">P4</span></span>
+            <span class="nx-label">Q-KEDA</span>
+            <span class="nx-sub">IN 202634144016</span>
+          </a>
+
+          <button type="button" class="nx-node patent" data-nx-id="pat-tbdr" style="left:69.53%; top:78.24%;" title="RNS-TBDR · IN 202631145253">
+            <span class="nx-orb"><span class="nx-index">P5</span></span>
+            <span class="nx-label">RNS-TBDR</span>
+            <span class="nx-sub">IN 202631145253</span>
+          </button>
+
+          <button type="button" class="nx-node patent" data-nx-id="pat-ptok" style="left:30.47%; top:78.24%;" title="P-Tok · Pending">
+            <span class="nx-orb"><span class="nx-index">P6</span></span>
+            <span class="nx-label">P-Tok</span>
+            <span class="nx-sub">Pending</span>
+          </button>
+
+          <a class="nx-node preprint" data-nx-id="pre-qbescf" href="https://arxiv.org/abs/2608.14979" target="_blank" rel="noopener" style="left:31.25%; top:47.69%;" title="QBE-SCF · arXiv:2608.14979">
+            <span class="nx-orb"><span class="nx-index">01</span></span>
+            <span class="nx-label">QBE-SCF</span>
+            <span class="nx-sub">arXiv:2608.14979</span>
+          </a>
+
+          <a class="nx-node preprint" data-nx-id="pre-qbeck" href="https://arxiv.org/abs/2611.17245" target="_blank" rel="noopener" style="left:40.21%; top:30.56%;" title="Q-BECK · arXiv:2611.17245">
+            <span class="nx-orb"><span class="nx-index">02</span></span>
+            <span class="nx-label">Q-BECK</span>
+            <span class="nx-sub">arXiv:2611.17245</span>
+          </a>
+
+          <a class="nx-node preprint" data-nx-id="pre-kqbe" href="https://arxiv.org/abs/2612.03652" target="_blank" rel="noopener" style="left:59.79%; top:30.56%;" title="k-QBE · arXiv:2612.03652">
+            <span class="nx-orb"><span class="nx-index">03</span></span>
+            <span class="nx-label">k-QBE</span>
+            <span class="nx-sub">arXiv:2612.03652</span>
+          </a>
+
+          <a class="nx-node preprint" data-nx-id="pre-qkeda" href="https://doi.org/10.26434/chemrxiv.15013526/v1" target="_blank" rel="noopener" style="left:68.75%; top:47.69%;" title="Q-KEDA · 10.26434/chemrxiv.15013526/v1">
+            <span class="nx-orb"><span class="nx-index">04</span></span>
+            <span class="nx-label">Q-KEDA</span>
+            <span class="nx-sub">ChemRxiv v1</span>
+          </a>
+
+          <a class="nx-node phi-center" data-nx-id="api-hub" href="https://api.pointreyessound.com/docs" target="_blank" rel="noopener" style="left:50.00%; top:47.69%;" aria-label="Point Reyes Sound Phi">
+            <span class="nx-phi-core">
+              <span class="nx-hub-ring r1"></span>
+              <span class="nx-hub-ring r2"></span>
+              <span class="nx-phi-glyph">&#934;</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 05 / 06 — LEADERSHIP & SCIENTIFIC ADVISORY BOARD (PORTRAITS + INSTITUTIONS ONLY)
+           ================================================================= -->
+      <section class="slide" id="slide-5" data-slide="5">
+        <header class="slide-header">
+          <div class="brand-lockup">
+            <img src="/PRS_logo_v2.jpeg?v=5" alt="Point Reyes Sound" />
+            <span class="brand-name">Point Reyes Sound, Inc.</span>
+            <span class="brand-sep">|</span>
+            <span class="section-tag">Leadership &amp; Advisors</span>
+          </div>
+          <span class="slide-num">05 / 06</span>
+        </header>
+
+        <div class="slide-headline-block centered" style="margin:1.6cqh 0 2.0cqh;">
+          <h2 class="slide-title">Leadership &amp; Scientific Advisory Board</h2>
+        </div>
+
+        <div class="slide-body" style="gap:1.6cqh; justify-content:space-between;">
+          <!-- Tier 1: Founder & CEO Centered at Top -->
+          <div class="card gold-rim" style="align-items:center; justify-content:center; text-align:center; gap:1.1cqh; padding:2.0cqh 2.2cqw;">
+            <img src="/deck_assets/romit_circle.png" alt="Romit Chakraborty, Ph.D." style="width:17.5cqh; height:17.5cqh; border-radius:50%; object-fit:cover; border:2.5px solid var(--gold); box-shadow:0 12px 34px rgba(0,0,0,0.55);" />
+            <div>
+              <div class="card-eyebrow" style="margin-bottom:0.25cqh;">Founder &amp; CEO</div>
+              <div style="font-family:var(--font-serif); font-size:3.5cqh; font-weight:600; color:#FFFFFF; line-height:1.05;">
+                Romit Chakraborty, Ph.D.
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65cqw; margin-top:0.2cqh;">
+              <span style="padding:0.5cqh 1.0cqw; border-radius:999px; border:1px solid var(--rule-gold); background:rgba(248,223,152,0.12); font-family:var(--font-serif); font-size:1.85cqh; color:var(--gold);">PsiQuantum</span>
+              <span style="padding:0.5cqh 1.0cqw; border-radius:999px; border:1px solid var(--rule); background:rgba(167,189,242,0.08); font-family:var(--font-serif); font-size:1.85cqh; color:#FFFFFF;">UC Berkeley</span>
+              <span style="padding:0.5cqh 1.0cqw; border-radius:999px; border:1px solid var(--rule); background:rgba(167,189,242,0.08); font-family:var(--font-serif); font-size:1.85cqh; color:#FFFFFF;">University of Chicago</span>
+              <span style="padding:0.5cqh 1.0cqw; border-radius:999px; border:1px solid var(--rule); background:rgba(167,189,242,0.08); font-family:var(--font-serif); font-size:1.85cqh; color:var(--mist);">Q-Chem</span>
+              <span style="padding:0.5cqh 1.0cqw; border-radius:999px; border:1px solid var(--rule); background:rgba(167,189,242,0.08); font-family:var(--font-serif); font-size:1.85cqh; color:var(--mist);">Alchemist Chicago</span>
+            </div>
+          </div>
+
+          <!-- Tier 2: Scientific Advisory Board Centered Side-by-Side Below -->
+          <div class="grid-2" style="flex:1; gap:2.0cqw;">
+            <div class="card" style="flex-direction:row; align-items:center; justify-content:center; gap:2.0cqw; padding:1.8cqh 2.2cqw;">
+              <img src="/deck_assets/mazziotti_circle.png" alt="David Mazziotti, Ph.D." style="width:14.5cqh; height:14.5cqh; border-radius:50%; object-fit:cover; border:2px solid var(--ice); box-shadow:0 10px 28px rgba(0,0,0,0.50); flex-shrink:0;" />
+              <div style="text-align:left;">
+                <div class="card-eyebrow" style="margin-bottom:0.35cqh; color:var(--ice);">Scientific Advisory Board</div>
+                <div style="font-family:var(--font-serif); font-size:3.1cqh; font-weight:600; color:#FFFFFF; line-height:1.08;">
+                  David Mazziotti, Ph.D.
+                </div>
+                <div style="margin-top:0.9cqh;">
+                  <span style="display:inline-block; padding:0.45cqh 1.05cqw; border-radius:999px; border:1px solid var(--rule-gold); background:rgba(248,223,152,0.10); font-family:var(--font-serif); font-size:1.85cqh; color:var(--gold);">University of Chicago</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="flex-direction:row; align-items:center; justify-content:center; gap:2.0cqw; padding:1.8cqh 2.2cqw;">
+              <img src="/deck_assets/schuster_circle.png" alt="David Schuster, Ph.D." style="width:14.5cqh; height:14.5cqh; border-radius:50%; object-fit:cover; border:2px solid var(--ice); box-shadow:0 10px 28px rgba(0,0,0,0.50); flex-shrink:0;" />
+              <div style="text-align:left;">
+                <div class="card-eyebrow" style="margin-bottom:0.35cqh; color:var(--ice);">Scientific Advisory Board</div>
+                <div style="font-family:var(--font-serif); font-size:3.1cqh; font-weight:600; color:#FFFFFF; line-height:1.08;">
+                  David Schuster, Ph.D.
+                </div>
+                <div style="margin-top:0.9cqh;">
+                  <span style="display:inline-block; padding:0.45cqh 1.05cqw; border-radius:999px; border:1px solid var(--rule-gold); background:rgba(248,223,152,0.10); font-family:var(--font-serif); font-size:1.85cqh; color:var(--gold);">Stanford University</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pure Institutional Name Recognition Strip -->
+          <div class="card" style="padding:1.15cqh 2.2cqw; flex-direction:row; justify-content:space-between; align-items:center;">
+            <span style="font-family:var(--font-serif); font-size:2.0cqh; color:#FFFFFF; letter-spacing:0.02em;">
+              PsiQuantum &nbsp;·&nbsp; UC Berkeley &nbsp;·&nbsp; University of Chicago &nbsp;·&nbsp; Stanford University &nbsp;·&nbsp; Q-Chem &nbsp;·&nbsp; Alchemist Chicago &nbsp;·&nbsp; AWS &nbsp;·&nbsp; <em>J. Chem. Phys.</em>
+            </span>
+            <a href="https://www.rchakraborty.dev/cv.pdf" target="_blank" style="font-family:var(--font-mono); font-size:1.15cqh; color:var(--gold); text-decoration:none; white-space:nowrap;">Founder CV ↗</a>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Point Reyes Sound, Inc. © 2026</span>
+          <span>Team · Scientific &amp; Commercial Execution</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 06 / 06 — PRE-SEED FINANCING & DESIGN PARTNERSHIP ASK
+           ================================================================= -->
+      <section class="slide" id="slide-6" data-slide="6">
+        <header class="slide-header">
+          <div class="brand-lockup">
+            <img src="/PRS_logo_v2.jpeg?v=5" alt="Point Reyes Sound" />
+            <span class="brand-name">Point Reyes Sound, Inc.</span>
+            <span class="brand-sep">|</span>
+            <span class="section-tag">Pre-Seed Financing</span>
+          </div>
+          <span class="slide-num">06 / 06</span>
+        </header>
+
+        <div class="slide-headline-block centered" style="margin:1.3cqh 0 1.3cqh;">
+          <h2 class="slide-title">Pre-Seed Financing</h2>
+          <div class="slide-sub">$2.0M on $16.0M Post-Money Cap &nbsp;·&nbsp; 12.5% Equity &nbsp;·&nbsp; 24-Month Runway (+$75K Federal Grant)</div>
+        </div>
+
+        <div class="slide-body" style="gap:1.5cqh;">
+          <div class="grid-3">
+            <div class="card gold-rim" style="padding:1.3cqh 1.4cqw; text-align:center;">
+              <div class="metric-big">$2.0M</div>
+              <div class="metric-label">Pre-Seed Round ($16.0M Post Cap)</div>
+            </div>
+            <div class="card" style="padding:1.3cqh 1.4cqw; text-align:center;">
+              <div class="metric-big champagne">$1.5M</div>
+              <div class="metric-label">Target Foundry Pilot ARR (24 Mo)</div>
+            </div>
+            <div class="card" style="padding:1.3cqh 1.4cqw; text-align:center;">
+              <div class="metric-big ice">$15M</div>
+              <div class="metric-label">Target Enterprise EDA ARR (2028)</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="flex:1;">
+            <!-- Capital Allocation Donut -->
+            <div class="card" style="justify-content:space-between;">
+              <div class="card-eyebrow" style="margin-bottom:0;">Capital Allocation ($2,000,000 · 24 Months)</div>
+              <div style="display:flex; align-items:center; gap:2.0cqw; flex:1;">
+                <div style="width:19cqh; height:19cqh; position:relative; flex-shrink:0;">
+                  <svg viewBox="0 0 42 42" style="width:100%; height:100%; transform:rotate(-90deg);">
+                    <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#18327A" stroke-width="6.2"></circle>
+                    <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#F8DF98" stroke-width="6.2" stroke-dasharray="53 47" stroke-dashoffset="0"></circle>
+                    <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#A7BDF2" stroke-width="6.2" stroke-dasharray="27 73" stroke-dashoffset="-53"></circle>
+                    <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#FFF5CC" stroke-width="6.2" stroke-dasharray="20 80" stroke-dashoffset="-80"></circle>
+                  </svg>
+                  <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                    <span style="font-family:var(--font-serif); font-size:2.6cqh; font-weight:700; color:#fff;">$2.0M</span>
+                    <span style="font-family:var(--font-mono); font-size:0.95cqh; color:var(--ice);">24 MO</span>
+                  </div>
+                </div>
+                <div style="flex:1; display:flex; flex-direction:column; gap:1.1cqh;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; padding:0.9cqh 1.0cqw; border-radius:7px; background:rgba(248,223,152,0.10); border-left:3.5px solid #F8DF98;">
+                    <span style="font-size:1.45cqh; color:#F8DF98; font-weight:600;">Compiler &amp; Solver Kernel Team</span>
+                    <strong style="font-family:var(--font-mono); font-size:1.25cqh; color:#fff;">$1,060K (53%)</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; padding:0.9cqh 1.0cqw; border-radius:7px; background:rgba(167,189,242,0.10); border-left:3.5px solid #A7BDF2;">
+                    <span style="font-size:1.45cqh; color:#A7BDF2; font-weight:600;">Productionize Core EDA Solvers</span>
+                    <strong style="font-family:var(--font-mono); font-size:1.25cqh; color:#fff;">$540K (27%)</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; padding:0.9cqh 1.0cqw; border-radius:7px; background:rgba(255,245,204,0.08); border-left:3.5px solid #FFF5CC;">
+                    <span style="font-size:1.45cqh; color:#FFF5CC; font-weight:600;">Chipmaker Pilot Compute &amp; Infra</span>
+                    <strong style="font-family:var(--font-mono); font-size:1.25cqh; color:#fff;">$400K (20%)</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Funded Milestones & Direct Contact -->
+            <div class="card gold-rim" style="justify-content:space-between; gap:1.4cqh;">
+              <div class="card-eyebrow" style="margin-bottom:0;">What This Round Unlocks</div>
+              <div style="flex:1; display:flex; flex-direction:column; gap:1.2cqh;">
+                <div style="flex:1; display:flex; align-items:center; gap:1.3cqw; padding:0 1.5cqw; border-radius:9px; background:rgba(248,223,152,0.09); border-left:4px solid var(--gold);">
+                  <span style="width:0.75cqh; height:0.75cqh; border-radius:50%; background:var(--gold); flex-shrink:0;"></span>
+                  <strong style="font-family:var(--font-serif); font-size:2.65cqh; font-weight:700; color:#FFFFFF; line-height:1.15;">Production Q-BOLTZ EDA SDK</strong>
+                </div>
+                <div style="flex:1; display:flex; align-items:center; gap:1.3cqw; padding:0 1.5cqw; border-radius:9px; background:rgba(248,223,152,0.09); border-left:4px solid var(--gold);">
+                  <span style="width:0.75cqh; height:0.75cqh; border-radius:50%; background:var(--gold); flex-shrink:0;"></span>
+                  <strong style="font-family:var(--font-serif); font-size:2.65cqh; font-weight:700; color:#FFFFFF; line-height:1.15;">Flagship Chipmaker Design Partnership</strong>
+                </div>
+                <div style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:1.3cqw; padding:0 1.5cqw; border-radius:9px; background:rgba(248,223,152,0.12); border-left:4px solid var(--gold);">
+                  <div style="display:flex; align-items:center; gap:1.3cqw;">
+                    <span style="width:0.75cqh; height:0.75cqh; border-radius:50%; background:var(--gold); flex-shrink:0;"></span>
+                    <strong style="font-family:var(--font-serif); font-size:2.65cqh; font-weight:700; color:#FFFFFF; line-height:1.15;">Series A Inflection</strong>
+                  </div>
+                  <strong style="font-family:var(--font-serif); font-size:2.65cqh; font-weight:700; color:var(--gold); white-space:nowrap;">$1.5M ARR</strong>
+                </div>
+              </div>
+              <div style="border-top:1px solid var(--rule-gold); padding-top:1.1cqh; display:flex; justify-content:space-between; align-items:center;">
+                <div style="font-family:var(--font-mono); font-size:1.2cqh; color:var(--gold);">
+                  <a href="mailto:romit@pointreyessound.com" style="color:var(--gold); text-decoration:none;">romit@pointreyessound.com</a>
+                </div>
+                <div style="font-family:var(--font-mono); font-size:1.12cqh; color:var(--mist);">
+                  <a href="https://www.pointreyessound.com/preview" target="_blank" style="color:var(--mist); text-decoration:none;">Preview ↗</a> &nbsp;·&nbsp;
+                  <a href="https://www.pointreyessound.com/film" target="_blank" style="color:var(--mist); text-decoration:none;">Film ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Point Reyes Sound, Inc. © 2026 · Pure-Software Equity (Zero Debt)</span>
+          <span><a href="mailto:directors@pointreyessound.com">directors@pointreyessound.com</a> · <a href="https://www.pointreyessound.com" target="_blank" rel="noopener">pointreyessound.com</a></span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Clean Floating Presentation Controls (Automatically Hidden in PDF Print) -->
+  <nav class="deck-controls" aria-label="Deck Navigation">
+    <button class="ctrl-btn" id="btn-prev" type="button" aria-label="Previous Slide">← Prev</button>
+    <div class="ctrl-dots" id="ctrl-dots"></div>
+    <span class="ctrl-counter" id="ctrl-counter">01 / 06</span>
+    <button class="ctrl-btn" id="btn-next" type="button" aria-label="Next Slide">Next →</button>
+    <button class="ctrl-btn" id="btn-fullscreen" type="button" aria-label="Toggle Fullscreen" title="Toggle Fullscreen (F)">⛶ Fullscreen</button>
+    <a class="ctrl-btn primary" href="/Point_Reyes_Sound_Deck.pdf" download="Point_Reyes_Sound_Deck.pdf">Download PDF ↓</a>
+  </nav>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const dotsWrap = document.getElementById("ctrl-dots");
+      const counter = document.getElementById("ctrl-counter");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnFs = document.getElementById("btn-fullscreen");
+      const controls = document.querySelector(".deck-controls");
+      let current = 0;
+      let wakeTimer = null;
+
+      function wakeControls() {
+        if (!controls) return;
+        controls.classList.add("is-awake");
+        clearTimeout(wakeTimer);
+        wakeTimer = setTimeout(() => controls.classList.remove("is-awake"), 2400);
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      function syncFullscreenBtn() {
+        if (!btnFs) return;
+        btnFs.textContent = document.fullscreenElement ? "✕ Exit Fullscreen" : "⛶ Fullscreen";
+      }
+
+      document.addEventListener("fullscreenchange", syncFullscreenBtn);
+      window.addEventListener("mousemove", wakeControls, { passive: true });
+      wakeControls();
+
+      slides.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "ctrl-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Go to slide ${idx + 1}`);
+        dot.addEventListener("click", () => goTo(idx));
+        dotsWrap.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsWrap.querySelectorAll(".ctrl-dot"));
+
+      function goTo(idx) {
+        const filmEl = document.getElementById("deck-film");
+        if (filmEl && idx !== 1 && !filmEl.paused) filmEl.pause();
+        if (idx !== 0 && typeof stopOrbitalSequence === "function") {
+          stopOrbitalSequence(true);
+        }
+        current = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach((s, i) => s.classList.toggle("active", i === current));
+        dots.forEach((d, i) => d.classList.toggle("active", i === current));
+        counter.textContent = `${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+        if (current === 3 && typeof triggerNexusEntrance === "function") {
+          triggerNexusEntrance();
+        }
+        wakeControls();
+      }
+
+      btnPrev.addEventListener("click", () => goTo(current - 1));
+      btnNext.addEventListener("click", () => goTo(current + 1));
+      if (btnFs) btnFs.addEventListener("click", toggleFullscreen);
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && current === 0 && seqOpen) {
+          e.preventDefault();
+          stopOrbitalSequence(true);
+          return;
+        }
+        if (e.key === " " && current === 0 && seqOpen) {
+          e.preventDefault();
+          toggleOrbitalSequence();
+          return;
+        }
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === "Home") {
+          goTo(0);
+        } else if (e.key === "End") {
+          goTo(slides.length - 1);
+        } else if (e.key === "f" || e.key === "F") {
+          if (!e.metaKey && !e.ctrlKey && !e.altKey) {
+            e.preventDefault();
+            toggleFullscreen();
+          }
+        }
+      });
+
+      // =====================================================================
+      // SLIDE 1 SILENT 5-STAGE VISUAL INSET SEQUENCE (FROM a16z DECK, Q-BECK)
+      // 0: Static p-Orbital  (0.0s - 3.5s)
+      // 1: Moving p-Orbital  (3.5s - 9.0s)
+      // 2: O(N^6) Scaling    (9.0s - 13.0s)
+      // 3: River of Electrons (13.0s - 18.0s)
+      // 4: O(N^3) Q-BECK     (18.0s - 22.5s) -> auto-advance to Slide 02 / 06
+      // =====================================================================
+      const SEQ_STAGES = [
+        { start: 0.0,  end: 3.5,  cls: "state-orbital", label: "1 / 5 · Static p-Orbital",       seeking: false },
+        { start: 3.5,  end: 9.0,  cls: "state-motion",  label: "2 / 5 · Phase-Space Motion",     seeking: true  },
+        { start: 9.0,  end: 13.0, cls: "state-on6",     label: "3 / 5 · Conventional O(N⁶)",     seeking: false },
+        { start: 13.0, end: 18.0, cls: "state-river",   label: "4 / 5 · Fluid in Motion",        seeking: false },
+        { start: 18.0, end: 22.5, cls: "state-on3",     label: "5 / 5 · Q-BECK O(N³) Scaling",   seeking: false }
+      ];
+      const SEQ_TOTAL = 22.5;
+      const DEFAULT_CAPTION = "Sub-2nm Kinetic Relaxation";
+
+      const coverPlate = document.getElementById("cover-plate");
+      const seqStageEl = document.getElementById("cover-seq-stage");
+      const seqControls = document.getElementById("cover-seq-controls");
+      const btnPlaySeq = document.getElementById("btn-play-seq");
+      const seqPlayIcon = document.getElementById("seq-play-icon");
+      const seqPlayLabel = document.getElementById("seq-play-label");
+      const btnResetSeq = document.getElementById("btn-reset-seq");
+      const seqStepDots = Array.from(document.querySelectorAll("[data-seq-step]"));
+      const seqProgressFill = document.getElementById("seq-progress-fill");
+      const coverCaption = document.getElementById("cover-plate-caption");
+      const circleContainer = document.getElementById("qboltz-3d-container");
+      const riverVideo = document.getElementById("river-electrons-video");
+
+      let seqOpen = false;
+      let seqPlaying = false;
+      let seqElapsed = 0;
+      let seqStageIdx = -1;
+      let seqLastTick = 0;
+      let seqRafId = null;
+      let seqSeeking = false;
+      let orbital3D = null;
+
+      if (riverVideo) {
+        riverVideo.muted = true;
+        riverVideo.defaultMuted = true;
+        riverVideo.volume = 0;
+        riverVideo.addEventListener("volumechange", () => {
+          if (!riverVideo.muted || riverVideo.volume !== 0) {
+            riverVideo.muted = true;
+            riverVideo.volume = 0;
+          }
+        });
+      }
+
+      function syncPlayIcon() {
+        if (!seqPlayIcon || !btnPlaySeq) return;
+        if (seqPlaying) {
+          seqPlayIcon.style.marginLeft = "0";
+          seqPlayIcon.innerHTML = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+          btnPlaySeq.setAttribute("aria-label", "Pause visual sequence");
+        } else {
+          seqPlayIcon.style.marginLeft = "2px";
+          seqPlayIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+          btnPlaySeq.setAttribute("aria-label", seqOpen ? "Resume visual sequence" : "Play orbital scaling sequence");
+        }
+      }
+
+      function applySeqStage(idx) {
+        if (!circleContainer) return;
+        const clamped = Math.max(0, Math.min(SEQ_STAGES.length - 1, idx));
+        const st = SEQ_STAGES[clamped];
+        seqStageIdx = clamped;
+        seqSeeking = st.seeking;
+
+        circleContainer.classList.remove("state-orbital", "state-motion", "state-on6", "state-river", "state-on3");
+        circleContainer.classList.add(st.cls);
+
+        seqStepDots.forEach((d, i) => d.classList.toggle("active", i === clamped));
+        if (coverCaption) coverCaption.textContent = st.label;
+        if (seqPlayLabel) seqPlayLabel.textContent = seqPlaying ? st.label : `Paused · ${st.label}`;
+
+        if (riverVideo) {
+          if (clamped === 3) {
+            riverVideo.muted = true;
+            riverVideo.volume = 0;
+            riverVideo.currentTime = Math.max(0, seqElapsed - st.start);
+            if (seqPlaying) riverVideo.play().catch(() => {});
+          } else if (!riverVideo.paused) {
+            riverVideo.pause();
+          }
+        }
+      }
+
+      function tickSequence(now) {
+        if (!seqPlaying) return;
+        const dt = Math.min((now - seqLastTick) / 1000, 0.1);
+        seqLastTick = now;
+        seqElapsed += dt;
+
+        if (seqProgressFill) {
+          seqProgressFill.style.width = `${Math.min(100, (seqElapsed / SEQ_TOTAL) * 100)}%`;
+        }
+
+        if (seqElapsed >= SEQ_TOTAL) {
+          stopOrbitalSequence(true);
+          goTo(1);
+          return;
+        }
+
+        const nextIdx = SEQ_STAGES.findIndex((s) => seqElapsed >= s.start && seqElapsed < s.end);
+        if (nextIdx !== -1 && nextIdx !== seqStageIdx) {
+          applySeqStage(nextIdx);
+        }
+
+        seqRafId = requestAnimationFrame(tickSequence);
+      }
+
+      function ensureOrbital3D() {
+        if (orbital3D) {
+          orbital3D.resize();
+          return;
+        }
+        const canvas = document.getElementById("qboltz-3d-canvas");
+        if (!canvas || !circleContainer || typeof THREE === "undefined") return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+        } catch (_) {
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 1000);
+        camera.position.set(0, 0.1, 8.2);
+
+        const resize = () => {
+          const size = Math.max(circleContainer.clientWidth || 320, 180);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(size, size, false);
+          camera.aspect = 1;
+          camera.updateProjectionMatrix();
+        };
+        resize();
+
+        // Physically-Based Scene Lighting (matching a16z deck)
+        scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+        keyLight.position.set(5, 8, 6);
+        scene.add(keyLight);
+        const blueFill = new THREE.PointLight(0x3b82f6, 1.6, 20);
+        blueFill.position.set(-4, 5, 4);
+        scene.add(blueFill);
+        const redRim = new THREE.PointLight(0xef4444, 1.6, 20);
+        redRim.position.set(4, -5, 3);
+        scene.add(redRim);
+
+        const pWaveGroup = new THREE.Group();
+        scene.add(pWaveGroup);
+
+        function createPWaveLobe(sign) {
+          const uSeg = 54, vSeg = 54;
+          const positions = [], uvs = [], indices = [];
+          for (let i = 0; i <= uSeg; i++) {
+            const u = (i / uSeg) * (Math.PI / 2);
+            const cosU = Math.cos(u), sinU = Math.sin(u);
+            for (let j = 0; j <= vSeg; j++) {
+              const v = (j / vSeg) * Math.PI * 2;
+              const y = sign * (2.45 * Math.pow(cosU, 1.35) + 0.04);
+              const rT = 1.32 * sinU * Math.pow(cosU, 0.62);
+              positions.push(rT * Math.cos(v), y, rT * Math.sin(v));
+              uvs.push(i / uSeg, j / vSeg);
+            }
+          }
+          for (let i = 0; i < uSeg; i++) {
+            for (let j = 0; j < vSeg; j++) {
+              const a = i * (vSeg + 1) + j;
+              const b = (i + 1) * (vSeg + 1) + j;
+              const c = (i + 1) * (vSeg + 1) + (j + 1);
+              const d = i * (vSeg + 1) + (j + 1);
+              indices.push(a, b, d, b, c, d);
+            }
+          }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+          geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+          geo.setIndex(indices);
+          geo.computeVertexNormals();
+          return geo;
+        }
+
+        // Top Lobe (+ Phase: Luminous Blue)
+        const topGeo = createPWaveLobe(1);
+        pWaveGroup.add(new THREE.Mesh(topGeo, new THREE.MeshStandardMaterial({
+          color: 0x2563eb, emissive: 0x1e40af, emissiveIntensity: 0.35,
+          roughness: 0.18, metalness: 0.15, transparent: true, opacity: 0.88, side: THREE.DoubleSide
+        })));
+        pWaveGroup.add(new THREE.Mesh(topGeo, new THREE.MeshBasicMaterial({
+          color: 0x93c5fd, wireframe: true, transparent: true, opacity: 0.35
+        })));
+
+        // Bottom Lobe (- Phase: Luminous Red)
+        const botGeo = createPWaveLobe(-1);
+        pWaveGroup.add(new THREE.Mesh(botGeo, new THREE.MeshStandardMaterial({
+          color: 0xdc2626, emissive: 0x991b1b, emissiveIntensity: 0.35,
+          roughness: 0.18, metalness: 0.15, transparent: true, opacity: 0.88, side: THREE.DoubleSide
+        })));
+        pWaveGroup.add(new THREE.Mesh(botGeo, new THREE.MeshBasicMaterial({
+          color: 0xfca5a5, wireframe: true, transparent: true, opacity: 0.35
+        })));
+
+        // Metallic Gold Nodal Plane Ring
+        const nodalRing = new THREE.Mesh(
+          new THREE.TorusGeometry(1.05, 0.028, 16, 80),
+          new THREE.MeshStandardMaterial({
+            color: 0xf59e0b, emissive: 0xb45309, emissiveIntensity: 0.4, roughness: 0.2, metalness: 0.85
+          })
+        );
+        nodalRing.rotation.x = Math.PI / 2;
+        pWaveGroup.add(nodalRing);
+
+        // Phase-Space Coherences & Wigner Ripples
+        const coherenceGroup = new THREE.Group();
+        pWaveGroup.add(coherenceGroup);
+
+        const wignerDisk = new THREE.Mesh(
+          new THREE.RingGeometry(0.3, 2.1, 48, 6),
+          new THREE.MeshBasicMaterial({
+            color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.35, side: THREE.DoubleSide
+          })
+        );
+        wignerDisk.rotation.x = Math.PI / 2;
+        coherenceGroup.add(wignerDisk);
+
+        const rippleRings = [];
+        for (let r = 0.6; r <= 1.9; r += 0.32) {
+          const ringMesh = new THREE.Mesh(
+            new THREE.TorusGeometry(r, 0.012, 8, 64),
+            new THREE.MeshBasicMaterial({
+              color: rippleRings.length % 2 === 0 ? 0x35ff82 : 0x64c8ff,
+              transparent: true, opacity: 0.5
+            })
+          );
+          ringMesh.rotation.x = Math.PI / 2;
+          coherenceGroup.add(ringMesh);
+          rippleRings.push(ringMesh);
+        }
+
+        // Off-Diagonal Double Helical Bridge
+        const pts1 = [], pts2 = [];
+        for (let i = 0; i <= 60; i++) {
+          const t = (i / 60) * 2 - 1;
+          const yPos = t * 2.2;
+          const rad = Math.cos(t * Math.PI * 0.45) * 0.95;
+          const ang = t * Math.PI * 4;
+          pts1.push(new THREE.Vector3(rad * Math.cos(ang), yPos, rad * Math.sin(ang)));
+          pts2.push(new THREE.Vector3(rad * Math.cos(ang + Math.PI), yPos, rad * Math.sin(ang + Math.PI)));
+        }
+        const strandMat = new THREE.LineBasicMaterial({ color: 0x35ff82, transparent: true, opacity: 0.48 });
+        const strand1 = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts1), strandMat);
+        const strand2 = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts2), strandMat);
+        coherenceGroup.add(strand1, strand2);
+
+        // Phase-Space Interference Particle Cloud
+        const wPos = new Float32Array(40 * 3);
+        for (let i = 0; i < wPos.length; i += 3) {
+          const rv = 0.5 + Math.random() * 1.5;
+          const tv = Math.random() * Math.PI * 2;
+          wPos[i] = rv * Math.cos(tv);
+          wPos[i + 1] = (Math.random() - 0.5) * 0.25;
+          wPos[i + 2] = rv * Math.sin(tv);
+        }
+        const wGeo = new THREE.BufferGeometry();
+        wGeo.setAttribute("position", new THREE.BufferAttribute(wPos, 3));
+        const wignerParticles = new THREE.Points(wGeo, new THREE.PointsMaterial({
+          color: 0x38bdf8, size: 0.08, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending
+        }));
+        coherenceGroup.add(wignerParticles);
+
+        const REST_X = 0.22, REST_Y = 0.38, REST_Z = 0.22;
+        pWaveGroup.rotation.set(REST_X, REST_Y, REST_Z);
+
+        let isHovered = false, hoverProgress = 0, animTime = 0, currentRotY = REST_Y;
+        let mouseX = 0, mouseY = 0, smoothX = 0, smoothY = 0;
+
+        circleContainer.addEventListener("pointermove", (e) => {
+          const rect = circleContainer.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+          isHovered = (nx * nx + ny * ny) <= 1.0;
+          mouseX = Math.max(-1, Math.min(1, nx));
+          mouseY = Math.max(-1, Math.min(1, ny));
+        });
+        circleContainer.addEventListener("pointerleave", () => { isHovered = false; });
+
+        window.addEventListener("resize", resize);
+        if (typeof ResizeObserver !== "undefined") {
+          new ResizeObserver(resize).observe(circleContainer);
+        }
+
+        let lastT = performance.now();
+        function renderLoop(now) {
+          requestAnimationFrame(renderLoop);
+          if (!seqOpen || current !== 0) {
+            lastT = now;
+            return;
+          }
+          const delta = Math.min((now - lastT) / 1000, 0.1);
+          lastT = now;
+
+          const active = isHovered || (seqPlaying && seqSeeking);
+          hoverProgress = active
+            ? Math.min(1, hoverProgress + delta * 5.2)
+            : Math.max(0, hoverProgress - delta * 2.8);
+
+          const targetZ = 8.2 - hoverProgress * 1.45;
+          camera.position.z += (targetZ - camera.position.z) * Math.min(1, delta * 4.5);
+          camera.position.x += (smoothX * 0.4 * hoverProgress - camera.position.x) * Math.min(1, delta * 4.0);
+          camera.position.y += (0.1 - smoothY * 0.3 * hoverProgress - camera.position.y) * Math.min(1, delta * 4.0);
+
+          if (hoverProgress > 0.001) {
+            animTime += delta * hoverProgress;
+            const tMx = (seqSeeking && !isHovered) ? Math.sin(animTime * 1.8) * 0.65 : mouseX;
+            const tMy = (seqSeeking && !isHovered) ? Math.cos(animTime * 2.2) * 0.45 : mouseY;
+            smoothX += (tMx - smoothX) * Math.min(1, delta * 6.5);
+            smoothY += (tMy - smoothY) * Math.min(1, delta * 6.5);
+
+            currentRotY += 2.2 * hoverProgress * delta;
+            pWaveGroup.rotation.x = REST_X + Math.sin(animTime * 2.8) * 0.28 * hoverProgress - smoothY * 0.75 * hoverProgress;
+            pWaveGroup.rotation.y = currentRotY + smoothX * 1.25 * hoverProgress;
+            pWaveGroup.rotation.z = REST_Z + Math.cos(animTime * 2.1) * 0.24 * hoverProgress + smoothX * 0.55 * hoverProgress;
+
+            const dist = Math.min(1, Math.hypot(smoothX, smoothY));
+            pWaveGroup.position.set(
+              (smoothX * 1.45 + Math.sin(animTime * 2.6) * 0.40) * hoverProgress,
+              (-smoothY * 1.25 + Math.cos(animTime * 2.9) * 0.34) * hoverProgress,
+              (Math.sin(animTime * 1.8) * 0.42 + (1 - dist) * 0.35) * hoverProgress
+            );
+
+            const pulse = 1 + Math.sin(animTime * 4.2) * 0.16 * hoverProgress;
+            wignerDisk.scale.set(pulse, pulse, pulse);
+            rippleRings.forEach((rm, i) => {
+              const s = 1 + Math.sin(animTime * 4.5 + i * 0.85) * 0.18 * hoverProgress;
+              rm.scale.set(s, s, s);
+            });
+            strand1.rotation.y = -animTime * 2.4;
+            strand2.rotation.y = -animTime * 2.4;
+            wignerParticles.rotation.y = animTime * 1.6;
+          } else {
+            smoothX = 0; smoothY = 0;
+            const nearY = Math.round((currentRotY - REST_Y) / (Math.PI * 2)) * (Math.PI * 2) + REST_Y;
+            currentRotY += (nearY - currentRotY) * Math.min(1, delta * 4.0);
+            pWaveGroup.rotation.x += (REST_X - pWaveGroup.rotation.x) * Math.min(1, delta * 4.0);
+            pWaveGroup.rotation.y = currentRotY;
+            pWaveGroup.rotation.z += (REST_Z - pWaveGroup.rotation.z) * Math.min(1, delta * 4.0);
+            pWaveGroup.position.multiplyScalar(Math.max(0, 1 - delta * 4.0));
+            wignerDisk.scale.set(1, 1, 1);
+            rippleRings.forEach((rm) => rm.scale.set(1, 1, 1));
+          }
+
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(renderLoop);
+        orbital3D = {
+          resize,
+          resetPose() {
+            hoverProgress = 0;
+            animTime = 0;
+            currentRotY = REST_Y;
+            pWaveGroup.rotation.set(REST_X, REST_Y, REST_Z);
+            pWaveGroup.position.set(0, 0, 0);
+            camera.position.set(0, 0.1, 8.2);
+            wignerDisk.scale.set(1, 1, 1);
+            rippleRings.forEach((rm) => rm.scale.set(1, 1, 1));
+            renderer.render(scene, camera);
+          }
+        };
+      }
+
+      function startOrbitalSequence(fromElapsed) {
+        if (!coverPlate || !seqControls) return;
+        seqOpen = true;
+        seqPlaying = true;
+        if (typeof fromElapsed === "number") seqElapsed = fromElapsed;
+        coverPlate.classList.add("seq-active");
+        if (seqStageEl) seqStageEl.setAttribute("aria-hidden", "false");
+        seqControls.classList.add("is-open");
+        ensureOrbital3D();
+        if (seqElapsed === 0 && orbital3D) orbital3D.resetPose();
+        const idx = SEQ_STAGES.findIndex((s) => seqElapsed >= s.start && seqElapsed < s.end);
+        applySeqStage(idx === -1 ? 0 : idx);
+        syncPlayIcon();
+        seqLastTick = performance.now();
+        cancelAnimationFrame(seqRafId);
+        seqRafId = requestAnimationFrame(tickSequence);
+      }
+
+      function pauseOrbitalSequence() {
+        seqPlaying = false;
+        cancelAnimationFrame(seqRafId);
+        if (riverVideo && !riverVideo.paused) riverVideo.pause();
+        if (seqStageIdx >= 0 && seqPlayLabel) {
+          seqPlayLabel.textContent = `Paused · ${SEQ_STAGES[seqStageIdx].label}`;
+        }
+        syncPlayIcon();
+      }
+
+      function stopOrbitalSequence(restoreCover) {
+        seqPlaying = false;
+        seqSeeking = false;
+        cancelAnimationFrame(seqRafId);
+        if (riverVideo) {
+          riverVideo.pause();
+          riverVideo.currentTime = 0;
+        }
+        if (restoreCover) {
+          seqOpen = false;
+          seqElapsed = 0;
+          seqStageIdx = -1;
+          if (coverPlate) coverPlate.classList.remove("seq-active");
+          if (seqStageEl) seqStageEl.setAttribute("aria-hidden", "true");
+          if (seqControls) seqControls.classList.remove("is-open");
+          if (seqProgressFill) seqProgressFill.style.width = "0%";
+          if (coverCaption) coverCaption.textContent = DEFAULT_CAPTION;
+          if (seqPlayLabel) seqPlayLabel.textContent = "Play Visual Sequence";
+          if (orbital3D) orbital3D.resetPose();
+        }
+        syncPlayIcon();
+      }
+
+      function toggleOrbitalSequence() {
+        if (!seqOpen) {
+          startOrbitalSequence(0);
+        } else if (seqPlaying) {
+          pauseOrbitalSequence();
+        } else {
+          startOrbitalSequence(seqElapsed >= SEQ_TOTAL ? 0 : seqElapsed);
+        }
+      }
+
+      function jumpToSeqStage(stepIdx) {
+        const clamped = Math.max(0, Math.min(SEQ_STAGES.length - 1, stepIdx));
+        seqElapsed = SEQ_STAGES[clamped].start;
+        if (seqProgressFill) seqProgressFill.style.width = `${(seqElapsed / SEQ_TOTAL) * 100}%`;
+        if (!seqOpen) {
+          startOrbitalSequence(seqElapsed);
+        } else {
+          applySeqStage(clamped);
+          if (seqPlaying) {
+            seqLastTick = performance.now();
+            cancelAnimationFrame(seqRafId);
+            seqRafId = requestAnimationFrame(tickSequence);
+          }
+        }
+      }
+
+      if (btnPlaySeq) btnPlaySeq.addEventListener("click", toggleOrbitalSequence);
+      if (seqPlayLabel) seqPlayLabel.addEventListener("click", toggleOrbitalSequence);
+      if (btnResetSeq) btnResetSeq.addEventListener("click", () => stopOrbitalSequence(true));
+      seqStepDots.forEach((dot) => {
+        dot.addEventListener("click", () => jumpToSeqStage(Number(dot.dataset.seqStep)));
+      });
+      if (circleContainer) {
+        circleContainer.addEventListener("click", () => {
+          if (!seqOpen) return;
+          if (seqStageIdx + 1 >= SEQ_STAGES.length) {
+            stopOrbitalSequence(true);
+            goTo(1);
+          } else {
+            jumpToSeqStage(seqStageIdx + 1);
+          }
+        });
+      }
+
+      // =====================================================================
+      // SLIDE 05 — CRYSTALLINE HEXAGONAL LATTICE ENGINE (CENTERED RED PHI)
+      // =====================================================================
+      const NX_NODES = {
+        "pat-qbe":    { x: 260,  y: 515, r: 40 },
+        "pat-qbeck":  { x: 585,  y: 145, r: 40 },
+        "pat-kqbe":   { x: 1335, y: 145, r: 40 },
+        "pat-qkeda":  { x: 1660, y: 515, r: 40 },
+        "pat-tbdr":   { x: 1335, y: 845, r: 40 },
+        "pat-ptok":   { x: 585,  y: 845, r: 40 },
+        "pre-qbescf": { x: 600,  y: 515, r: 36 },
+        "pre-qbeck":  { x: 772,  y: 330, r: 36 },
+        "pre-kqbe":   { x: 1148, y: 330, r: 36 },
+        "pre-qkeda":  { x: 1320, y: 515, r: 36 },
+        "api-hub":    { x: 960,  y: 515, r: 84 }
+      };
+
+      const NX_EDGES = [
+        // Outer C6 Gold Hexagon — Patent Chain: QBE -> Q-BECK -> k-QBE -> Q-KEDA -> RNS-TBDR -> P-Tok
+        { from: "pat-qbe",   to: "pat-qbeck", kind: "patent-chain",   arrow: "nxArrowGold", color: "#F8DF98", speed: 0.36 },
+        { from: "pat-qbeck", to: "pat-kqbe",  kind: "patent-chain",   arrow: "nxArrowGold", color: "#F8DF98", speed: 0.34 },
+        { from: "pat-kqbe",  to: "pat-qkeda", kind: "patent-chain",   arrow: "nxArrowGold", color: "#F8DF98", speed: 0.36 },
+        { from: "pat-qkeda", to: "pat-tbdr",  kind: "patent-chain",   arrow: "nxArrowGold", color: "#F8DF98", speed: 0.36 },
+        { from: "pat-tbdr",  to: "pat-ptok",  kind: "patent-chain",   arrow: "nxArrowGold", color: "#F8DF98", speed: 0.34 },
+        { from: "pat-ptok",  to: "pat-qbe",   kind: "patent-closure", color: "rgba(248,223,152,0.5)", speed: 0.18 },
+
+        // Inner Ice-Blue Shell — Preprint Chain: QBE-SCF -> Q-BECK -> k-QBE -> Q-KEDA
+        { from: "pre-qbescf", to: "pre-qbeck", kind: "preprint-chain", arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.42 },
+        { from: "pre-qbeck",  to: "pre-kqbe",  kind: "preprint-chain", arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.40 },
+        { from: "pre-kqbe",   to: "pre-qkeda", kind: "preprint-chain", arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.42 },
+
+        // Collinear Radial Couplings (Outer Patent -> Inner Preprint)
+        { from: "pat-qbe",   to: "pre-qbescf", kind: "radial-cross", color: "#FB7185", speed: 0.44 },
+        { from: "pat-qbeck", to: "pre-qbeck",  kind: "radial-cross", color: "#FB7185", speed: 0.44 },
+        { from: "pat-kqbe",  to: "pre-kqbe",   kind: "radial-cross", color: "#FB7185", speed: 0.44 },
+        { from: "pat-qkeda", to: "pre-qkeda",  kind: "radial-cross", color: "#FB7185", speed: 0.44 },
+
+        // Symmetric 6-Fold Radial Spokes funneling into Central Red Phi
+        { from: "pre-qbescf", to: "api-hub", kind: "radial-ice",  arrow: "nxArrowRose", color: "#7DD3FC", speed: 0.50 },
+        { from: "pre-qbeck",  to: "api-hub", kind: "radial-ice",  arrow: "nxArrowRose", color: "#7DD3FC", speed: 0.50 },
+        { from: "pre-kqbe",   to: "api-hub", kind: "radial-ice",  arrow: "nxArrowRose", color: "#7DD3FC", speed: 0.50 },
+        { from: "pre-qkeda",  to: "api-hub", kind: "radial-ice",  arrow: "nxArrowRose", color: "#7DD3FC", speed: 0.50 },
+        { from: "pat-tbdr",   to: "api-hub", kind: "radial-gold", arrow: "nxArrowRose", color: "#F8DF98", speed: 0.44 },
+        { from: "pat-ptok",   to: "api-hub", kind: "radial-gold", arrow: "nxArrowRose", color: "#F8DF98", speed: 0.44 }
+      ];
+
+      function computeCrystalSegment(edge) {
+        const a = NX_NODES[edge.from];
+        const b = NX_NODES[edge.to];
+        const ang = Math.atan2(b.y - a.y, b.x - a.x);
+        const padA = a.r + 7;
+        const padB = b.r + (edge.arrow ? 13 : 7);
+        return {
+          sx: a.x + Math.cos(ang) * padA,
+          sy: a.y + Math.sin(ang) * padA,
+          ex: b.x - Math.cos(ang) * padB,
+          ey: b.y - Math.sin(ang) * padB
+        };
+      }
+
+      const nexusSlide = document.querySelector(".slide-nexus");
+      const nexusStage = document.getElementById("nexus-stage");
+      const nexusEdgesLayer = document.getElementById("nexus-edges-layer");
+      const nexusCanvas = document.getElementById("nexus-bg-canvas");
+      const nxNodeEls = Array.from(document.querySelectorAll("[data-nx-id]"));
+
+      const computedEdges = NX_EDGES.map((edge) => {
+        const seg = computeCrystalSegment(edge);
+        let pathEl = null;
+        if (nexusEdgesLayer) {
+          pathEl = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          pathEl.setAttribute("class", `nexus-edge ${edge.kind}`);
+          pathEl.setAttribute("x1", seg.sx.toFixed(1));
+          pathEl.setAttribute("y1", seg.sy.toFixed(1));
+          pathEl.setAttribute("x2", seg.ex.toFixed(1));
+          pathEl.setAttribute("y2", seg.ey.toFixed(1));
+          if (edge.arrow) pathEl.setAttribute("marker-end", `url(#${edge.arrow})`);
+          nexusEdgesLayer.appendChild(pathEl);
+        }
+        return { edge, seg, pathEl };
+      });
+
+      let hoveredNxId = null;
+
+      function applyNexusFocus(id) {
+        if (!nexusStage) return;
+        if (!id) {
+          nexusStage.classList.remove("has-focus");
+          nxNodeEls.forEach((el) => el.classList.remove("is-lit"));
+          computedEdges.forEach((ce) => ce.pathEl && ce.pathEl.classList.remove("is-lit"));
+          return;
+        }
+        nexusStage.classList.add("has-focus");
+        const litNodes = new Set([id]);
+        computedEdges.forEach((ce) => {
+          const connected = ce.edge.from === id || ce.edge.to === id;
+          if (ce.pathEl) ce.pathEl.classList.toggle("is-lit", connected);
+          if (connected) {
+            litNodes.add(ce.edge.from);
+            litNodes.add(ce.edge.to);
+          }
+        });
+        nxNodeEls.forEach((el) => {
+          el.classList.toggle("is-lit", litNodes.has(el.dataset.nxId));
+        });
+      }
+
+      nxNodeEls.forEach((el) => {
+        const nid = el.dataset.nxId;
+        el.addEventListener("mouseenter", () => { hoveredNxId = nid; applyNexusFocus(nid); });
+        el.addEventListener("mouseleave", () => { hoveredNxId = null; applyNexusFocus(null); });
+        el.addEventListener("focus", () => { hoveredNxId = nid; applyNexusFocus(nid); });
+        el.addEventListener("blur", () => { hoveredNxId = null; applyNexusFocus(null); });
+      });
+
+      const nxReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const nxPackets = [];
+      computedEdges.forEach((ce, ei) => {
+        const count = ce.edge.kind === "patent-closure" ? 1 : (ce.edge.kind === "radial-cross" ? 1 : 2);
+        for (let k = 0; k < count; k++) {
+          nxPackets.push({
+            ce,
+            t: (k / count + (ei * 0.19) % 1) % 1,
+            speed: ce.edge.speed,
+            size: ce.edge.kind.startsWith("radial-") ? 3.6 : (ce.edge.kind === "patent-closure" ? 2.2 : 3.9)
+          });
+        }
+      });
+
+      const nxStars = Array.from({ length: 48 }, (_, i) => ({
+        x: (i * 317) % 1920,
+        y: (i * 193) % 1080,
+        r: 0.9 + (i % 4) * 0.4,
+        phase: i * 0.7,
+        speed: 0.55 + (i % 5) * 0.22,
+        color: i % 5 === 0 ? "251,113,133" : (i % 2 === 0 ? "248,223,152" : "147,197,253")
+      }));
+
+      let nxShockwaves = [];
+      let nxMouseX = 0, nxMouseY = 0;
+
+      if (nexusSlide) {
+        nexusSlide.addEventListener("pointermove", (e) => {
+          const r = nexusSlide.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          nxMouseX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          nxMouseY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        }, { passive: true });
+      }
+
+      function triggerNexusEntrance() {
+        const order = ["pat-qbe", "pat-qbeck", "pat-kqbe", "pat-qkeda", "pat-tbdr", "pat-ptok", "pre-qbescf", "pre-qbeck", "pre-kqbe", "pre-qkeda", "api-hub"];
+        order.forEach((nid, i) => {
+          setTimeout(() => {
+            const el = document.querySelector(`[data-nx-id="${nid}"]`);
+            if (!el) return;
+            el.classList.remove("is-pulse");
+            void el.offsetWidth;
+            el.classList.add("is-pulse");
+            if (nid === "api-hub") {
+              nxShockwaves.push({ r: 84, alpha: 0.85, color: "225,38,71" });
+              setTimeout(() => nxShockwaves.push({ r: 84, alpha: 0.65, color: "248,223,152" }), 180);
+            }
+          }, i * 85);
+        });
+      }
+
+      if (nexusCanvas) {
+        const ctx = nexusCanvas.getContext("2d");
+        let lastNxT = performance.now();
+
+        function drawNexusFrame(now) {
+          requestAnimationFrame(drawNexusFrame);
+          if (current !== 3 || !ctx) {
+            lastNxT = now;
+            return;
+          }
+          const dt = Math.min((now - lastNxT) / 1000, 0.1);
+          lastNxT = now;
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const cw = nexusCanvas.clientWidth || 1280;
+          const ch = nexusCanvas.clientHeight || 720;
+          const tw = Math.round(cw * dpr);
+          const th = Math.round(ch * dpr);
+          if (nexusCanvas.width !== tw || nexusCanvas.height !== th) {
+            nexusCanvas.width = tw;
+            nexusCanvas.height = th;
+          }
+
+          ctx.save();
+          ctx.scale(tw / 1920, th / 1080);
+          ctx.clearRect(0, 0, 1920, 1080);
+
+          // Triangular 60-degree crystalline Bravais background lattice
+          const px = nxMouseX * 12;
+          const py = nxMouseY * 9;
+          ctx.strokeStyle = "rgba(96, 165, 250, 0.05)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          const step = 128;
+          for (let y = -step; y <= 1080 + step; y += step * 0.866) {
+            ctx.moveTo(0, y + py);
+            ctx.lineTo(1920, y + py);
+          }
+          for (let i = -10; i <= 22; i++) {
+            const x0 = i * step + px;
+            ctx.moveTo(x0 - 624, 1080);
+            ctx.lineTo(x0 + 624, 0);
+            ctx.moveTo(x0 + 624, 1080);
+            ctx.lineTo(x0 - 624, 0);
+          }
+          ctx.stroke();
+
+          const tSec = now * 0.001;
+          const hub = NX_NODES["api-hub"];
+
+          // Faint ambient harmonic shimmer around center Phi
+          for (let k = 0; k < 2; k++) {
+            const rad = 148 + k * 68 + (nxReducedMotion ? 0 : Math.sin(tSec * 1.15 + k) * 7);
+            ctx.beginPath();
+            ctx.arc(hub.x, hub.y, rad, 0, Math.PI * 2);
+            ctx.strokeStyle = k === 0 ? "rgba(225,38,71,0.16)" : "rgba(248,223,152,0.075)";
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+
+          // Subtle drifting crystal quanta
+          nxStars.forEach((st) => {
+            const a = 0.14 + 0.30 * (0.5 + 0.5 * Math.sin(tSec * st.speed + st.phase));
+            ctx.fillStyle = `rgba(${st.color},${a.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc((st.x + px * 0.35 + 1920) % 1920, (st.y + py * 0.35 + 1080) % 1080, st.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // Luminous signal packets streaming strictly along straight crystal bonds
+          if (!nxReducedMotion) {
+            nxPackets.forEach((pk) => {
+              pk.t = (pk.t + dt * pk.speed) % 1;
+              const isFocus = !hoveredNxId || pk.ce.edge.from === hoveredNxId || pk.ce.edge.to === hoveredNxId;
+              const alpha = isFocus ? (hoveredNxId ? 1 : 0.88) : 0.10;
+              const s = pk.ce.seg;
+              const x = s.sx + (s.ex - s.sx) * pk.t;
+              const y = s.sy + (s.ey - s.sy) * pk.t;
+              const pt = Math.max(0, pk.t - 0.065);
+              const px0 = s.sx + (s.ex - s.sx) * pt;
+              const py0 = s.sy + (s.ey - s.sy) * pt;
+
+              ctx.save();
+              ctx.globalAlpha = alpha * 0.55;
+              ctx.strokeStyle = pk.ce.edge.color;
+              ctx.lineWidth = pk.size * 0.88;
+              ctx.lineCap = "round";
+              ctx.beginPath();
+              ctx.moveTo(px0, py0);
+              ctx.lineTo(x, y);
+              ctx.stroke();
+
+              ctx.globalAlpha = alpha;
+              ctx.shadowColor = pk.ce.edge.color;
+              ctx.shadowBlur = 14;
+              ctx.fillStyle = "#ffffff";
+              ctx.beginPath();
+              ctx.arc(x, y, pk.size * 0.72, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            });
+
+            nxShockwaves = nxShockwaves.filter((sw) => sw.alpha > 0.015);
+            nxShockwaves.forEach((sw) => {
+              sw.r += dt * 225;
+              sw.alpha *= Math.pow(0.16, dt);
+              ctx.beginPath();
+              ctx.arc(hub.x, hub.y, sw.r, 0, Math.PI * 2);
+              ctx.strokeStyle = `rgba(${sw.color},${sw.alpha.toFixed(3)})`;
+              ctx.lineWidth = 2.0;
+              ctx.stroke();
+            });
+          }
+
+          ctx.restore();
+        }
+        requestAnimationFrame(drawNexusFrame);
+      }
+    })();
+  </script>
+</body>
+</html>
