@@ -10,9 +10,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/prs_favicon_180.png?v=5" />
   <link rel="shortcut icon" href="/favicon.ico?v=5" />
 
-  <meta name="description" content="Point Reyes Sound, Inc. — Electronic Design Automation at Scale. Deterministic O(N³) Q-BOLTZ phase-space kinetics for sub-2nm semiconductor design." />
+  <meta name="description" content="Point Reyes Sound, Inc. — Connecting the World of Bits to the World of Atoms. Hardware-native, grid-free quantum physics starting in $35B semiconductor EDA." />
   <meta property="og:title" content="Point Reyes Sound × Substance — Investor Deck" />
-  <meta property="og:description" content="Deterministic O(N³) Q-BOLTZ EDA solver capturing the $35B Electronic Design Automation market through Tier-1 chipmaker design partnerships." />
+  <meta property="og:description" content="Connecting the World of Bits to the World of Atoms — hardware-native, grid-free quantum physics starting in $35B Semiconductor EDA and expanding across batteries, catalysis, and pharma." />
   <meta property="og:image" content="https://www.pointreyessound.com/PRS_logo_v2.jpeg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -68,7 +68,7 @@
       justify-content: center;
       padding: 0;
       position: relative;
-      background: #061030;
+      background: #000000;
     }
 
     .deck-stage {
@@ -79,7 +79,7 @@
       container-type: size;
       border-radius: 0;
       overflow: hidden;
-      background: var(--bg-deep);
+      background: #000000;
     }
 
     /* Slide Base */
@@ -91,7 +91,7 @@
       padding: 3.4cqh 4.0cqw 2.8cqh;
       background:
         radial-gradient(ellipse 85% 65% at 50% -12%, rgba(28, 66, 176, 0.48), transparent 68%),
-        radial-gradient(circle 42% at 96% 96%, rgba(168, 16, 56, 0.22), transparent 72%),
+        radial-gradient(ellipse 42% 42% at 96% 96%, rgba(168, 16, 56, 0.22), transparent 72%),
         linear-gradient(165deg, #0B1E58 0%, #09194A 52%, #061030 100%);
       overflow: hidden;
     }
@@ -264,6 +264,235 @@
       line-height: 1.15;
     }
 
+    /* Slide 3: Pure Black On-Edge Bits-to-Atoms TAM & 5-Column Cost Table */
+    #slide-3 {
+      background: #000000 !important;
+    }
+
+    #slide-3 .slide-header,
+    #slide-3 .slide-footer {
+      border-color: rgba(114, 186, 255, 0.20);
+    }
+
+    #slide-3 .slide-title {
+      color: #F8FAFC;
+      font-size: 4.9cqh;
+    }
+
+    #slide-3 .slide-sub {
+      background: linear-gradient(90deg, #8EC5FF 0%, #E8F4FF 48%, #63F2C4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 2.05cqh;
+    }
+
+    #slide-3 .bench-card-main {
+      background: #05080F;
+      border: 1px solid rgba(114, 186, 255, 0.28);
+      border-radius: 14px;
+      padding: 2.2cqh 2.2cqw 1.8cqh;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.78), 0 0 36px rgba(64, 148, 255, 0.10);
+    }
+
+    #slide-3 .bench-table {
+      font-size: 1.95cqh;
+    }
+
+    #slide-3 .bench-table thead th {
+      font-size: 1.22cqh;
+      color: #8EC5FF;
+      padding: 1.15cqh 1.1cqw;
+      border-bottom: 1px solid rgba(114, 186, 255, 0.34);
+      text-align: left;
+    }
+
+    #slide-3 .bench-table thead th.num,
+    #slide-3 .bench-table tbody td.num {
+      text-align: left;
+      font-family: var(--font-mono);
+    }
+
+    #slide-3 .bench-table tbody td {
+      padding: 1.65cqh 1.1cqw;
+      border-bottom: 1px solid rgba(114, 186, 255, 0.14);
+      color: #D8E6F8;
+      text-align: left;
+    }
+
+    #slide-3 .tam-banner {
+      background: #05080F;
+      border: 1px solid rgba(96, 165, 250, 0.34);
+      border-radius: 14px;
+      padding: 2.0cqh 2.4cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.0cqw;
+    }
+
+    #slide-3 .tam-figure {
+      font-family: var(--font-serif);
+      font-size: 4.4cqh;
+      font-weight: 700;
+      color: #63F2C4;
+      line-height: 1.0;
+      white-space: nowrap;
+    }
+
+    #slide-3 .tam-breakdown {
+      font-family: var(--font-mono);
+      font-size: 1.28cqh;
+      color: #C9DAEE;
+      letter-spacing: 0.04em;
+    }
+
+    #slide-3 .bench-table tbody tr.bench-row-prs {
+      background: linear-gradient(90deg, rgba(64, 148, 255, 0.16), rgba(99, 242, 196, 0.14));
+    }
+
+    #slide-3 .bench-table tbody tr.bench-row-prs td {
+      border-top: 1px solid rgba(99, 242, 196, 0.42);
+      border-bottom: 1px solid rgba(99, 242, 196, 0.42);
+      color: #F8FAFC;
+      font-weight: 600;
+    }
+
+    #slide-3 .bench-cost-prs {
+      color: #63F2C4 !important;
+      font-weight: 700;
+    }
+
+    #slide-3 .bench-cost-cloud {
+      color: #9BB2CC;
+    }
+
+    #slide-3 .tam-pillar {
+      background: #05080F;
+      border: 1px solid rgba(114, 186, 255, 0.22);
+      border-radius: 12px;
+      padding: 1.8cqh 1.6cqw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65cqh;
+      justify-content: center;
+    }
+
+    #slide-3 .tam-pillar-title {
+      font-family: var(--font-mono);
+      font-size: 1.12cqh;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #63F2C4;
+    }
+
+    #slide-3 .tam-pillar-body {
+      font-family: var(--font-sans);
+      font-size: 1.48cqh;
+      line-height: 1.44;
+      color: #C9DAEE;
+    }
+
+    #slide-4,
+    #slide-6,
+    #slide-7 {
+      background:
+        radial-gradient(ellipse 85% 65% at 50% -12%, rgba(32, 78, 204, 0.58), transparent 68%),
+        radial-gradient(ellipse 42% 42% at 96% 96%, rgba(168, 16, 56, 0.20), transparent 72%),
+        linear-gradient(165deg, #0E2872 0%, #091B52 52%, #061238 100%) !important;
+    }
+
+    /* Investor Benchmark Slide Table & Layout */
+    .bench-split {
+      display: grid;
+      grid-template-columns: 1.52fr 1fr;
+      gap: 1.6cqw;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.45cqh;
+      color: var(--text-body);
+    }
+
+    .bench-table thead th {
+      font-family: var(--font-mono);
+      font-size: 1.05cqh;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ice);
+      text-align: left;
+      padding: 0.85cqh 0.7cqw;
+      border-bottom: 1px solid var(--rule-gold);
+    }
+
+    .bench-table thead th.num,
+    .bench-table tbody td.num {
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+
+    .bench-table tbody td {
+      padding: 1.0cqh 0.7cqw;
+      border-bottom: 1px solid rgba(79, 114, 198, 0.24);
+      vertical-align: middle;
+    }
+
+    .bench-table tbody tr.bench-row-prs {
+      background: linear-gradient(90deg, rgba(248, 223, 152, 0.16), rgba(184, 24, 56, 0.14));
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .bench-table tbody tr.bench-row-prs td {
+      border-top: 1px solid var(--rule-gold);
+      border-bottom: 1px solid var(--rule-gold);
+      color: var(--champagne);
+    }
+
+    .bench-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.92cqh;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2cqh 0.45cqw;
+      border-radius: 4px;
+      background: rgba(248, 223, 152, 0.18);
+      border: 1px solid var(--rule-gold);
+      color: var(--gold);
+      margin-left: 0.45cqw;
+      vertical-align: middle;
+    }
+
+    .bench-kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.65cqh 0;
+      border-bottom: 1px solid rgba(79, 114, 198, 0.22);
+      font-size: 1.35cqh;
+    }
+
+    .bench-kv-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .bench-kv-label {
+      color: var(--text-muted);
+    }
+
+    .bench-kv-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--champagne);
+    }
+
     .card-text {
       font-family: var(--font-sans);
       font-size: 1.55cqh;
@@ -323,6 +552,109 @@
     }
 
     /* Cover Slide Specifics */
+    /* Slide 1: Pure Black Minimalist Centered Cover */
+    #slide-1 {
+      background: #000000 !important;
+      padding: 4.2cqh 4.0cqw 5.0cqh;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-center-stack {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.2cqh;
+    }
+
+    .cover-title-block {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7cqh;
+    }
+
+    #slide-1 .cover-hero-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 6.0cqh;
+      line-height: 1.02;
+      color: #F8FAFC;
+      letter-spacing: -0.015em;
+      text-shadow: 0 4px 28px rgba(91, 155, 255, 0.18);
+    }
+
+    #slide-1 .cover-hero-sub {
+      font-family: var(--font-serif);
+      font-size: 2.8cqh;
+      line-height: 1.18;
+      margin-top: 0;
+      letter-spacing: 0.01em;
+      background: linear-gradient(90deg, #8EC5FF 0%, #E8F4FF 48%, #63F2C4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    #slide-1 .cover-right-col {
+      width: min(60cqw, 96cqh);
+      gap: 1.3cqh;
+    }
+
+    #slide-1 .cover-plate {
+      background: #04060A;
+      border: 1px solid rgba(114, 186, 255, 0.26);
+      border-radius: 16px;
+      padding: 1.2cqh 1.0cqw 1.1cqh;
+      box-shadow:
+        0 28px 72px rgba(0, 0, 0, 0.88),
+        0 0 48px rgba(64, 148, 255, 0.13),
+        0 0 28px rgba(56, 232, 176, 0.08);
+    }
+
+    #slide-1 .cover-media-box {
+      border: 1px solid rgba(114, 186, 255, 0.16);
+      background: #020305;
+    }
+
+    #slide-1 .cover-plate-cap {
+      color: #8BA8C8;
+    }
+
+    #slide-1 .cover-plate-cap .cap-accent {
+      color: #63F2C4;
+    }
+
+    #slide-1 .seq-play-btn {
+      background: #C81D3A;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 22px rgba(200, 29, 58, 0.55);
+    }
+
+    #slide-1 .seq-play-btn svg {
+      fill: #FFFFFF;
+    }
+
+    #slide-1 .seq-play-btn:hover {
+      background: #E02445;
+      border-color: #FFFFFF;
+      box-shadow: 0 0 30px rgba(224, 36, 69, 0.80);
+    }
+
+    #slide-1 .seq-progress-track,
+    #slide-1 .seq-step-dots {
+      display: none !important;
+    }
+
+    #slide-1 .seq-step-dot.active {
+      background: #E02445;
+      box-shadow: 0 0 10px rgba(224, 36, 69, 0.65);
+    }
+
     .cover-grid {
       flex: 1;
       display: grid;
@@ -1063,10 +1395,14 @@
        ===================================================================== */
     .slide.slide-nexus {
       padding: 0;
-      background:
-        radial-gradient(circle 34% at 50% 48%, rgba(184, 24, 56, 0.24), transparent 65%),
-        radial-gradient(ellipse 76% 68% at 50% 48%, rgba(24, 58, 148, 0.24), transparent 72%),
-        radial-gradient(ellipse 96% 96% at 50% 50%, #07153b 0%, #03091f 58%, #01030a 100%);
+      background: #000000 !important;
+    }
+
+    .slide.slide-nexus .nx-hub-ring,
+    .slide.slide-nexus .nx-node,
+    .slide.slide-nexus .nx-orb,
+    .slide.slide-nexus .nx-phi-core {
+      animation: none !important;
     }
 
     #nexus-bg-canvas {
@@ -1102,9 +1438,9 @@
     }
 
     .nexus-edge.patent-chain {
-      stroke: url(#nxGoldGrad);
+      stroke: #60A5FA;
       stroke-width: 2.6;
-      opacity: 0.84;
+      opacity: 0.94;
     }
 
     .nexus-edge.patent-closure {
@@ -1128,15 +1464,28 @@
     }
 
     .nexus-edge.radial-gold {
-      stroke: rgba(248, 223, 152, 0.56);
-      stroke-width: 2.0;
-      opacity: 0.80;
+      stroke: rgba(96, 165, 250, 0.62);
+      stroke-width: 1.9;
+      opacity: 0.84;
     }
 
     .nexus-edge.radial-ice {
       stroke: rgba(125, 211, 252, 0.62);
       stroke-width: 2.1;
       opacity: 0.84;
+    }
+
+    .nexus-edge.swarm-chord {
+      stroke: rgba(114, 196, 255, 0.34);
+      stroke-width: 1.35;
+      opacity: 0.72;
+    }
+
+    .nexus-edge.swarm-cross {
+      stroke: rgba(251, 113, 133, 0.28);
+      stroke-width: 1.2;
+      stroke-dasharray: 4 7;
+      opacity: 0.68;
     }
 
     .nexus-stage.has-focus .nexus-edge {
@@ -1231,13 +1580,13 @@
     }
 
     .nx-node.patent .nx-orb {
-      background: radial-gradient(circle at 35% 30%, rgba(255, 245, 204, 0.32) 0%, rgba(196, 152, 54, 0.16) 46%, rgba(6, 17, 48, 0.94) 100%);
-      border: 1.6px solid rgba(248, 223, 152, 0.80);
-      box-shadow: 0 0 24px rgba(248, 223, 152, 0.24), inset 0 0 12px rgba(248, 223, 152, 0.18);
+      background: radial-gradient(circle at 35% 30%, rgba(125, 211, 252, 0.30) 0%, rgba(37, 99, 235, 0.18) 48%, rgba(4, 10, 26, 0.96) 100%);
+      border: 1.7px solid rgba(96, 165, 250, 0.88);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.28), inset 0 0 12px rgba(96, 165, 250, 0.20);
     }
 
     .nx-node.patent .nx-orb::before {
-      border-color: rgba(248, 223, 152, 0.28);
+      border-color: rgba(125, 211, 252, 0.36);
     }
 
     .nx-node.patent:hover .nx-orb,
@@ -1293,7 +1642,7 @@
       letter-spacing: 0.08em;
     }
 
-    .nx-node.patent .nx-index { color: var(--champagne); }
+    .nx-node.patent .nx-index { color: #E0F2FE; }
     .nx-node.preprint .nx-index { color: #e0f2fe; }
 
     .nx-label {
@@ -1492,27 +1841,13 @@
     <main class="deck-stage" id="deck-stage">
 
       <!-- =================================================================
-           SLIDE 01 / 08 — COVER & COMMERCIAL THESIS
+           SLIDE 01 / 07 — OBSIDIAN MINIMALIST COVER
            ================================================================= -->
       <section class="slide active" id="slide-1" data-slide="1">
-        <header class="slide-header">
-          <div class="brand-lockup">
-            <img src="/PRS_logo_v2.jpeg?v=5" alt="Point Reyes Sound" />
-            <span class="brand-name">Point Reyes Sound, Inc.</span>
-            <span class="brand-sep">|</span>
-            <span class="section-tag">Investor Deck</span>
-          </div>
-          <span class="slide-num">01 / 06</span>
-        </header>
-
-        <div class="cover-grid">
-          <div>
+        <div class="cover-center-stack">
+          <div class="cover-title-block">
             <h1 class="cover-hero-title">Point Reyes Sound</h1>
-            <div class="cover-hero-sub">Electronic Design Automation at Scale</div>
-            <div class="cover-pill-row" style="margin-top:3.0cqh;">
-              <a class="pill-link" href="https://www.pointreyessound.com/preview" target="_blank" rel="noopener">Interactive Preview ↗</a>
-              <a class="pill-link secondary" href="https://www.pointreyessound.com/film" target="_blank" rel="noopener">Executive Film (0:58) ↗</a>
-            </div>
+            <div class="cover-hero-sub">Connecting the World of Bits to the World of Atoms</div>
           </div>
 
           <div class="cover-right-col">
@@ -1522,7 +1857,7 @@
 
                 <!-- Silent 5-Stage Visual Inset Sequence: Static p-Orbital -> Motion -> O(N^6) -> River -> O(N^3) Q-BECK -->
                 <div class="cover-seq-stage" id="cover-seq-stage" aria-hidden="true">
-                  <div id="qboltz-3d-container" class="state-orbital" tabindex="0" role="button" title="Click to advance stage · Move cursor to perturb orbital" aria-label="Interactive 3D p-orbital and Q-BECK scaling sequence">
+                  <div id="qboltz-3d-container" class="state-orbital" tabindex="0" role="button" aria-label="Interactive 3D p-orbital and Q-BECK scaling sequence">
                     <canvas id="qboltz-3d-canvas"></canvas>
 
                     <div id="hero-latex-on6" class="hero-latex-overlay">
@@ -1548,7 +1883,7 @@
 
               <div class="cover-plate-cap">
                 <span id="cover-plate-caption">Sub-2nm Kinetic Relaxation</span>
-                <span style="color:var(--gold);">U.S. Prov. Patent 64/033,274</span>
+                <span class="cap-accent">U.S. Prov. Patent 64/033,274</span>
               </div>
             </div>
 
@@ -1569,11 +1904,6 @@
             </div>
           </div>
         </div>
-
-        <footer class="slide-footer">
-          <span>Point Reyes Sound, Inc. · 2261 Market St, Suite 72927, San Francisco, CA 94114</span>
-          <span>Confidential — Pre-Seed Financing · <a href="https://www.pointreyessound.com" target="_blank" rel="noopener">pointreyessound.com</a></span>
-        </footer>
       </section>
 
       <!-- =================================================================
@@ -1587,7 +1917,7 @@
             <span class="brand-sep">|</span>
             <span class="section-tag">Executive Film</span>
           </div>
-          <span class="slide-num">02 / 06</span>
+          <span class="slide-num">02 / 07</span>
         </header>
 
         <div class="slide-body" style="padding-top:1.4cqh;">
@@ -1619,9 +1949,75 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 03 / 06 — THE $35B EDA MARKET & REVENUE NUMBERS
+           SLIDE 03 / 07 — BITS TO ATOMS: ON-EDGE FINE-TUNED FUNCTIONAL TAM
            ================================================================= -->
-      <section class="slide" id="slide-3" data-slide="3">
+      <section class="slide" id="slide-3" data-slide="3" style="justify-content:space-between; padding:5.2cqh 5.0cqw 4.2cqh;">
+        <div class="slide-headline-block centered" style="margin:0;">
+          <h2 class="slide-title">Quantum Functionals on the Edge</h2>
+          <div class="slide-sub" style="margin-top:0.55cqh;">Bits to Atoms</div>
+        </div>
+
+        <div class="bench-card-main">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th class="num">Params</th>
+                <th class="num">Grids</th>
+                <th class="num">WTMAD-2 ↓</th>
+                <th class="num">Est. Training Cost (FLOPs → $)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="bench-row-prs">
+                <td>PRS RNS-PSF v5</td>
+                <td class="num">157</td>
+                <td class="num">0</td>
+                <td class="num">3.85</td>
+                <td class="num bench-cost-prs">&lt; $5</td>
+              </tr>
+              <tr>
+                <td>DeepMind DM21</td>
+                <td class="num">400,000</td>
+                <td class="num">1</td>
+                <td class="num">3.97</td>
+                <td class="num bench-cost-cloud">$250K – $500K</td>
+              </tr>
+              <tr>
+                <td>Microsoft Skala-1.0</td>
+                <td class="num">280,000</td>
+                <td class="num">2</td>
+                <td class="num">3.89</td>
+                <td class="num bench-cost-cloud">$1M – $3M</td>
+              </tr>
+              <tr>
+                <td>ωB97M-V</td>
+                <td class="num">12</td>
+                <td class="num">2</td>
+                <td class="num">3.28</td>
+                <td class="num bench-cost-cloud">$50K – $150K</td>
+              </tr>
+              <tr>
+                <td>Microsoft Skala-1.1</td>
+                <td class="num">280,000</td>
+                <td class="num">2</td>
+                <td class="num">2.59</td>
+                <td class="num bench-cost-cloud">$2M – $5M</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tam-banner">
+          <div class="tam-figure">$120B+ On-Edge TAM</div>
+          <div class="tam-breakdown">Semiconductor EDA ($35B) &nbsp;·&nbsp; Materials &amp; Batteries ($45B) &nbsp;·&nbsp; Pharma &amp; Catalysis ($40B+)</div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 04 / 07 — THE $35B EDA MARKET & REVENUE NUMBERS
+           ================================================================= -->
+      <section class="slide" id="slide-4" data-slide="4">
         <header class="slide-header">
           <div class="brand-lockup">
             <img src="/PRS_logo_v2.jpeg?v=5" alt="Point Reyes Sound" />
@@ -1629,11 +2025,14 @@
             <span class="brand-sep">|</span>
             <span class="section-tag">Market &amp; EDA Revenue</span>
           </div>
-          <span class="slide-num">03 / 06</span>
+          <span class="slide-num">04 / 07</span>
         </header>
 
-        <div class="slide-headline-block centered" style="margin:1.4cqh 0 1.6cqh;">
+        <div class="slide-headline-block centered" style="margin:1.1cqh 0 1.2cqh;">
           <h2 class="slide-title">The $35B EDA Market</h2>
+          <div class="slide-sub" style="font-size:1.95cqh; margin-top:0.35cqh;">
+            Electronic Design Automation
+          </div>
         </div>
 
         <div class="slide-body" style="gap:1.8cqh; justify-content:space-between;">
@@ -1691,16 +2090,16 @@
 
         <footer class="slide-footer">
           <span>Point Reyes Sound, Inc. © 2026</span>
-          <span>Electronic Design Automation · Pure-Software Economics</span>
+          <span>Beachhead: $35B Semiconductor EDA → Platform: On-Prem Quantum SDK &amp; SRAM IP (85%+ Margin)</span>
         </footer>
       </section>
 
       <!-- =================================================================
-           SLIDE 04 / 06 — CRYSTALLINE HEXAGONAL LATTICE (CENTERED ON RED PHI)
+           SLIDE 05 / 07 — CRYSTALLINE HEXAGONAL LATTICE (CENTERED ON RED PHI)
            ================================================================= -->
-      <section class="slide slide-nexus" id="slide-4" data-slide="4" aria-label="Crystal Lattice">
+      <section class="slide slide-nexus" id="slide-5" data-slide="5" aria-label="Crystal Lattice">
         <canvas id="nexus-bg-canvas" aria-hidden="true"></canvas>
-        <span class="nexus-corner-num">04 / 06</span>
+        <span class="nexus-corner-num">05 / 07</span>
 
         <div class="nexus-stage" id="nexus-stage">
           <svg class="nexus-svg" id="nexus-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
@@ -1715,6 +2114,15 @@
                 <stop offset="50%" stop-color="#E0F2FE" stop-opacity="0.96" />
                 <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.80" />
               </linearGradient>
+              <radialGradient id="nxOceanFill" cx="50%" cy="50%" r="54%">
+                <stop offset="0%" stop-color="#0B4F8A" stop-opacity="0.72" />
+                <stop offset="46%" stop-color="#073164" stop-opacity="0.64" />
+                <stop offset="82%" stop-color="#04193D" stop-opacity="0.58" />
+                <stop offset="100%" stop-color="#020B20" stop-opacity="0.48" />
+              </radialGradient>
+              <clipPath id="nxOctClip">
+                <polygon points="609,355 815,149 1105,149 1311,355 1311,645 1105,851 815,851 609,645" />
+              </clipPath>
               <marker id="nxArrowGold" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
                 <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#F8DF98" opacity="0.92" />
               </marker>
@@ -1726,78 +2134,87 @@
               </marker>
             </defs>
 
-            <polygon points="150,515 555,95 1365,95 1770,515 1365,935 555,935" fill="none" stroke="rgba(248,223,152,0.055)" stroke-width="1" />
-            <polygon points="600,515 772,330 1148,330 1320,515 1148,700 772,700" fill="none" stroke="rgba(125,211,252,0.095)" stroke-width="1" stroke-dasharray="5 9" />
-            <circle cx="960" cy="515" r="264" fill="none" stroke="rgba(251,113,133,0.065)" stroke-width="1" />
+            <!-- Regular Octagon Swirling Blue Ocean Interior (R = 380 px exact) -->
+            <polygon points="609,355 815,149 1105,149 1311,355 1311,645 1105,851 815,851 609,645" fill="url(#nxOceanFill)" stroke="rgba(96,165,250,0.42)" stroke-width="1.4" />
+            <g clip-path="url(#nxOctClip)" fill="none" stroke-linecap="round">
+              <!-- Outer swirling deep-ocean currents -->
+              <path d="M 630,430 C 660,210 920,130 1130,220 C 1295,290 1335,515 1230,685 C 1125,845 865,875 710,750 C 595,655 605,470 725,355" stroke="rgba(56,189,248,0.22)" stroke-width="26" />
+              <path d="M 1290,570 C 1260,790 1000,870 790,780 C 625,710 585,485 690,315 C 795,155 1055,125 1210,250 C 1325,345 1315,530 1195,645" stroke="rgba(37,99,235,0.24)" stroke-width="22" />
+              <!-- Mid-depth luminous cerulean spiral ribbons -->
+              <path d="M 695,455 C 725,285 925,215 1085,295 C 1215,360 1245,525 1165,645 C 1080,770 885,785 775,685 C 690,610 705,475 795,395" stroke="rgba(96,165,250,0.26)" stroke-width="11" />
+              <path d="M 1225,545 C 1195,715 995,785 835,705 C 705,640 675,475 755,355 C 840,230 1035,215 1145,315 C 1230,390 1215,525 1125,605" stroke="rgba(14,165,233,0.24)" stroke-width="9" />
+              <!-- Fine turquoise-foam caustic streamlines swirling around Phi -->
+              <path d="M 760,475 C 785,345 935,295 1050,355 C 1145,405 1165,525 1105,610 C 1040,700 900,705 825,630 C 770,575 785,485 845,430" stroke="rgba(125,211,252,0.24)" stroke-width="3.2" />
+              <path d="M 1160,525 C 1135,655 985,705 870,645 C 775,595 755,475 815,390 C 880,300 1020,295 1095,370 C 1150,425 1135,515 1075,570" stroke="rgba(56,189,248,0.22)" stroke-width="2.6" />
+            </g>
+            <!-- Concentric regular octagon guides -->
+            <polygon points="739,408 868,279 1052,279 1181,408 1181,592 1052,721 868,721 739,592" fill="none" stroke="rgba(125,211,252,0.16)" stroke-width="1" stroke-dasharray="5 9" />
+            <circle cx="960" cy="500" r="196" fill="none" stroke="rgba(125,211,252,0.14)" stroke-width="1" />
 
             <g id="nexus-edges-layer"></g>
           </svg>
 
-          <a class="nx-node patent" data-nx-id="pat-qbe" href="https://arxiv.org/abs/2608.14979" target="_blank" rel="noopener" style="left:13.54%; top:47.69%;" title="QBE · US 64/033,274">
+          <!-- 8 Patents at Exact Vertices of a Regular Octagon (R = 380 px) around Central Phi -->
+          <a class="nx-node patent" data-nx-id="pat-qbe" href="https://arxiv.org/abs/2608.14979" target="_blank" rel="noopener" style="left:31.72%; top:32.87%;" title="P1 · QBE · US 64/033,274">
             <span class="nx-orb"><span class="nx-index">P1</span></span>
             <span class="nx-label">QBE</span>
             <span class="nx-sub">US 64/033,274</span>
           </a>
 
-          <a class="nx-node patent" data-nx-id="pat-qbeck" href="https://arxiv.org/abs/2611.17245" target="_blank" rel="noopener" style="left:30.47%; top:13.43%;" title="Q-BECK · IN 202634135090">
+          <a class="nx-node patent" data-nx-id="pat-qbeck" href="https://arxiv.org/abs/2611.17245" target="_blank" rel="noopener" style="left:42.45%; top:13.80%;" title="P2 · Q-BECK · IN 202634135090">
             <span class="nx-orb"><span class="nx-index">P2</span></span>
             <span class="nx-label">Q-BECK</span>
             <span class="nx-sub">IN 202634135090</span>
           </a>
 
-          <a class="nx-node patent" data-nx-id="pat-kqbe" href="https://arxiv.org/abs/2612.03652" target="_blank" rel="noopener" style="left:69.53%; top:13.43%;" title="k-QBE · IN 202634144024">
+          <a class="nx-node patent" data-nx-id="pat-kqbe" href="https://arxiv.org/abs/2612.03652" target="_blank" rel="noopener" style="left:57.55%; top:13.80%;" title="P3 · k-QBE · IN 202634144024">
             <span class="nx-orb"><span class="nx-index">P3</span></span>
             <span class="nx-label">k-QBE</span>
             <span class="nx-sub">IN 202634144024</span>
           </a>
 
-          <a class="nx-node patent" data-nx-id="pat-qkeda" href="https://doi.org/10.26434/chemrxiv.15013526/v1" target="_blank" rel="noopener" style="left:86.46%; top:47.69%;" title="Q-KEDA · IN 202634144016">
+          <a class="nx-node patent" data-nx-id="pat-qkeda" href="https://doi.org/10.26434/chemrxiv.15013526/v1" target="_blank" rel="noopener" style="left:68.28%; top:32.87%;" title="P4 · Q-KEDA · IN 202634144016">
             <span class="nx-orb"><span class="nx-index">P4</span></span>
             <span class="nx-label">Q-KEDA</span>
             <span class="nx-sub">IN 202634144016</span>
           </a>
 
-          <button type="button" class="nx-node patent" data-nx-id="pat-tbdr" style="left:69.53%; top:78.24%;" title="RNS-TBDR · IN 202631145253">
+          <button type="button" class="nx-node patent" data-nx-id="pat-qgame" style="left:68.28%; top:59.72%;" title="P5 · Q-GAME · IN 202631XXXXXX (Filed)">
             <span class="nx-orb"><span class="nx-index">P5</span></span>
+            <span class="nx-label">Q-GAME</span>
+            <span class="nx-sub">IN 202631XXXXXX</span>
+          </button>
+
+          <button type="button" class="nx-node patent" data-nx-id="pat-tbdr" style="left:57.55%; top:78.80%;" title="P6 · RNS-TBDR · IN 202631145253">
+            <span class="nx-orb"><span class="nx-index">P6</span></span>
             <span class="nx-label">RNS-TBDR</span>
             <span class="nx-sub">IN 202631145253</span>
           </button>
 
-          <button type="button" class="nx-node patent" data-nx-id="pat-ptok" style="left:30.47%; top:78.24%;" title="P-Tok · Pending">
-            <span class="nx-orb"><span class="nx-index">P6</span></span>
-            <span class="nx-label">P-Tok</span>
-            <span class="nx-sub">Pending</span>
+          <button type="button" class="nx-node patent" data-nx-id="pat-vqbe" style="left:42.45%; top:78.80%;" title="P7 · V-QBE · IN 202631XXXXXX (Filed)">
+            <span class="nx-orb"><span class="nx-index">P7</span></span>
+            <span class="nx-label">V-QBE</span>
+            <span class="nx-sub">IN 202631XXXXXX</span>
           </button>
 
-          <a class="nx-node preprint" data-nx-id="pre-qbescf" href="https://arxiv.org/abs/2608.14979" target="_blank" rel="noopener" style="left:31.25%; top:47.69%;" title="QBE-SCF · arXiv:2608.14979">
-            <span class="nx-orb"><span class="nx-index">01</span></span>
-            <span class="nx-label">QBE-SCF</span>
-            <span class="nx-sub">arXiv:2608.14979</span>
-          </a>
+          <button type="button" class="nx-node patent" data-nx-id="pat-psf" style="left:31.72%; top:59.72%;" title="P8 · RNS-PSF · IN 202631XXXXXX (Filed)">
+            <span class="nx-orb"><span class="nx-index">P8</span></span>
+            <span class="nx-label">RNS-PSF</span>
+            <span class="nx-sub">IN 202631XXXXXX</span>
+          </button>
 
-          <a class="nx-node preprint" data-nx-id="pre-qbeck" href="https://arxiv.org/abs/2611.17245" target="_blank" rel="noopener" style="left:40.21%; top:30.56%;" title="Q-BECK · arXiv:2611.17245">
-            <span class="nx-orb"><span class="nx-index">02</span></span>
-            <span class="nx-label">Q-BECK</span>
-            <span class="nx-sub">arXiv:2611.17245</span>
-          </a>
-
-          <a class="nx-node preprint" data-nx-id="pre-kqbe" href="https://arxiv.org/abs/2612.03652" target="_blank" rel="noopener" style="left:59.79%; top:30.56%;" title="k-QBE · arXiv:2612.03652">
-            <span class="nx-orb"><span class="nx-index">03</span></span>
-            <span class="nx-label">k-QBE</span>
-            <span class="nx-sub">arXiv:2612.03652</span>
-          </a>
-
-          <a class="nx-node preprint" data-nx-id="pre-qkeda" href="https://doi.org/10.26434/chemrxiv.15013526/v1" target="_blank" rel="noopener" style="left:68.75%; top:47.69%;" title="Q-KEDA · 10.26434/chemrxiv.15013526/v1">
-            <span class="nx-orb"><span class="nx-index">04</span></span>
-            <span class="nx-label">Q-KEDA</span>
-            <span class="nx-sub">ChemRxiv v1</span>
-          </a>
-
-          <a class="nx-node phi-center" data-nx-id="api-hub" href="https://api.pointreyessound.com/docs" target="_blank" rel="noopener" style="left:50.00%; top:47.69%;" aria-label="Point Reyes Sound Phi">
+          <a class="nx-node phi-center" data-nx-id="api-hub" href="https://api.pointreyessound.com/docs" target="_blank" rel="noopener" style="left:50.00%; top:46.30%;" aria-label="Point Reyes Sound Phi">
             <span class="nx-phi-core">
               <span class="nx-hub-ring r1"></span>
               <span class="nx-hub-ring r2"></span>
-              <span class="nx-phi-glyph">&#934;</span>
+              <svg viewBox="0 0 100 100" aria-hidden="true" style="width:54%; height:54%; display:block; overflow:visible;">
+                <!-- Unbroken classical vertical stem + serifs -->
+                <rect x="45.5" y="10" width="9" height="80" rx="1.2" fill="#FFFFFF" />
+                <rect x="33" y="10" width="34" height="5.5" rx="1.2" fill="#FFFFFF" />
+                <rect x="33" y="84.5" width="34" height="5.5" rx="1.2" fill="#FFFFFF" />
+                <!-- Classical Phi bowl -->
+                <ellipse cx="50" cy="50" rx="28" ry="22" fill="none" stroke="#FFFFFF" stroke-width="8.5" />
+              </svg>
             </span>
           </a>
         </div>
@@ -1806,7 +2223,7 @@
       <!-- =================================================================
            SLIDE 05 / 06 — LEADERSHIP & SCIENTIFIC ADVISORY BOARD (PORTRAITS + INSTITUTIONS ONLY)
            ================================================================= -->
-      <section class="slide" id="slide-5" data-slide="5">
+      <section class="slide" id="slide-6" data-slide="6">
         <header class="slide-header">
           <div class="brand-lockup">
             <img src="/PRS_logo_v2.jpeg?v=5" alt="Point Reyes Sound" />
@@ -1814,7 +2231,7 @@
             <span class="brand-sep">|</span>
             <span class="section-tag">Leadership &amp; Advisors</span>
           </div>
-          <span class="slide-num">05 / 06</span>
+          <span class="slide-num">06 / 07</span>
         </header>
 
         <div class="slide-headline-block centered" style="margin:1.6cqh 0 2.0cqh;">
@@ -1887,7 +2304,7 @@
       <!-- =================================================================
            SLIDE 06 / 06 — PRE-SEED FINANCING & DESIGN PARTNERSHIP ASK
            ================================================================= -->
-      <section class="slide" id="slide-6" data-slide="6">
+      <section class="slide" id="slide-7" data-slide="7">
         <header class="slide-header">
           <div class="brand-lockup">
             <img src="/PRS_logo_v2.jpeg?v=5" alt="Point Reyes Sound" />
@@ -1895,19 +2312,19 @@
             <span class="brand-sep">|</span>
             <span class="section-tag">Pre-Seed Financing</span>
           </div>
-          <span class="slide-num">06 / 06</span>
+          <span class="slide-num">07 / 07</span>
         </header>
 
         <div class="slide-headline-block centered" style="margin:1.3cqh 0 1.3cqh;">
           <h2 class="slide-title">Pre-Seed Financing</h2>
-          <div class="slide-sub">$2.0M on $16.0M Post-Money Cap &nbsp;·&nbsp; 12.5% Equity &nbsp;·&nbsp; 24-Month Runway (+$75K Federal Grant)</div>
+          <div class="slide-sub">$300K for 6% Equity &nbsp;·&nbsp; $5.0M Post-Money Valuation &nbsp;·&nbsp; 12-Month Runway (+$75K Federal Grant)</div>
         </div>
 
         <div class="slide-body" style="gap:1.5cqh;">
           <div class="grid-3">
             <div class="card gold-rim" style="padding:1.3cqh 1.4cqw; text-align:center;">
-              <div class="metric-big">$2.0M</div>
-              <div class="metric-label">Pre-Seed Round ($16.0M Post Cap)</div>
+              <div class="metric-big">$300K</div>
+              <div class="metric-label">Pre-Seed Ask (6% · $5.0M Post)</div>
             </div>
             <div class="card" style="padding:1.3cqh 1.4cqw; text-align:center;">
               <div class="metric-big champagne">$1.5M</div>
@@ -1922,7 +2339,7 @@
           <div class="grid-2" style="flex:1;">
             <!-- Capital Allocation Donut -->
             <div class="card" style="justify-content:space-between;">
-              <div class="card-eyebrow" style="margin-bottom:0;">Capital Allocation ($2,000,000 · 24 Months)</div>
+              <div class="card-eyebrow" style="margin-bottom:0;">Capital Allocation ($300,000 · 12 Months)</div>
               <div style="display:flex; align-items:center; gap:2.0cqw; flex:1;">
                 <div style="width:19cqh; height:19cqh; position:relative; flex-shrink:0;">
                   <svg viewBox="0 0 42 42" style="width:100%; height:100%; transform:rotate(-90deg);">
@@ -1932,22 +2349,22 @@
                     <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#FFF5CC" stroke-width="6.2" stroke-dasharray="20 80" stroke-dashoffset="-80"></circle>
                   </svg>
                   <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;">
-                    <span style="font-family:var(--font-serif); font-size:2.6cqh; font-weight:700; color:#fff;">$2.0M</span>
-                    <span style="font-family:var(--font-mono); font-size:0.95cqh; color:var(--ice);">24 MO</span>
+                    <span style="font-family:var(--font-serif); font-size:2.6cqh; font-weight:700; color:#fff;">$300K</span>
+                    <span style="font-family:var(--font-mono); font-size:0.95cqh; color:var(--ice);">12 MO</span>
                   </div>
                 </div>
                 <div style="flex:1; display:flex; flex-direction:column; gap:1.1cqh;">
                   <div style="display:flex; justify-content:space-between; align-items:center; padding:0.9cqh 1.0cqw; border-radius:7px; background:rgba(248,223,152,0.10); border-left:3.5px solid #F8DF98;">
                     <span style="font-size:1.45cqh; color:#F8DF98; font-weight:600;">Compiler &amp; Solver Kernel Team</span>
-                    <strong style="font-family:var(--font-mono); font-size:1.25cqh; color:#fff;">$1,060K (53%)</strong>
+                    <strong style="font-family:var(--font-mono); font-size:1.25cqh; color:#fff;">$159K (53%)</strong>
                   </div>
                   <div style="display:flex; justify-content:space-between; align-items:center; padding:0.9cqh 1.0cqw; border-radius:7px; background:rgba(167,189,242,0.10); border-left:3.5px solid #A7BDF2;">
                     <span style="font-size:1.45cqh; color:#A7BDF2; font-weight:600;">Productionize Core EDA Solvers</span>
-                    <strong style="font-family:var(--font-mono); font-size:1.25cqh; color:#fff;">$540K (27%)</strong>
+                    <strong style="font-family:var(--font-mono); font-size:1.25cqh; color:#fff;">$81K (27%)</strong>
                   </div>
                   <div style="display:flex; justify-content:space-between; align-items:center; padding:0.9cqh 1.0cqw; border-radius:7px; background:rgba(255,245,204,0.08); border-left:3.5px solid #FFF5CC;">
                     <span style="font-size:1.45cqh; color:#FFF5CC; font-weight:600;">Chipmaker Pilot Compute &amp; Infra</span>
-                    <strong style="font-family:var(--font-mono); font-size:1.25cqh; color:#fff;">$400K (20%)</strong>
+                    <strong style="font-family:var(--font-mono); font-size:1.25cqh; color:#fff;">$60K (20%)</strong>
                   </div>
                 </div>
               </div>
@@ -1959,7 +2376,7 @@
               <div style="flex:1; display:flex; flex-direction:column; gap:1.2cqh;">
                 <div style="flex:1; display:flex; align-items:center; gap:1.3cqw; padding:0 1.5cqw; border-radius:9px; background:rgba(248,223,152,0.09); border-left:4px solid var(--gold);">
                   <span style="width:0.75cqh; height:0.75cqh; border-radius:50%; background:var(--gold); flex-shrink:0;"></span>
-                  <strong style="font-family:var(--font-serif); font-size:2.65cqh; font-weight:700; color:#FFFFFF; line-height:1.15;">Production Q-BOLTZ EDA SDK</strong>
+                  <strong style="font-family:var(--font-serif); font-size:2.65cqh; font-weight:700; color:#FFFFFF; line-height:1.15;">Production SDK</strong>
                 </div>
                 <div style="flex:1; display:flex; align-items:center; gap:1.3cqw; padding:0 1.5cqw; border-radius:9px; background:rgba(248,223,152,0.09); border-left:4px solid var(--gold);">
                   <span style="width:0.75cqh; height:0.75cqh; border-radius:50%; background:var(--gold); flex-shrink:0;"></span>
@@ -1999,7 +2416,7 @@
   <nav class="deck-controls" aria-label="Deck Navigation">
     <button class="ctrl-btn" id="btn-prev" type="button" aria-label="Previous Slide">← Prev</button>
     <div class="ctrl-dots" id="ctrl-dots"></div>
-    <span class="ctrl-counter" id="ctrl-counter">01 / 06</span>
+    <span class="ctrl-counter" id="ctrl-counter">01 / 07</span>
     <button class="ctrl-btn" id="btn-next" type="button" aria-label="Next Slide">Next →</button>
     <button class="ctrl-btn" id="btn-fullscreen" type="button" aria-label="Toggle Fullscreen" title="Toggle Fullscreen (F)">⛶ Fullscreen</button>
     <a class="ctrl-btn primary" href="/Point_Reyes_Sound_Deck.pdf" download="Point_Reyes_Sound_Deck.pdf">Download PDF ↓</a>
@@ -2062,7 +2479,7 @@
         slides.forEach((s, i) => s.classList.toggle("active", i === current));
         dots.forEach((d, i) => d.classList.toggle("active", i === current));
         counter.textContent = `${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
-        if (current === 3 && typeof triggerNexusEntrance === "function") {
+        if (slides[current]?.classList.contains("slide-nexus") && typeof triggerNexusEntrance === "function") {
           triggerNexusEntrance();
         }
         wakeControls();
@@ -2575,49 +2992,56 @@
       }
 
       // =====================================================================
-      // SLIDE 05 — CRYSTALLINE HEXAGONAL LATTICE ENGINE (CENTERED RED PHI)
+      // SLIDE 05 — 8-PATENT CONCENTRIC OCTAGON CONNECTED SWARM (CENTERED PHI)
       // =====================================================================
       const NX_NODES = {
-        "pat-qbe":    { x: 260,  y: 515, r: 40 },
-        "pat-qbeck":  { x: 585,  y: 145, r: 40 },
-        "pat-kqbe":   { x: 1335, y: 145, r: 40 },
-        "pat-qkeda":  { x: 1660, y: 515, r: 40 },
-        "pat-tbdr":   { x: 1335, y: 845, r: 40 },
-        "pat-ptok":   { x: 585,  y: 845, r: 40 },
-        "pre-qbescf": { x: 600,  y: 515, r: 36 },
-        "pre-qbeck":  { x: 772,  y: 330, r: 36 },
-        "pre-kqbe":   { x: 1148, y: 330, r: 36 },
-        "pre-qkeda":  { x: 1320, y: 515, r: 36 },
-        "api-hub":    { x: 960,  y: 515, r: 84 }
+        "pat-qbe":   { x: 609,  y: 355, r: 40 },
+        "pat-qbeck": { x: 815,  y: 149, r: 40 },
+        "pat-kqbe":  { x: 1105, y: 149, r: 40 },
+        "pat-qkeda": { x: 1311, y: 355, r: 40 },
+        "pat-qgame": { x: 1311, y: 645, r: 40 },
+        "pat-tbdr":  { x: 1105, y: 851, r: 40 },
+        "pat-vqbe":  { x: 815,  y: 851, r: 40 },
+        "pat-psf":   { x: 609,  y: 645, r: 40 },
+        "api-hub":   { x: 960,  y: 500, r: 84 }
       };
 
       const NX_EDGES = [
-        // Outer C6 Gold Hexagon — Patent Chain: QBE -> Q-BECK -> k-QBE -> Q-KEDA -> RNS-TBDR -> P-Tok
-        { from: "pat-qbe",   to: "pat-qbeck", kind: "patent-chain",   arrow: "nxArrowGold", color: "#F8DF98", speed: 0.36 },
-        { from: "pat-qbeck", to: "pat-kqbe",  kind: "patent-chain",   arrow: "nxArrowGold", color: "#F8DF98", speed: 0.34 },
-        { from: "pat-kqbe",  to: "pat-qkeda", kind: "patent-chain",   arrow: "nxArrowGold", color: "#F8DF98", speed: 0.36 },
-        { from: "pat-qkeda", to: "pat-tbdr",  kind: "patent-chain",   arrow: "nxArrowGold", color: "#F8DF98", speed: 0.36 },
-        { from: "pat-tbdr",  to: "pat-ptok",  kind: "patent-chain",   arrow: "nxArrowGold", color: "#F8DF98", speed: 0.34 },
-        { from: "pat-ptok",  to: "pat-qbe",   kind: "patent-closure", color: "rgba(248,223,152,0.5)", speed: 0.18 },
+        // 1. Outer Concentric Octagon Perimeter (P1 -> P2 -> ... -> P8 -> P1, Electric Blue)
+        { from: "pat-qbe",   to: "pat-qbeck", kind: "patent-chain", arrow: "nxArrowIce", color: "#60A5FA", speed: 0.34 },
+        { from: "pat-qbeck", to: "pat-kqbe",  kind: "patent-chain", arrow: "nxArrowIce", color: "#60A5FA", speed: 0.34 },
+        { from: "pat-kqbe",  to: "pat-qkeda", kind: "patent-chain", arrow: "nxArrowIce", color: "#60A5FA", speed: 0.34 },
+        { from: "pat-qkeda", to: "pat-qgame", kind: "patent-chain", arrow: "nxArrowIce", color: "#60A5FA", speed: 0.34 },
+        { from: "pat-qgame", to: "pat-tbdr",  kind: "patent-chain", arrow: "nxArrowIce", color: "#60A5FA", speed: 0.34 },
+        { from: "pat-tbdr",  to: "pat-vqbe",  kind: "patent-chain", arrow: "nxArrowIce", color: "#60A5FA", speed: 0.34 },
+        { from: "pat-vqbe",  to: "pat-psf",   kind: "patent-chain", arrow: "nxArrowIce", color: "#60A5FA", speed: 0.34 },
+        { from: "pat-psf",   to: "pat-qbe",   kind: "patent-chain", arrow: "nxArrowIce", color: "#60A5FA", speed: 0.34 },
 
-        // Inner Ice-Blue Shell — Preprint Chain: QBE-SCF -> Q-BECK -> k-QBE -> Q-KEDA
-        { from: "pre-qbescf", to: "pre-qbeck", kind: "preprint-chain", arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.42 },
-        { from: "pre-qbeck",  to: "pre-kqbe",  kind: "preprint-chain", arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.40 },
-        { from: "pre-kqbe",   to: "pre-qkeda", kind: "preprint-chain", arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.42 },
+        // 2. Octagram 2-Step Swarm Cross-Connections (Connected Mesh)
+        { from: "pat-qbe",   to: "pat-kqbe",  kind: "swarm-chord", arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.28 },
+        { from: "pat-kqbe",  to: "pat-qgame", kind: "swarm-chord", arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.28 },
+        { from: "pat-qgame", to: "pat-vqbe",  kind: "swarm-chord", arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.28 },
+        { from: "pat-vqbe",  to: "pat-qbe",   kind: "swarm-chord", arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.28 },
+        { from: "pat-qbeck", to: "pat-qkeda", kind: "swarm-chord", arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.26 },
+        { from: "pat-qkeda", to: "pat-tbdr",  kind: "swarm-chord", arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.26 },
+        { from: "pat-tbdr",  to: "pat-psf",   kind: "swarm-chord", arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.26 },
+        { from: "pat-psf",   to: "pat-qbeck", kind: "swarm-chord", arrow: "nxArrowIce", color: "#7DD3FC", speed: 0.26 },
 
-        // Collinear Radial Couplings (Outer Patent -> Inner Preprint)
-        { from: "pat-qbe",   to: "pre-qbescf", kind: "radial-cross", color: "#FB7185", speed: 0.44 },
-        { from: "pat-qbeck", to: "pre-qbeck",  kind: "radial-cross", color: "#FB7185", speed: 0.44 },
-        { from: "pat-kqbe",  to: "pre-kqbe",   kind: "radial-cross", color: "#FB7185", speed: 0.44 },
-        { from: "pat-qkeda", to: "pre-qkeda",  kind: "radial-cross", color: "#FB7185", speed: 0.44 },
+        // 3. Deep 3-Step Swarm Cross-Links (P1<->P4, P2<->P5, P6<->P1, P8<->P3)
+        { from: "pat-qbe",   to: "pat-qkeda", kind: "swarm-cross", arrow: "nxArrowRose", color: "#FDA4AF", speed: 0.22 },
+        { from: "pat-qbeck", to: "pat-qgame", kind: "swarm-cross", arrow: "nxArrowRose", color: "#FDA4AF", speed: 0.22 },
+        { from: "pat-tbdr",  to: "pat-qbe",   kind: "swarm-cross", arrow: "nxArrowRose", color: "#FDA4AF", speed: 0.22 },
+        { from: "pat-psf",   to: "pat-kqbe",  kind: "swarm-cross", arrow: "nxArrowRose", color: "#FDA4AF", speed: 0.22 },
 
-        // Symmetric 6-Fold Radial Spokes funneling into Central Red Phi
-        { from: "pre-qbescf", to: "api-hub", kind: "radial-ice",  arrow: "nxArrowRose", color: "#7DD3FC", speed: 0.50 },
-        { from: "pre-qbeck",  to: "api-hub", kind: "radial-ice",  arrow: "nxArrowRose", color: "#7DD3FC", speed: 0.50 },
-        { from: "pre-kqbe",   to: "api-hub", kind: "radial-ice",  arrow: "nxArrowRose", color: "#7DD3FC", speed: 0.50 },
-        { from: "pre-qkeda",  to: "api-hub", kind: "radial-ice",  arrow: "nxArrowRose", color: "#7DD3FC", speed: 0.50 },
-        { from: "pat-tbdr",   to: "api-hub", kind: "radial-gold", arrow: "nxArrowRose", color: "#F8DF98", speed: 0.44 },
-        { from: "pat-ptok",   to: "api-hub", kind: "radial-gold", arrow: "nxArrowRose", color: "#F8DF98", speed: 0.44 }
+        // 4. All 8 Radial Spokes Funneling into Central Crimson Phi
+        { from: "pat-qbe",   to: "api-hub", kind: "radial-gold", arrow: "nxArrowRose", color: "#F8DF98", speed: 0.44 },
+        { from: "pat-qbeck", to: "api-hub", kind: "radial-gold", arrow: "nxArrowRose", color: "#F8DF98", speed: 0.44 },
+        { from: "pat-kqbe",  to: "api-hub", kind: "radial-gold", arrow: "nxArrowRose", color: "#F8DF98", speed: 0.44 },
+        { from: "pat-qkeda", to: "api-hub", kind: "radial-gold", arrow: "nxArrowRose", color: "#F8DF98", speed: 0.44 },
+        { from: "pat-qgame", to: "api-hub", kind: "radial-gold", arrow: "nxArrowRose", color: "#F8DF98", speed: 0.44 },
+        { from: "pat-tbdr",  to: "api-hub", kind: "radial-gold", arrow: "nxArrowRose", color: "#F8DF98", speed: 0.44 },
+        { from: "pat-vqbe",  to: "api-hub", kind: "radial-gold", arrow: "nxArrowRose", color: "#F8DF98", speed: 0.44 },
+        { from: "pat-psf",   to: "api-hub", kind: "radial-gold", arrow: "nxArrowRose", color: "#F8DF98", speed: 0.44 }
       ];
 
       function computeCrystalSegment(edge) {
@@ -2725,29 +3149,19 @@
       }
 
       function triggerNexusEntrance() {
-        const order = ["pat-qbe", "pat-qbeck", "pat-kqbe", "pat-qkeda", "pat-tbdr", "pat-ptok", "pre-qbescf", "pre-qbeck", "pre-kqbe", "pre-qkeda", "api-hub"];
-        order.forEach((nid, i) => {
-          setTimeout(() => {
-            const el = document.querySelector(`[data-nx-id="${nid}"]`);
-            if (!el) return;
-            el.classList.remove("is-pulse");
-            void el.offsetWidth;
-            el.classList.add("is-pulse");
-            if (nid === "api-hub") {
-              nxShockwaves.push({ r: 84, alpha: 0.85, color: "225,38,71" });
-              setTimeout(() => nxShockwaves.push({ r: 84, alpha: 0.65, color: "248,223,152" }), 180);
-            }
-          }, i * 85);
-        });
+        /* Static connected swarm — animations disabled */
       }
 
       if (nexusCanvas) {
+        nexusCanvas.style.display = "none";
+      }
+      if (false && nexusCanvas) {
         const ctx = nexusCanvas.getContext("2d");
         let lastNxT = performance.now();
 
         function drawNexusFrame(now) {
           requestAnimationFrame(drawNexusFrame);
-          if (current !== 3 || !ctx) {
+          if (!slides[current]?.classList.contains("slide-nexus") || !ctx) {
             lastNxT = now;
             return;
           }
