@@ -64,6 +64,18 @@ export default defineConfig({
           ) {
             req.url = '/worlds.html';
           }
+          if (req.url === '/research/qkeda' || req.url === '/research/qkeda/') {
+            req.url = '/research/qkeda.html';
+          }
+          if (req.url === '/research/kqbeck' || req.url === '/research/kqbeck/') {
+            req.url = '/research/kqbeck.html';
+          }
+          if (req.url === '/research/qbeck' || req.url === '/research/qbeck/') {
+            req.url = '/research/qbeck.html';
+          }
+          if (req.url === '/research/qbe-scf' || req.url === '/research/qbe-scf/') {
+            req.url = '/research/qbe-scf.html';
+          }
           next();
         });
       }

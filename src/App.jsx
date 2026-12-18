@@ -205,6 +205,10 @@ export default function App() {
   // Deep link helper to detect if URL points to Interactive (Q-BOLTZ)
   const getInitialActiveView = () => {
     if (typeof window === "undefined") return "home";
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("slide") || window.location.hash.toLowerCase() === "#research") {
+      return "home";
+    }
     if (getPhoneUiMode()) return "interactive";
     const path = window.location.pathname.toLowerCase().replace(/\/$/, "");
     const hash = window.location.hash.toLowerCase().replace(/^#\/?/, "");
@@ -866,6 +870,9 @@ export default function App() {
 
           <div className="footer-col-resources">
             <h4>Publications &amp; Benchmarks</h4>
+            <a href="/research/qkeda">
+              Q-KEDA: Chemical Bonds (ChemRxiv:15013526/v1) &rarr;
+            </a>
             <a href="/research/kqbeck">
               k-Q-BECK: Crystalline Solids (arXiv:2612.03652) &rarr;
             </a>
