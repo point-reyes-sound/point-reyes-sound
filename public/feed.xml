@@ -3,10 +3,18 @@
   <channel>
     <title>Point Reyes Sound — Research &amp; Technical Application Notes</title>
     <link>https://www.pointreyessound.com/</link>
-    <description>Deterministic O(N³) Quantum Boltzmann solvers (QBE-SCF, Q-BECK, k-Q-BECK), benchmark datasets, and semiconductor TCAD application notes from Point Reyes Sound, Inc.</description>
+    <description>Deterministic O(N³) Quantum Boltzmann solvers (QBE-SCF, Q-BECK, k-Q-BECK, Q-KEDA), benchmark datasets, and semiconductor TCAD application notes from Point Reyes Sound, Inc.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 23:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 18:30:00 GMT</lastBuildDate>
     <atom:link href="https://www.pointreyessound.com/feed.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>Q-KEDA: Quantum Kinetic Energy Decomposition Analysis of Chemical Bonds (ChemRxiv:15013526/v1)</title>
+      <link>https://www.pointreyessound.com/research/qkeda</link>
+      <guid isPermaLink="true">https://www.pointreyessound.com/research/qkeda</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Coherence-preserving energy decomposition grounded in the stationary first equation of the quantum Boltzmann hierarchy with Pauli-frozen subtraction and zero fragment-localizing projectors: 0.18 kcal/mol MAE vs. ALMO-EDA2 up to 853 atomic orbitals, +/-0.0012 shot-noise resilience at 10^4 shots, and the Quantum Boltzmann Entrainment Tensor (Q-BET).</description>
+    </item>
 
     <item>
       <title>Technical Note: Eliminating Artificial DFT Barrier Spikes in α-SiO₂ Gate-Oxide Oxygen Vacancies for Synopsys Sentaurus TCAD .LUT Compact Models</title>

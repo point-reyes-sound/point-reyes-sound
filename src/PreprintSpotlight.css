@@ -2,6 +2,10 @@
    RESEARCH SECTION — SWIPEABLE LINKEDIN CAROUSEL ON OPAQUE BLACK WIDESCREEN
    ========================================================================== */
 
+#research {
+  scroll-margin-top: 76px;
+}
+
 .research-carousel-stage {
   width: 100vw;
   min-height: calc(100vh - 80px);
@@ -154,6 +158,10 @@
 }
 
 @media (max-width: 680px) {
+  #research {
+    scroll-margin-top: 56px;
+  }
+
   .research-carousel-stage {
     padding: 32px 14px 48px;
     min-height: auto;

@@ -4,7 +4,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.pointreyessound.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -15,6 +15,12 @@
     </image:image>
     <image:image>
       <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-k-q-beck-slide-3.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-q-keda-slide-4.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-q-keda-slide-5.png</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.pointreyessound.com/assets/preprint/prs_og_card_v3.png</image:loc>
@@ -48,6 +54,21 @@
     <priority>0.96</priority>
     <image:image>
       <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-quantum-worlds-ipad.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.pointreyessound.com/research/qkeda</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/assets/preprint/og_qkeda_1600x840.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-q-keda-slide-4.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pointreyessound.com/figures/point-reyes-sound-q-keda-slide-5.png</image:loc>
     </image:image>
   </url>
   <url>

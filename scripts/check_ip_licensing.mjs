@@ -169,6 +169,7 @@ function auditKeyPages() {
   // Ensure canonical copyright + reuse notice remain present and public pages are NOT noindexed
   const mustRemainIndexable = [
     'index.html',
+    'public/research/qkeda.html',
     'public/research/kqbeck.html',
     'public/research/qbeck.html',
     'public/research/qbe-scf.html',
