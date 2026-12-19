@@ -48,7 +48,7 @@
       "permanent": false
     },
     {
-      "source": "/papers/(.*)",
+      "source": "/papers/papermache_criterion.pdf",
       "destination": "/#research",
       "permanent": true
     }
@@ -153,6 +153,18 @@
     {
       "source": "/pre-seed-deck",
       "destination": "/pre-seed-deck.html"
+    },
+    {
+      "source": "/papers/rendering-the-quantum-fluid-tbdr.pdf",
+      "destination": "/papers/rendering-the-quantum-fluid-tbdr.pdf"
+    },
+    {
+      "source": "/papers/quantum-boltzmann-entrainment-tensor-qbet.pdf",
+      "destination": "/papers/quantum-boltzmann-entrainment-tensor-qbet.pdf"
+    },
+    {
+      "source": "/papers/hardware-resource-compilation-ftqc.pdf",
+      "destination": "/papers/hardware-resource-compilation-ftqc.pdf"
     },
     {
       "source": "/interactive",
@@ -324,6 +336,27 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600, s-maxage=3600"
+        }
+      ]
+    },
+    {
+      "source": "/papers/(rendering-the-quantum-fluid-tbdr|quantum-boltzmann-entrainment-tensor-qbet|hardware-resource-compilation-ftqc)\\.pdf",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/pdf"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, s-maxage=86400"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
         }
       ]
     },
