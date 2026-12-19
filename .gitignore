@@ -28,6 +28,9 @@ scratch/
 deck/
 *.pdf
 !public/cv.pdf
+!public/papers/rendering-the-quantum-fluid-tbdr.pdf
+!public/papers/quantum-boltzmann-entrainment-tensor-qbet.pdf
+!public/papers/hardware-resource-compilation-ftqc.pdf
 *.aux
 *.log
 server/

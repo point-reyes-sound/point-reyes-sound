@@ -200,12 +200,19 @@ function auditKeyPages() {
     fail('source:src/App.jsx: footer missing canonical copyright or prior written permission notice');
   }
 
-  // Ensure unpublished technical whitepaper PDFs are not publicly hosted under papers/ or public/papers/
-  for (const relDir of ['public/papers', 'papers']) {
-    const pdfs = walkFiles(path.join(ROOT, relDir), new Set(['.pdf']));
-    for (const pdf of pdfs) {
-      fail(`source:${path.relative(ROOT, pdf)}: unintended public technical whitepaper PDF exposed`);
+  // Allow ONLY the exact 3 whitepapers cited on the submitted Anthropic CV under public/papers/; block all other PDFs
+  const ALLOWED_CV_WHITEPAPERS = new Set([
+    'rendering-the-quantum-fluid-tbdr.pdf',
+    'quantum-boltzmann-entrainment-tensor-qbet.pdf',
+    'hardware-resource-compilation-ftqc.pdf',
+  ]);
+  for (const pdf of walkFiles(path.join(ROOT, 'public/papers'), new Set(['.pdf']))) {
+    if (!ALLOWED_CV_WHITEPAPERS.has(path.basename(pdf))) {
+      fail(`source:${path.relative(ROOT, pdf)}: unintended public PDF exposed under public/papers/`);
     }
+  }
+  for (const pdf of walkFiles(path.join(ROOT, 'papers'), new Set(['.pdf']))) {
+    fail(`source:${path.relative(ROOT, pdf)}: unintended duplicate PDF exposed under papers/`);
   }
 
   // Ensure robots.txt preserves Search/Citation bots while disallowing bulk AI training scrapers
@@ -266,8 +273,15 @@ if (CHECK_DIST) {
     auditHtmlFiles(distDir, 'dist');
     auditSitemap(path.join(distDir, 'sitemap.xml'), 'dist/sitemap.xml');
     auditImages(distDir, 'dist', true);
+    const allowedDistPapers = new Set([
+      'rendering-the-quantum-fluid-tbdr.pdf',
+      'quantum-boltzmann-entrainment-tensor-qbet.pdf',
+      'hardware-resource-compilation-ftqc.pdf',
+    ]);
     for (const pdf of walkFiles(path.join(distDir, 'papers'), new Set(['.pdf']))) {
-      fail(`dist:${path.relative(distDir, pdf)}: unintended public technical whitepaper PDF in dist/`);
+      if (!allowedDistPapers.has(path.basename(pdf))) {
+        fail(`dist:${path.relative(distDir, pdf)}: unintended public PDF in dist/papers/`);
+      }
     }
   }
 }

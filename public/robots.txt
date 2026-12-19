@@ -60,7 +60,6 @@ Disallow: /papers/
 
 User-agent: Claude-User
 Allow: /
-Disallow: /papers/
 
 User-agent: PerplexityBot
 Allow: /
