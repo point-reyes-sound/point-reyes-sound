@@ -9,7 +9,7 @@
     <link rel="shortcut icon" href="/favicon.ico?v=6" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Point Reyes Sound | Quantum Boltzmann Solvers for Molecules &amp; Materials</title>
-    <meta name="description" content="Best-in-class deterministic O(N³) Quantum Boltzmann solvers (QBE-SCF, Q-BECK, k-Q-BECK) for strongly correlated molecules, crystalline solids, spin defects, and semiconductor TCAD." />
+    <meta name="description" content="Best-in-class deterministic O(N³) Quantum Boltzmann solvers (QBE-SCF, Q-BECK, k-Q-BECK, Q-KEDA) for strongly correlated molecules, chemical bonds, crystalline solids, spin defects, and semiconductor TCAD." />
     <meta name="keywords" content="Point Reyes Sound, Quantum Boltzmann Solvers, Quantum Boltzmann Equation, k-Q-BECK, Q-BECK, QBE-SCF, Q-KEDA, Crystalline Solids, Semiconductor TCAD, Gate-Oxide Defects, Sentaurus LUT, Spin Defects, Correlated Oxides, Molecules and Materials, Romit Chakraborty" />
     <meta name="author" content="Point Reyes Sound, Inc." />
     <link rel="canonical" href="https://www.pointreyessound.com/" />
@@ -30,19 +30,19 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.pointreyessound.com/" />
     <meta property="og:title" content="Point Reyes Sound | Quantum Boltzmann Solvers for Molecules &amp; Materials" />
-    <meta property="og:description" content="Deterministic O(N³) Quantum Boltzmann solvers (QBE-SCF, Q-BECK, k-Q-BECK) for correlated molecules, crystalline solids, spin defects, and semiconductor TCAD." />
+    <meta property="og:description" content="Deterministic O(N³) Quantum Boltzmann solvers (QBE-SCF, Q-BECK, k-Q-BECK, Q-KEDA) for correlated molecules, chemical bonds, crystalline solids, spin defects, and semiconductor TCAD." />
     <meta property="og:image" content="https://www.pointreyessound.com/assets/preprint/prs_og_card_v3.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="2400" />
     <meta property="og:image:height" content="1260" />
-    <meta property="og:image:alt" content="Point Reyes Sound — QBE-SCF, Q-BECK, and k-Q-BECK Quantum Boltzmann Solvers" />
+    <meta property="og:image:alt" content="Point Reyes Sound — QBE-SCF, Q-BECK, k-Q-BECK, and Q-KEDA Quantum Boltzmann Solvers" />
     <meta property="og:site_name" content="Point Reyes Sound, Inc." />
 
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://www.pointreyessound.com/" />
     <meta name="twitter:title" content="Point Reyes Sound | Quantum Boltzmann Solvers for Molecules &amp; Materials" />
-    <meta name="twitter:description" content="Deterministic O(N³) Quantum Boltzmann solvers (QBE-SCF, Q-BECK, k-Q-BECK) for correlated molecules, crystalline solids, spin defects, and semiconductor TCAD." />
+    <meta name="twitter:description" content="Deterministic O(N³) Quantum Boltzmann solvers (QBE-SCF, Q-BECK, k-Q-BECK, Q-KEDA) for correlated molecules, chemical bonds, crystalline solids, spin defects, and semiconductor TCAD." />
     <meta name="twitter:image" content="https://www.pointreyessound.com/assets/preprint/prs_og_card_v3.png" />
 
     <!-- Google Fonts: EB Garamond, JetBrains Mono, Inter -->
@@ -148,6 +148,7 @@
             "https://arxiv.org/abs/2608.14979",
             "https://arxiv.org/abs/2611.17245",
             "https://arxiv.org/abs/2612.03652",
+            "https://doi.org/10.26434/chemrxiv.15013526/v1",
             "https://scholar.google.com/citations?user=m4HlFRIAAAAJ",
             "https://orcid.org/0000-0002-4638-6346",
             "https://arxiv.org/a/chakraborty_r_1.html",
@@ -167,8 +168,15 @@
           ],
           "url": "https://www.pointreyessound.com",
           "logo": "https://www.pointreyessound.com/PRS_logo_v2.jpeg",
+          "image": [
+            { "@id": "https://www.pointreyessound.com/#tile-qkeda" },
+            { "@id": "https://www.pointreyessound.com/#tile-qkeda-ladder" },
+            { "@id": "https://www.pointreyessound.com/#tile-kqbeck" },
+            { "@id": "https://www.pointreyessound.com/#tile-qbeck" },
+            { "@id": "https://www.pointreyessound.com/#tile-qbescf" }
+          ],
           "slogan": "Quantum Boltzmann Solvers for Molecules & Materials",
-          "description": "Point Reyes Sound builds best-in-class deterministic O(N³) Quantum Boltzmann solvers (QBE-SCF, Q-BECK, k-Q-BECK) for strongly correlated molecules, crystalline solids, spin defects, correlated oxides, and automated semiconductor TCAD trap-table generation.",
+          "description": "Point Reyes Sound builds best-in-class deterministic O(N³) Quantum Boltzmann solvers (QBE-SCF, Q-BECK, k-Q-BECK, Q-KEDA) for strongly correlated molecules, chemical bond decomposition, crystalline solids, spin defects, correlated oxides, and automated semiconductor TCAD trap-table generation.",
           "foundingDate": "2026-04-28",
           "founder": {
             "@id": "https://www.rchakraborty.dev#person"
@@ -200,9 +208,11 @@
             "https://arxiv.org/abs/2608.14979",
             "https://arxiv.org/abs/2611.17245",
             "https://arxiv.org/abs/2612.03652",
+            "https://doi.org/10.26434/chemrxiv.15013526/v1",
             "https://doi.org/10.5281/zenodo.21940451",
             "https://doi.org/10.5281/zenodo.24149207",
-            "https://doi.org/10.5281/zenodo.24746910"
+            "https://doi.org/10.5281/zenodo.24746910",
+            "https://doi.org/10.5281/zenodo.24849170"
           ],
           "member": [
             {
@@ -253,6 +263,7 @@
           },
           "datePublished": "2026-08-18",
           "url": "https://arxiv.org/abs/2608.14979",
+          "image": { "@id": "https://www.pointreyessound.com/#tile-qbescf" },
           "description": "We introduce a Quantum Boltzmann Equation self-consistent-field (QBE-SCF) framework that propagates the one-electron reduced density matrix via a Bhatnagar-Gross-Krook (BGK) collision operator. QBE-SCF achieves entropic regularization across singularities in conventional electronic structure theory.",
           "associatedMedia": {
             "@id": "https://pointreyessound.com/#dataset-qbescf-benchmark"
@@ -402,19 +413,6 @@
           }
         },
         {
-          "@type": "ScholarlyArticle",
-          "@id": "https://pointreyessound.com/#brief-ftqc-compilation",
-          "headline": "Hardware Resource Compilation for Active-Space Driven Fault-Tolerant Quantum Simulation",
-          "name": "Hardware Resource Compilation for Active-Space Driven Fault-Tolerant Quantum Simulation",
-          "author": {
-            "@id": "https://www.rchakraborty.dev#person"
-          },
-          "publisher": {
-            "@id": "https://pointreyessound.com/#organization"
-          },
-          "datePublished": "2026"
-        },
-        {
           "@type": "WebApplication",
           "@id": "https://www.pointreyessound.com/demo#app",
           "name": "Point Reyes Sound Gate-Oxide TCAD Workstation & REST API",
@@ -435,7 +433,7 @@
             "Point Reyes Sound, Inc.",
             "Quantum Boltzmann Solvers"
           ],
-          "description": "Best-in-class deterministic O(N³) Quantum Boltzmann solvers (QBE-SCF, Q-BECK, k-Q-BECK) for strongly correlated molecules, crystalline solids, spin defects, and semiconductor TCAD.",
+          "description": "Best-in-class deterministic O(N³) Quantum Boltzmann solvers (QBE-SCF, Q-BECK, k-Q-BECK, Q-KEDA) for strongly correlated molecules, chemical bonds, crystalline solids, spin defects, and semiconductor TCAD.",
           "publisher": {
             "@id": "https://pointreyessound.com/#organization"
           },
@@ -450,33 +448,60 @@
             {
               "@type": "SiteNavigationElement",
               "position": 2,
+              "name": "Q-KEDA — Chemical Bond Decomposition",
+              "description": "Projector-free Quantum Kinetic Energy Decomposition Analysis in Wigner phase space (0.18 kcal/mol MAE vs. ALMO-EDA2, scales to 853 AOs; ChemRxiv:15013526/v1).",
+              "url": "https://www.pointreyessound.com/research/qkeda"
+            },
+            {
+              "@type": "SiteNavigationElement",
+              "position": 3,
               "name": "k-Q-BECK — Crystalline Solids",
               "description": "Bloch-space Quantum Boltzmann Equation for static correlation across silicon, graphene Dirac cones, diamond spin defects, and NiO (arXiv:2612.03652).",
               "url": "https://www.pointreyessound.com/research/kqbeck"
             },
             {
               "@type": "SiteNavigationElement",
-              "position": 3,
+              "position": 4,
               "name": "Q-BECK — Static Correlation at Scale",
               "description": "O(N³) cumulant-kernel static correlation solver benchmarked across 36 molecular systems up to 300 atomic orbitals (arXiv:2611.17245).",
               "url": "https://www.pointreyessound.com/research/qbeck"
             },
             {
               "@type": "SiteNavigationElement",
-              "position": 4,
+              "position": 5,
               "name": "QBE-SCF — Foundational Solver",
               "description": "Entropic regularization of mean-field singularities via BGK 1-RDM kinetic transport (Accepted, J. Chem. Phys. 2026).",
               "url": "https://www.pointreyessound.com/research/qbe-scf"
             },
             {
               "@type": "SiteNavigationElement",
-              "position": 5,
+              "position": 6,
               "name": "Phase-Space Cinema",
               "description": "3D Wigner phase-space simulations of crystalline solids, Dirac cones, spin defects, and correlated molecules.",
               "url": "https://www.pointreyessound.com/preview"
             }
           ],
           "inLanguage": "en-US"
+        },
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://pointreyessound.com/#preprint-qkeda-15013526",
+          "headline": "Quantum kinetic energy decomposition analysis of chemical bonds",
+          "name": "Quantum kinetic energy decomposition analysis of chemical bonds",
+          "identifier": "10.26434/chemrxiv.15013526/v1",
+          "sameAs": [
+            "https://doi.org/10.26434/chemrxiv.15013526/v1",
+            "https://doi.org/10.5281/zenodo.24849170",
+            "https://github.com/point-reyes-sound/qkeda-chemical-bonds-data"
+          ],
+          "author": { "@id": "https://www.rchakraborty.dev#person" },
+          "publisher": { "@id": "https://pointreyessound.com/#organization" },
+          "datePublished": "2026-12-18",
+          "url": "https://www.pointreyessound.com/research/qkeda",
+          "image": [
+            { "@id": "https://www.pointreyessound.com/#tile-qkeda" },
+            { "@id": "https://www.pointreyessound.com/#tile-qkeda-ladder" }
+          ]
         },
         {
           "@type": "ScholarlyArticle",
@@ -491,7 +516,8 @@
           "author": { "@id": "https://www.rchakraborty.dev#person" },
           "publisher": { "@id": "https://pointreyessound.com/#organization" },
           "datePublished": "2026-12-03",
-          "url": "https://www.pointreyessound.com/research/kqbeck"
+          "url": "https://www.pointreyessound.com/research/kqbeck",
+          "image": { "@id": "https://www.pointreyessound.com/#tile-kqbeck" }
         },
         {
           "@type": "ScholarlyArticle",
@@ -506,7 +532,8 @@
           "author": { "@id": "https://www.rchakraborty.dev#person" },
           "publisher": { "@id": "https://pointreyessound.com/#organization" },
           "datePublished": "2026-11-12",
-          "url": "https://www.pointreyessound.com/research/qbeck"
+          "url": "https://www.pointreyessound.com/research/qbeck",
+          "image": { "@id": "https://www.pointreyessound.com/#tile-qbeck" }
         },
         {
           "@type": "FAQPage",
@@ -517,7 +544,15 @@
               "name": "What does Point Reyes Sound do?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Point Reyes Sound, Inc. builds deterministic O(N³) and O(N_k N³) Quantum Boltzmann electronic-structure solvers (QBE-SCF, Q-BECK, k-Q-BECK) and automated semiconductor TCAD defect-modeling workflows across strongly correlated molecules, periodic crystalline solids, wide-bandgap spin defects, and gate-oxide dielectrics."
+                "text": "Point Reyes Sound, Inc. builds deterministic O(N³) and O(N_k N³) Quantum Boltzmann electronic-structure solvers (QBE-SCF, Q-BECK, k-Q-BECK), projector-free Quantum Kinetic Energy Decomposition Analysis (Q-KEDA), and automated semiconductor TCAD defect-modeling workflows across strongly correlated molecules, chemical bonds, periodic crystalline solids, wide-bandgap spin defects, and gate-oxide dielectrics."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is Q-KEDA (Quantum Kinetic Energy Decomposition Analysis)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Q-KEDA (ChemRxiv:15013526/v1) decomposes chemical bond interactions directly in Wigner phase space from the stationary first equation of the quantum Boltzmann hierarchy with Pauli-frozen subtraction and zero fragment-localizing projectors. It preserves inter-fragment quantum phase coherence across covalent and multireference bond cleavage (H2, O2, C2H4, N2, C2, relativistic FeO), matches ALMO-EDA2 to 0.18 kcal/mol MAE on noncovalent benchmarks, scales to 853 atomic orbitals, achieves ±0.0012 shot-noise resilience at 10^4 shots on quantum hardware, and introduces the Quantum Boltzmann Entrainment Tensor (Q-BET)."
               }
             },
             {
@@ -557,7 +592,7 @@
               "name": "Where are the open benchmark datasets and verification archives hosted?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "All three cryptographically hashed benchmark archives are permanently published on Zenodo and GitHub: k-Q-BECK Crystalline Solids (DOI: 10.5281/zenodo.24746910, point-reyes-sound/kqbe-solid-state-data), Q-BECK Molecular Static Correlation (DOI: 10.5281/zenodo.24149207, point-reyes-sound/qbeck-static-correlation-data), and QBE-SCF (DOI: 10.5281/zenodo.21940451, point-reyes-sound/p1_qbescf)."
+                "text": "All four cryptographically hashed benchmark archives are permanently published on Zenodo and GitHub: Q-KEDA Chemical Bonds (DOI: 10.5281/zenodo.24849170, point-reyes-sound/qkeda-chemical-bonds-data), k-Q-BECK Crystalline Solids (DOI: 10.5281/zenodo.24746910, point-reyes-sound/kqbe-solid-state-data), Q-BECK Molecular Static Correlation (DOI: 10.5281/zenodo.24149207, point-reyes-sound/qbeck-static-correlation-data), and QBE-SCF (DOI: 10.5281/zenodo.21940451, point-reyes-sound/p1_qbescf)."
               }
             }
           ]
@@ -589,60 +624,81 @@
           "hasPart": [
             {
               "@type": "ImageObject",
+              "@id": "https://www.pointreyessound.com/#tile-qbescf",
               "name": "Point Reyes Sound — QBE-SCF Quantum Boltzmann Equation Self-Consistent-Field (Slide 01/05)",
               "caption": "Point Reyes Sound QBE-SCF Wigner phase-space distribution W(y, k_y) across the BeH2 avoided crossing (Accepted, The Journal of Chemical Physics 2026; arXiv:2608.14979).",
               "contentUrl": "https://www.pointreyessound.com/figures/point-reyes-sound-qbe-scf-slide-1.png",
-              "url": "https://www.pointreyessound.com/research/qbe-scf",
+              "url": "https://www.pointreyessound.com/?slide=qbescf#research",
+              "encodingFormat": "image/png",
               "width": 1280,
               "height": 1600,
+              "isPartOf": { "@id": "https://www.pointreyessound.com/#website" },
+              "about": { "@id": "https://pointreyessound.com/#preprint-2608-14979" },
               "creator": { "@id": "https://pointreyessound.com/#organization" },
               "creditText": "Point Reyes Sound, Inc.",
               "copyrightNotice": "© 2026 Point Reyes Sound, Inc. All rights reserved."
             },
             {
               "@type": "ImageObject",
+              "@id": "https://www.pointreyessound.com/#tile-qbeck",
               "name": "Point Reyes Sound — Q-BECK Static Correlation at Scale in O(N³) Time (Slide 02/05)",
               "caption": "Point Reyes Sound Q-BECK empirical O(N^2.98) runtime scaling and O(N²) bounded working memory (<29 MB at 300 atomic orbitals) across 36 strongly correlated molecular systems (arXiv:2611.17245).",
               "contentUrl": "https://www.pointreyessound.com/figures/point-reyes-sound-q-beck-slide-2.png",
-              "url": "https://www.pointreyessound.com/research/qbeck",
+              "url": "https://www.pointreyessound.com/?slide=qbeck#research",
+              "encodingFormat": "image/png",
               "width": 1280,
               "height": 1600,
+              "isPartOf": { "@id": "https://www.pointreyessound.com/#website" },
+              "about": { "@id": "https://pointreyessound.com/#preprint-2611-17245" },
               "creator": { "@id": "https://pointreyessound.com/#organization" },
               "creditText": "Point Reyes Sound, Inc.",
               "copyrightNotice": "© 2026 Point Reyes Sound, Inc. All rights reserved."
             },
             {
               "@type": "ImageObject",
+              "@id": "https://www.pointreyessound.com/#tile-kqbeck",
               "name": "Point Reyes Sound — k-Q-BECK Correlated Crystalline Solids at Scale (Slide 03/05)",
               "caption": "Point Reyes Sound k-Q-BECK Bloch-space Quantum Boltzmann solver for antiferromagnetic NiO Wigner superexchange (1.87 μ_B, zero Hubbard U), diamond VC⁰ spin defects, and semiconductor TCAD (arXiv:2612.03652).",
               "contentUrl": "https://www.pointreyessound.com/figures/point-reyes-sound-k-q-beck-slide-3.png",
-              "url": "https://www.pointreyessound.com/research/kqbeck",
+              "url": "https://www.pointreyessound.com/?slide=kqbeck#research",
+              "encodingFormat": "image/png",
               "width": 1280,
               "height": 1600,
+              "isPartOf": { "@id": "https://www.pointreyessound.com/#website" },
+              "about": { "@id": "https://pointreyessound.com/#preprint-2612-03652" },
               "creator": { "@id": "https://pointreyessound.com/#organization" },
               "creditText": "Point Reyes Sound, Inc.",
               "copyrightNotice": "© 2026 Point Reyes Sound, Inc. All rights reserved."
             },
             {
               "@type": "ImageObject",
+              "@id": "https://www.pointreyessound.com/#tile-qkeda",
               "name": "Point Reyes Sound Q-KEDA Triple Bond Cleavage in Wigner Phase Space (Slide 04/05)",
               "caption": "Point Reyes Sound Q-KEDA Quantum Kinetic Energy Decomposition Analysis of N2 Triple Bond Cleavage at R = 2.00 A in Wigner Phase Space (ChemRxiv:15013526/v1).",
               "contentUrl": "https://www.pointreyessound.com/figures/point-reyes-sound-q-keda-slide-4.png",
-              "url": "https://www.pointreyessound.com/research/qkeda",
+              "url": "https://www.pointreyessound.com/?slide=qkeda#research",
+              "encodingFormat": "image/png",
               "width": 1280,
               "height": 1600,
+              "representativeOfPage": true,
+              "isPartOf": { "@id": "https://www.pointreyessound.com/#website" },
+              "about": { "@id": "https://pointreyessound.com/#preprint-qkeda-15013526" },
               "creator": { "@id": "https://pointreyessound.com/#organization" },
               "creditText": "Point Reyes Sound, Inc.",
               "copyrightNotice": "© 2026 Point Reyes Sound, Inc. All rights reserved."
             },
             {
               "@type": "ImageObject",
+              "@id": "https://www.pointreyessound.com/#tile-qkeda-ladder",
               "name": "Point Reyes Sound Q-KEDA Covalent Sharing Ladder (Slide 05/05)",
               "caption": "Point Reyes Sound Q-KEDA Covalent Sharing Ladder from Polar FeO (0.29) to Purely Covalent H2 (0.81) (ChemRxiv:15013526/v1).",
               "contentUrl": "https://www.pointreyessound.com/figures/point-reyes-sound-q-keda-slide-5.png",
-              "url": "https://www.pointreyessound.com/research/qkeda",
+              "url": "https://www.pointreyessound.com/?slide=qkeda-ladder#research",
+              "encodingFormat": "image/png",
               "width": 1280,
               "height": 1600,
+              "isPartOf": { "@id": "https://www.pointreyessound.com/#website" },
+              "about": { "@id": "https://pointreyessound.com/#preprint-qkeda-15013526" },
               "creator": { "@id": "https://pointreyessound.com/#organization" },
               "creditText": "Point Reyes Sound, Inc.",
               "copyrightNotice": "© 2026 Point Reyes Sound, Inc. All rights reserved."
