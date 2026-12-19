@@ -27,9 +27,7 @@ rchakraborty.dev/
 scratch/
 deck/
 *.pdf
-!public/papers/*.pdf
-!public/papermache-standalone/papers/*.pdf
-!papers/*.pdf
+!public/cv.pdf
 *.aux
 *.log
 server/

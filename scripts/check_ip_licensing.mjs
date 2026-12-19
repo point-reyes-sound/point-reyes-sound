@@ -199,6 +199,32 @@ function auditKeyPages() {
   if (!/2026 Point Reyes Sound, Inc\. All rights reserved\./.test(appJsx) || !/prior written permission/i.test(appJsx)) {
     fail('source:src/App.jsx: footer missing canonical copyright or prior written permission notice');
   }
+
+  // Ensure unpublished technical whitepaper PDFs are not publicly hosted under papers/ or public/papers/
+  for (const relDir of ['public/papers', 'papers']) {
+    const pdfs = walkFiles(path.join(ROOT, relDir), new Set(['.pdf']));
+    for (const pdf of pdfs) {
+      fail(`source:${path.relative(ROOT, pdf)}: unintended public technical whitepaper PDF exposed`);
+    }
+  }
+
+  // Ensure robots.txt preserves Search/Citation bots while disallowing bulk AI training scrapers
+  const robotsPath = path.join(ROOT, 'public/robots.txt');
+  if (!fs.existsSync(robotsPath)) {
+    fail('public/robots.txt: missing');
+  } else {
+    const robots = fs.readFileSync(robotsPath, 'utf8');
+    for (const requiredBot of ['Googlebot', 'Googlebot-Image', 'OAI-SearchBot', 'Claude-SearchBot']) {
+      if (!robots.includes(`User-agent: ${requiredBot}`)) {
+        fail(`public/robots.txt: missing explicit Search/Citation rule for ${requiredBot}`);
+      }
+    }
+    for (const blockedBot of ['GPTBot', 'ClaudeBot', 'Google-Extended']) {
+      if (!new RegExp(`User-agent:\\s*${blockedBot}\\s*\\nDisallow:\\s*/`, 'i').test(robots)) {
+        fail(`public/robots.txt: missing training-scraper disallow rule for ${blockedBot}`);
+      }
+    }
+  }
 }
 
 // Run source checks
@@ -240,6 +266,9 @@ if (CHECK_DIST) {
     auditHtmlFiles(distDir, 'dist');
     auditSitemap(path.join(distDir, 'sitemap.xml'), 'dist/sitemap.xml');
     auditImages(distDir, 'dist', true);
+    for (const pdf of walkFiles(path.join(distDir, 'papers'), new Set(['.pdf']))) {
+      fail(`dist:${path.relative(distDir, pdf)}: unintended public technical whitepaper PDF in dist/`);
+    }
   }
 }
 

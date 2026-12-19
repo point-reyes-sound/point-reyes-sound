@@ -1,8 +1,104 @@
 # robots.txt for Point Reyes Sound, Inc.
 # https://www.pointreyessound.com
-# Note: Private/investor decks and legacy routes carry HTTP X-Robots-Tag: noindex, nofollow, noarchive
-# and are intentionally left crawlable here so search engines read the noindex header and purge stale entries.
+# Policy: Search, image indexing, and live AI citation bots are explicitly welcomed on
+# public research pages, visual tiles, and /llms.txt; bulk AI model-training scrapers
+# and retired /papers/ whitepaper paths are disallowed.
+# Note: Private/investor decks carry HTTP X-Robots-Tag: noindex, nofollow, noarchive
+# and remain crawlable by search bots so search engines read noindex and purge stale URLs.
 
+# --- Search Engines & Image Discovery ---
+User-agent: Googlebot
+Allow: /
+Disallow: /papers/
+
+User-agent: Googlebot-Image
+Allow: /
+Allow: /figures/
+Allow: /assets/preprint/
+Disallow: /papers/
+
+User-agent: Googlebot-Video
+Allow: /
+Disallow: /papers/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /papers/
+
+User-agent: Applebot
+Allow: /
+Disallow: /papers/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /papers/
+
+# --- Live AI Search & User-Initiated Citation Fetchers (OpenAI / Anthropic / Perplexity) ---
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /figures/
+Allow: /assets/preprint/
+Allow: /research/
+Allow: /notes/
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /papers/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /papers/
+
+User-agent: Claude-SearchBot
+Allow: /
+Allow: /figures/
+Allow: /assets/preprint/
+Allow: /research/
+Allow: /notes/
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /papers/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /papers/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /papers/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /papers/
+
+# --- Bulk AI Model-Training Scrapers (Disallowed for IP Protection) ---
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+# --- Default Crawler Policy ---
 User-agent: *
 Allow: /
 Allow: /demo
@@ -15,5 +111,6 @@ Allow: /figures/
 Allow: /assets/preprint/
 Allow: /llms.txt
 Allow: /llms-full.txt
+Disallow: /papers/
 
 Sitemap: https://www.pointreyessound.com/sitemap.xml

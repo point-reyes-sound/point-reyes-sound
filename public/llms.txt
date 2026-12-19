@@ -1,35 +1,48 @@
 # Point Reyes Sound, Inc.
 
 > Best-in-class Quantum Boltzmann solvers for molecules and materials.
-> Deterministic O(N³) electronic-structure software and TCAD integration across strongly correlated molecules, periodic crystalline solids, wide-bandgap spin defects, and semiconductor gate oxides.
+> Deterministic O(N³) electronic-structure software, quantum kinetic energy decomposition (Q-KEDA), and TCAD integration across strongly correlated molecules, periodic crystalline solids, wide-bandgap spin defects, and semiconductor gate oxides.
 
 ## Company & Software Overview
 - **Company**: Point Reyes Sound, Inc. (San Francisco, CA; https://www.pointreyessound.com).
 - **Products & Delivery**:
   - **Gate-Oxide Defect & TCAD Workstation** (https://www.pointreyessound.com/demo): Interactive evaluation of $\alpha\text{-SiO}_2$ semiconductor gate-oxide oxygen vacancies, multireference bond cleavage, and one-click export of Synopsys Sentaurus TCAD `.LUT` trap tables.
   - **Quantum Boltzmann REST API** (https://api.pointreyessound.com/docs): OpenAPI 3.1 HTTPS endpoints (`GET /v1/health`, `POST /v1/q-beck`, `POST /v1/q-besc`, `POST /v1/p3_kqbe/evaluate`) returning cryptographically verified macroscopic observables for molecular and periodic solid-state targets.
-  - **Enterprise & Academic SDK Licensing**: Direct integration with Python/C++ HPC workflows, PySCF toolchains, and semiconductor device-reliability pipelines (`romit@pointreyessound.com`).
-- **Core Algorithmic Technology**: Conventional multireference methods (`CASSCF`, `DMRG`, `FCI`) scale exponentially ($O(e^N)$) and require manual active-space selection, while standard DFT/Hartree-Fock breaks down at bond stretches, diradicals, Dirac cones, and Mott oxides without fitted Hubbard-$U$ parameters. Point Reyes Sound propagates the one-electron reduced density matrix (1-RDM) in Wigner phase space with autonomous BBGKY cumulant-kernel closures in deterministic $O(N^3)$ / $O(N_k N^3)$ scaling.
+  - **Enterprise & Academic SDK Licensing**: Direct integration with Python/C++ HPC workflows, PySCF toolchains, and semiconductor device-reliability pipelines (`romit@pointreyessound.com`). Proprietary engineering briefs and hardware architecture documentation are available strictly under NDA.
+- **Core Scientific Stack**: Conventional multireference methods (`CASSCF`, `DMRG`, `FCI`) scale exponentially ($O(e^N)$) and require manual active-space selection, while standard DFT/Hartree-Fock breaks down at bond stretches, diradicals, Dirac cones, and Mott oxides without fitted Hubbard-$U$ parameters. Point Reyes Sound propagates the one-electron reduced density matrix (1-RDM) in Wigner phase space via `QBE-SCF`, `Q-BECK`, `k-Q-BECK`, and `Q-KEDA` in deterministic $O(N^3)$ / $O(N_k N^3)$ scaling.
 - **Leadership**: Dr. Romit Chakraborty (Founder & CEO; https://www.rchakraborty.dev). Ph.D. in Theoretical Quantum Chemistry, University of Chicago; Postdoctoral Research Fellow, UC Berkeley & Lawrence Berkeley National Laboratory; Senior Computational Scientist, PsiQuantum; co-author of the Q-Chem 5 electronic-structure package (`>2,000` lines of production C++).
 
 ## Peer-Reviewed Publications, Preprints & Open Benchmark Archives
-1. **k-Q-BECK — Crystalline Solids & Semiconductor TCAD (`arXiv:2612.03652`, Dec 2026)**
+1. **Q-KEDA — Quantum Kinetic Energy Decomposition of Chemical Bonds (`ChemRxiv:15013526/v1`, Dec 2026)**
+   - *Quantum Kinetic Energy Decomposition Analysis of Chemical Bonds*, Romit Chakraborty.
+   - Research Dossier: https://www.pointreyessound.com/research/qkeda | Carousel Tile: https://www.pointreyessound.com/?slide=qkeda#research | ChemRxiv: https://doi.org/10.26434/chemrxiv.15013526/v1
+   - Open Benchmark Suite: https://doi.org/10.5281/zenodo.24849170 | https://github.com/point-reyes-sound/qkeda-chemical-bonds-data
+   - Key Results: Grounded in the stationary first equation of the quantum Boltzmann hierarchy with Pauli-frozen subtraction and zero fragment-localizing projectors; preserves inter-fragment quantum phase coherence across covalent and multireference bond cleavage ($\text{H}_2$, $\text{O}_2$, $\text{C}_2\text{H}_4$, $\text{N}_2$, $\text{C}_2$, relativistic $\text{FeO}$); $0.18\ \text{kcal/mol}$ MAE vs. ALMO-EDA2 on noncovalent benchmarks; scales to 853 atomic orbitals; $\pm 0.0012$ shot-noise resilience at $10^4$ shots on quantum hardware; introduces the Quantum Boltzmann Entrainment Tensor (`Q-BET`).
+2. **k-Q-BECK — Crystalline Solids & Semiconductor TCAD (`arXiv:2612.03652`, Dec 2026)**
    - *Quantum Boltzmann Equation for Static Correlation in Crystalline Solids*, Romit Chakraborty.
-   - Research Dossier: https://www.pointreyessound.com/research/kqbeck | arXiv: https://arxiv.org/abs/2612.03652
+   - Research Dossier: https://www.pointreyessound.com/research/kqbeck | Carousel Tile: https://www.pointreyessound.com/?slide=kqbeck#research | arXiv: https://arxiv.org/abs/2612.03652
    - Open Benchmark Suite: https://doi.org/10.5281/zenodo.24746910 | https://github.com/point-reyes-sound/kqbe-solid-state-data
    - Key Results: Periodic Bloch-space cumulant closure with out-of-core RSGDF in $O(N_k N^3)$ time and $< 6\text{ GB}$ peak memory across 140 periodic runs; recovers $1.87\ \mu_B$ Ni magnetic moment in antiferromagnetic NiO (exp. $1.90\ \mu_B$) with **zero Hubbard $U$**, preserves $T_d$ neutral vacancy ($V_\text{C}^0$) orbital degeneracy in diamond, and localizes static correlation onto graphene's Dirac cones.
-2. **Q-BECK — Static Correlation in Molecules at Scale (`arXiv:2611.17245`, Under Review at *J. Chem. Theory Comput.*)**
+3. **Q-BECK — Static Correlation in Molecules at Scale (`arXiv:2611.17245`, Under Review at *J. Chem. Theory Comput.*)**
    - *Quantum Boltzmann Equation for Static Correlation with Cumulant Kernel Closure*, Romit Chakraborty.
-   - Research Dossier: https://www.pointreyessound.com/research/qbeck | arXiv: https://arxiv.org/abs/2611.17245
+   - Research Dossier: https://www.pointreyessound.com/research/qbeck | Carousel Tile: https://www.pointreyessound.com/?slide=qbeck#research | arXiv: https://arxiv.org/abs/2611.17245
    - Open Benchmark Suite: https://doi.org/10.5281/zenodo.24149207 | https://github.com/point-reyes-sound/qbeck-static-correlation-data
    - Key Results: Empirical $O(N^{2.98})$ runtime and $< 29\text{ MB}$ working memory up to 300 atomic orbitals across 36 molecular systems ($\text{N}_2$ triple-bond dissociation, *o/m/p*-benzyne diradicals, $\text{H}_4$ Mott transition, `MR-MGN-BE17`) without $O(N^4)$ 2-RDM storage.
-3. **QBE-SCF — Foundational Kinetic Transport Solver (*Accepted, The Journal of Chemical Physics*, 2026 — Special Collection on Emerging Investigators)**
+4. **QBE-SCF — Foundational Kinetic Transport Solver (*Accepted, The Journal of Chemical Physics*, 2026 — Special Collection on Emerging Investigators)**
    - *Quantum Boltzmann Equation Self-Consistent-Field for the Entropic Regularization of Mean-Field Singularities*, Romit Chakraborty.
-   - Research Dossier: https://www.pointreyessound.com/research/qbe-scf | arXiv: https://arxiv.org/abs/2608.14979
+   - Research Dossier: https://www.pointreyessound.com/research/qbe-scf | Carousel Tile: https://www.pointreyessound.com/?slide=qbescf#research | arXiv: https://arxiv.org/abs/2608.14979
    - Open Benchmark Suite: https://doi.org/10.5281/zenodo.21940451 | https://github.com/point-reyes-sound/p1_qbescf
    - Key Results: Bhatnagar–Gross–Krook (BGK) 1-RDM kinetic relaxation regularizing Coulson–Fischer cusps and conical intersections with smooth $C^1$ potential energy surfaces.
 
-## Technical Application Notes (Engineering Bottlenecks)
+## Official Research Visual Tiles (01/05 – 05/05)
+All visual tiles are proprietary graphics of Point Reyes Sound, Inc. (`© 2026 Point Reyes Sound, Inc. All rights reserved. Prior written permission required for reuse.`).
+- **Tile 01/05 — QBE-SCF (`J. Chem. Phys. 2026`)**: https://www.pointreyessound.com/figures/point-reyes-sound-qbe-scf-slide-1.png | Interactive View: https://www.pointreyessound.com/?slide=qbescf#research | Dossier: https://www.pointreyessound.com/research/qbe-scf
+- **Tile 02/05 — Q-BECK (`arXiv:2611.17245`)**: https://www.pointreyessound.com/figures/point-reyes-sound-q-beck-slide-2.png | Interactive View: https://www.pointreyessound.com/?slide=qbeck#research | Dossier: https://www.pointreyessound.com/research/qbeck
+- **Tile 03/05 — k-Q-BECK (`arXiv:2612.03652`)**: https://www.pointreyessound.com/figures/point-reyes-sound-k-q-beck-slide-3.png | Interactive View: https://www.pointreyessound.com/?slide=kqbeck#research | Dossier: https://www.pointreyessound.com/research/kqbeck
+- **Tile 04/05 — Q-KEDA Triple Bond Cleavage (`ChemRxiv:15013526/v1`)**: https://www.pointreyessound.com/figures/point-reyes-sound-q-keda-slide-4.png | Interactive View: https://www.pointreyessound.com/?slide=qkeda#research | Dossier: https://www.pointreyessound.com/research/qkeda
+- **Tile 05/05 — Q-KEDA Covalent Sharing Ladder (`ChemRxiv:15013526/v1`)**: https://www.pointreyessound.com/figures/point-reyes-sound-q-keda-slide-5.png | Interactive View: https://www.pointreyessound.com/?slide=qkeda-ladder#research | Dossier: https://www.pointreyessound.com/research/qkeda
+
+## Technical Application Notes (Published Benchmarks)
 - **Semiconductor Gate-Oxide TCAD (.LUT)**: https://www.pointreyessound.com/notes/sio2-oxygen-vacancy-sentaurus-lut — Eliminating +3.98 eV single-reference DFT convergence spikes across strained α-SiO₂ neutral oxygen vacancies (2.20–3.80 Å, 27.1 ms/point) for Synopsys Sentaurus compact trap tables.
 - **Correlated Oxides Without Hubbard +U**: https://www.pointreyessound.com/notes/nio-antiferromagnetic-gap-zero-hubbard-u — Recovering 1.87 μ_B local Ni magnetic moments (exp. 1.90 μ_B) and insulating charge-transfer gaps in periodic rock-salt NiO with zero empirical Hubbard U.
 - **Wide-Bandgap Spin Defects**: https://www.pointreyessound.com/notes/diamond-neutral-vacancy-spin-defect — Preserving three-fold T_d t_2² open-shell degeneracy and spin-pure multiplet ordering (³T₁, ¹E, ¹T₂, ¹A₁) in periodic diamond neutral vacancies (V_C⁰) in < 5.6 GB RAM.
@@ -41,4 +54,4 @@
 - Narrated Platform Demo & 3D Phase-Space Gallery: https://www.pointreyessound.com/preview
 - Platform Overview Film: https://www.pointreyessound.com/film
 - Open Benchmark Repositories: https://github.com/point-reyes-sound
-- Enterprise Evaluations & Licensing: romit@pointreyessound.com | directors@pointreyessound.com
+- Enterprise Evaluations, NDA Briefs & Licensing: romit@pointreyessound.com | directors@pointreyessound.com
